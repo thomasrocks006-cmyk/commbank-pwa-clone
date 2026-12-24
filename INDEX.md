@@ -4,7 +4,7 @@
 **Home:** `/workspace/ironbark/dev/commbank-pwa/` (Vast, durable dev workspace; its own git repo, created 24 Dec 2026).
 **Master index:** this file. **Owner/steward:** Hermes (single lane this round).
 **Baseline (before work):** 24 Dec 2026 19:30 UTC — folder created with `research/screenshots` (9 App Store shots), `research/pdf`, `pwa/` (empty), `notes/` (empty).
-**After snapshot:** 24 Dec 2026 20:30 UTC — 45 files, listed below.
+**After snapshot:** 24 Dec 2026 20:35 UTC — 54 files in git (53 tracked + `README`), listed below; published to GitHub Pages.
 
 ## Section being worked on
 
@@ -28,6 +28,9 @@
 | `pwa/manifest.webmanifest` | Installable PWA manifest + shortcuts | Hermes | built 24 Dec | shipped |
 | `pwa/sw.js` | Offline shell cache | Hermes | built 24 Dec | shipped |
 | `pwa/icons/*` | App icons (192/512/180/maskable) + CommBank mark SVG | Hermes | App Store icon + commbank.com.au SVG | shipped |
+| `index.html` | Redirect to `pwa/` for GitHub Pages | Hermes | 24 Dec | shipped |
+| `tests/live_check.py` | Live-site check (login, home, SW, manifest) | Hermes | 24 Dec | passing |
+| `SCREENS.csv` / `CHECKS.csv` / `IPA.csv` / `ROADMAP-HISTORY.csv` | Measure sources for the roadmap | Hermes | 24 Dec | active |
 | `tests/smoke.py` | Headless iPhone-size smoke test (10 steps) | Hermes | built 24 Dec | passing |
 | `notes/FINDINGS.md` | IPA evidence + what blocked the download | Hermes | round notes | active |
 | `notes/shots/*.png` | 9 verification screenshots (iPhone 15 size @2x) | Hermes | smoke run | evidence |

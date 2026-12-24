@@ -1,3 +1,19 @@
+# CommBank PWA clone
+
+**Live:** https://thomasrocks006-cmyk.github.io/commbank-pwa-clone/pwa/
+**Repo:** https://github.com/thomasrocks006-cmyk/commbank-pwa-clone
+**Built:** 24 Dec 2026
+
+A working, installable clone of the CommBank iPhone app. Eleven screens — login (PIN 1234),
+home, accounts, account detail, pay + real transfer, cards, For you (Yello), profile, settings,
+Ceba chat, investing — on the real five-tab shell (Home · Accounts · Pay · Cards · For you).
+
+Design evidence: 9 official App Store screenshots, the official "How to use the CommBank app"
+guide (Jan 2025), the CommBank brand mark, and the decrypt.day IPA record (`notes/FINDINGS.md`).
+
+Run locally: `cd pwa && python3 -m http.server 8123` and open http://127.0.0.1:8123/
+Test: `python3 tests/smoke.py` (headless iPhone-size, 10 checks) · `python3 tests/live_check.py`
+
 # CommBank PWA clone: North Star, roadmap and tracker (from 24 Dec 2026)
 
 What this build is for, how far along it is, and what comes next. Read by Tom each round and by any agent before it works here.

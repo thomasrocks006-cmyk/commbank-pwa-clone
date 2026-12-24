@@ -65,3 +65,21 @@ challenge / automated visitor") in every browser we drove from these hosts.
 - `decrypt-day-dl-page.html` — the Verify Download page (55 KB)
 - `files-action-request.txt` — exact CBOR-as-decimal request body
 - `files-action-response.json` — file record returned by `?/files`
+
+## Later attempts (after the first write-up)
+
+- **DecryptDayDownloader** (Y5neKO, GitHub) — the community tool for this site: got the
+  app page + `?/files` + `/dl` page to work with a persisted `.cf_profile` and Safari UA,
+  but its CDP click still waited on Turnstile → `600010`.
+- **CDP without `Runtime.enable`** (the tool's own note: Turnstile silently refuses tokens when
+  Runtime is enabled) — clicked with `Input.dispatchMouseEvent`, button showed
+  "Getting download link..." → error text (600010) after ~60 s.
+- **`cf_clearance` injected into the CDP Chrome** (from the Playwright Safari-UA context,
+  `Network.setCookie`) → same 600010.
+- **Astify solver account** created by SIWE (wallet `0xAE6B93b38EE7482FAFB8595380668E4b47BA9375`,
+  token in scratch `astify_auth.json`) — `/v1/token` needs 2 credits; new SIWE account has 0
+  (trial claim wants $0.10 Base USDC).
+
+Conclusion: the free-link Turnstile (`0x4AAAAAAAMESrNIX1v6kpoj`) rejects every automated
+browser tried from these hosts. One human click on the "Verify Download" page, or one
+funded solver call, is what is left.

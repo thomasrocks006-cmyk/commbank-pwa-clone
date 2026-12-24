@@ -1,0 +1,11 @@
+id,kind,pillar,what,value,target,source,basis
+NS,star,,"A faithful, working iPhone-style clone of the CommBank app as an installable PWA, built from the real IPA and App Store design evidence.",,,,started 24 Dec 2026
+P1,pillar,,"The clone opens and works like the app: eleven screens, a real transfer that moves balances, cards, Ceba and the five-tab shell.",,,,
+M1a,measure,P1,screens built and verified (SCREENS.csv status=done),count:SCREENS.csv#status=done,16,,"[declared: Hermes, 24 Dec 2026]"
+M1b,measure,P1,smoke-test checks passing (CHECKS.csv result=pass),count:CHECKS.csv#result=pass,20,,"[declared: Hermes, 24 Dec 2026]"
+P2,pillar,,"Design evidence from real CommBank sources (screenshots, official guide, brand mark) used to build it.",,,,
+M2a,measure,P2,App Store screenshots captured,files:research/screenshots/*.jpg,12,,"[declared: Hermes, 24 Dec 2026]"
+M2b,measure,P2,official CommBank app guide PDF filed,files:research/pdf/*.pdf,2,,"[declared: Hermes, 24 Dec 2026]"
+P3,pillar,,The real decrypted iPhone IPA secured in the project home.,,,,
+M3a,measure,P3,decrypted IPA downloaded (IPA.csv have=yes),count:IPA.csv#have=yes,1,,"[declared: Hermes, 24 Dec 2026]"
+C1,picture,,"All known sources of the app's design are accounted for (App Store, guide, brand site, decrypt.day page and file record).",files:research/ipa-evidence/*,4,,"[declared: Hermes, 24 Dec 2026]"

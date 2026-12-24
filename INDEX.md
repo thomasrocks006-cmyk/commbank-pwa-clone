@@ -1,0 +1,52 @@
+# CommBank PWA clone — project index and denominator
+
+**Project:** CommBank PWA clone (Hermes & Jarvis build; a faithful, working iPhone-app clone of CommBank).
+**Home:** `/workspace/ironbark/dev/commbank-pwa/` (Vast, durable dev workspace; its own git repo, created 24 Dec 2026).
+**Master index:** this file. **Owner/steward:** Hermes (single lane this round).
+**Baseline (before work):** 24 Dec 2026 19:30 UTC — folder created with `research/screenshots` (9 App Store shots), `research/pdf`, `pwa/` (empty), `notes/` (empty).
+**After snapshot:** 24 Dec 2026 20:30 UTC — 45 files, listed below.
+
+## Section being worked on
+
+| Section | What feeds it | What it feeds | What could change |
+|---|---|---|---|
+| IPA acquisition (`research/ipa-evidence/`, `notes/FINDINGS.md`) | App Store lookup API, decrypt.day site + its JS, Google search | PWA fidelity reference; a real `.ipa` if downloaded | Whether an IPA becomes downloadable (Turnstile block) |
+| PWA build (`pwa/`) | 9 App Store screenshots, official "How to use the CommBank app" PDF guide (Jan 2025), decrypt.day app metadata | `tests/smoke.py`, screenshots in `notes/shots/` | Any design correction from visual review |
+| Verification (`tests/smoke.py`, `notes/shots/`) | `pwa/` | The reported result | n/a |
+
+## Inventory (after snapshot, 2026-12-24 20:30 UTC)
+
+| Path | Role | Owner | Source | Status |
+|---|---|---|---|---|
+| `README.md` | North Star + roadmap view | Hermes | roadmap tool `--init` | active |
+| `NORTH-STAR.csv` | Senior theory of the build (pillars, measures) | Hermes | written 24 Dec | active |
+| `ROADMAP.csv` | 10-behind / 10-ahead items with evidence | Hermes | written 24 Dec | active |
+| `INDEX.md` | This denominator | Hermes | this round | active |
+| `pwa/index.html` | App shell | Hermes | built 24 Dec | shipped (local) |
+| `pwa/app.css` | Design system (tokens, components) | Hermes | built 24 Dec | shipped |
+| `pwa/app.js` | Data model, router, 11 screens, flows | Hermes | built 24 Dec | shipped |
+| `pwa/manifest.webmanifest` | Installable PWA manifest + shortcuts | Hermes | built 24 Dec | shipped |
+| `pwa/sw.js` | Offline shell cache | Hermes | built 24 Dec | shipped |
+| `pwa/icons/*` | App icons (192/512/180/maskable) + CommBank mark SVG | Hermes | App Store icon + commbank.com.au SVG | shipped |
+| `tests/smoke.py` | Headless iPhone-size smoke test (10 steps) | Hermes | built 24 Dec | passing |
+| `notes/FINDINGS.md` | IPA evidence + what blocked the download | Hermes | round notes | active |
+| `notes/shots/*.png` | 9 verification screenshots (iPhone 15 size @2x) | Hermes | smoke run | evidence |
+| `research/screenshots/*` | 9 official App Store screenshots, 1290×2796 | Apple / CommBank | itunes lookup API | reference |
+| `research/pdf/how-to-use-CommBank-app.pdf` + 4 page PNGs | Official 2025 easy-English guide (navigation labels, tabs) | CommBank | commbank.com.au | reference |
+| `research/commBank-logo.svg` | Official CommBank mark (64×64 SVG) | CommBank | commbank.com.au | reference |
+| `research/icon-commbank-appstore.png` | App Store icon, 512px | Apple | mzstatic | reference |
+| `research/commbank_home.html` | commbank.com.au home (for logo/assets) | CommBank | live fetch | reference |
+| `research/ipa-evidence/*` | decrypt.day app page, /dl page, `?/files` request + response | decrypt.day | direct curl | evidence |
+
+**Not in this folder (owned elsewhere):** the working scratch where the IPA hunt ran
+(`/srv/ironbark/hermes-vast-20261125/state/cache/scratch/commbank/` — scripts + Astify wallet) and the
+evidence copies are already in `research/ipa-evidence/`. Astify wallet key is in scratch
+(`astify_auth.json`) and marked private; **follow-up:** move it to `credentials/` if reused.
+
+## Changes from the baseline
+
+- Created: `INDEX.md`, `notes/FINDINGS.md`, `notes/shots/` (9), `pwa/` (10 files), `tests/smoke.py`,
+  `research/ipa-evidence/` (4), `research/commBank-logo.svg`, `research/icon-commbank-appstore.png`,
+  `research/commbank_home.html`, `research/pdf/page-12.png`, `page-13.png`, `pg-19.png`, `pg-20.png`.
+- Mutated: `NORTH-STAR.csv`, `ROADMAP.csv`, `README.md` (initialised by the roadmap tool, then filled).
+- Removed: none.

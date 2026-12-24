@@ -1,0 +1,11 @@
+step,result,source
+login-pin-gate,pass,tests/smoke.py
+home-greeting,pass,tests/smoke.py
+accounts-total,pass,tests/smoke.py
+account-detail-bsb,pass,tests/smoke.py
+pay-transfer-flow,pass,tests/smoke.py
+balance-updates-after-transfer,pass,tests/smoke.py
+cards-lock-toggle,pass,tests/smoke.py
+foryou-points,pass,tests/smoke.py
+ceba-balance-reply,pass,tests/smoke.py
+profile-investing,pass,tests/smoke.py

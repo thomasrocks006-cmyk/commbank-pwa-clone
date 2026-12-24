@@ -1,0 +1,21 @@
+id,what,pillar,kind,status,round,refs,connects,evidence,moved,due,short,expect
+R1-01,"Build the login screen: CommBank mark, 4-digit PIN pad, Face ID, wrong-PIN shake",P1,asked,done,1,pwa/app.js renderLogin,M1a,notes/shots/01-login.png,M1a+1,,login screen,
+R1-02,"Build the home screen: greeting, Yello pill, search, Smart Access hero card, quick actions, recent activity",P1,asked,done,1,pwa/app.js renderHome,M1a,notes/shots/02-home.png,M1a+1,,home screen,
+R1-03,"Build Accounts with total balance, account cards and weekly insights cash-flow chart",P1,asked,done,1,pwa/app.js renderAccounts,M1a,notes/shots/03-accounts.png,M1a+1,,accounts tab,
+R1-04,"Build account detail with BSB/number, transfer and transaction list",P1,asked,done,1,pwa/app.js renderAccount,M1a,notes/shots/04-account.png,M1a+1,,account detail,
+R1-05,Build Pay tab and a working transfer that moves money between accounts,P1,asked,done,1,pwa/app.js transferSheet,M1a;M1b,notes/shots/06-transfer-sheet.png,M1a+1;M1b+1,,working transfer,
+R1-06,"Build Cards: card faces, lock toggle, manage sheet, card activity",P1,asked,done,1,pwa/app.js renderCards,M1a,notes/shots/07-cards.png,M1a+1,,cards tab,
+R1-07,"Build For you (CommBank Yello): gold card, points, offers, feature tiles",P1,asked,done,1,pwa/app.js renderForYou,M1a,notes/shots/08-foryou.png,M1a+1,,for you tab,
+R1-08,Build Ceba chat with quick replies and scripted answers,P1,asked,done,1,pwa/app.js renderCeba,M1b,notes/shots/09-ceba.png,M1b+1,,ceba chat,
+R1-09,"Build profile, settings, investing; five-tab shell from the official guide",P1,asked,done,1,pwa/app.js paintTab,M1a,notes/shots/05-pay.png,M1a+1,,shell and settings,
+R1-10,"Capture design evidence: 9 App Store screenshots, official guide PDF, brand mark, IPA page record",P2,asked,done,1,research/screenshots,M2a;M2b;M3a,research/,M2a+9;M2b+1,,design evidence,
+N1-01,"Get one Cloudflare Turnstile token for decrypt.day (Tom clicks once, or a 10c solver) and POST the verify form to get the direct IPA link",P3,asked,next,1,notes/FINDINGS.md,M3a,notes/FINDINGS.md,,,unlock IPA link,M3a=1
+N1-02,Download the 401 MB au.com.commbank.commbank_5.54.0.170010_und3fined.ipa and verify its sha256 and Info.plist,P3,asked,next,1,IPA.csv,M3a,IPA.csv,,,download IPA,M1b+1
+N1-03,"Extract the IPA's Assets.car / Info.plist / Localizable.strings and re-check the clone's colours, labels and tab bar against the real build",P2,breadth,next,1,pwa/app.css,M2a,notes/FINDINGS.md,,,check against IPA,none: follows the IPA unlock
+N1-04,Add dark mode following iOS appearance with the same tokens,P1,breadth,next,1,pwa/app.css,M1b,notes/shots,,,dark mode,M1b+1
+N1-05,Add install prompt (beforeinstallprompt) and an a2hs hint for iOS Safari,P1,breadth,next,1,pwa/app.js,M1b,,,,install prompt,M1b+1
+N1-06,Add a pull-to-refresh gesture and skeleton loading states,P1,breadth,next,1,pwa/app.css,M1b,,,,pull to refresh,M1b+1
+N1-07,"Add a BPAY biller flow, an overseas-transfer calculation and scheduled transfers",P1,breadth,next,1,pwa/app.js,M1b,,,,more pay flows,M1b+1
+N1-08,Add statement download (generated PDF) and a transaction dispute flow,P1,breadth,next,1,pwa/app.js,M1b,,,,statements,M1b+1
+N1-09,Add offline change notifications and a service-worker update prompt,P1,breadth,next,1,pwa/sw.js,M1b,,,,offline UX,M1b+1
+N1-10,Publish the clone to a public URL (Cloudflare Pages / GitHub Pages) and the phone Files,P1,beyond,next,1,README.md,M1b,INDEX.md,,,publish,M1b+1

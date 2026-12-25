@@ -39,6 +39,7 @@
 | `research/commBank-logo.svg` | Official CommBank mark (64×64 SVG) | CommBank | commbank.com.au | reference |
 | `research/icon-commbank-appstore.png` | App Store icon, 512px | Apple | mzstatic | reference |
 | `research/commbank_home.html` | commbank.com.au home (for logo/assets) | CommBank | live fetch | reference |
+| `research/hunt/*` | Round-1 IPA hunt probes: probe screenshots, logs, scripts (d4 scripts, CDP scripts, Astify wallet file) | Hermes | scratch, filed this round | evidence |
 | `research/ipa-evidence/*` | decrypt.day app page, /dl page, `?/files` request + response | decrypt.day | direct curl | evidence |
 
 **Not in this folder (owned elsewhere):** the working scratch where the IPA hunt ran

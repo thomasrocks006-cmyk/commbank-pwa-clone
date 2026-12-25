@@ -1,0 +1,28 @@
+hydrate wait fail Page.wait_for_function: Timeout 60000ms exceeded.
+Traceback (most recent call last):
+  File "/srv/ironbark/hermes-vast-20261125/state/cache/scratch/commbank/pw_dl15.py", line 41, in <module>
+    asyncio.run(main())
+  File "/usr/lib/python3.10/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/srv/ironbark/hermes-vast-20261125/state/cache/scratch/commbank/pw_dl15.py", line 31, in main
+    await btn.scroll_into_view_if_needed(); await pg.wait_for_timeout(500)
+  File "/srv/ironbark/hermes-vast-20261125/home/.local/lib/python3.10/site-packages/playwright/async_api/_generated.py", line 13086, in scroll_into_view_if_needed
+    await self._impl_obj.scroll_into_view_if_needed(
+  File "/srv/ironbark/hermes-vast-20261125/home/.local/lib/python3.10/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/srv/ironbark/hermes-vast-20261125/home/.local/lib/python3.10/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+  File "/srv/ironbark/hermes-vast-20261125/home/.local/lib/python3.10/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+  File "/srv/ironbark/hermes-vast-20261125/home/.local/lib/python3.10/site-packages/playwright/_impl/locator.py", line 763, in scroll_into_view_if_needed
+    return await self._with_element(
+  File "/srv/ironbark/hermes-vast-20261125/home/.local/lib/python3.10/site-packages/playwright/_impl/locator.py", line 162, in _with_element
+    result = await self._frame._channel.waitForSelector(
+  File "/srv/ironbark/hermes-vast-20261125/home/.local/lib/python3.10/site-packages/playwright/_impl/channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+playwright._impl._errors.TimeoutError: Locator.scroll_into_view_if_needed: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("button.btn-download").first
+

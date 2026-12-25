@@ -1,0 +1,22 @@
+CON [Cloudflare Turnstile] Unable to find onload callback '_turnstileCb' immediately after loading, expected 'function', got 'undefined'.
+CON [Cloudflare Turnstile] Unable to find onload callback '_turnstileCb' after 1 second, expected 'function', got 'undefined'.
+attempt 0 status 200 title Download CommBank version 5.54.0.170010  btns 1
+hydrated
+0 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+1 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+2 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+3 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+4 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+5 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+6 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+7 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+8 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+9 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+10 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+11 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+12 btn: Getting download link... | ifr 0 | err [] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+CON Turnstile Widget seem to have hung:  cvpz1
+CON [Cloudflare Turnstile] Error: 300030.
+13 btn: Getting download link... | ifr 0 | err ['[300030] An error occurred. Reload page and try again.'] | url https://decrypt.day/app/id310251202/dl/4d328fb939e9f92c85f619f9e57c2772
+END Decrypt IPA Store | Applications | Games | Request Decrypt | Library | Upgrade | Redeem Code | Donate | Login | Applications | Finance | CommBank | Download | 5.54.0.170010 | Download CommBank | Verify Download |  | au.com.commbank.commbank_5.54.0.170010_und3fined.ipa |  | App |  | CommBank |  | Version |  | 5.54.0.170010 |  | Size |  | 401MB |  | Source |  | Priv
+DONE 0

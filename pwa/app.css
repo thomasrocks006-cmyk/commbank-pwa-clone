@@ -8,7 +8,7 @@
   --line:#E0E0E0; --line-2:#D9D9D9; --active:#E7E7E7;
   --red:#D92D20; --pink:#FDECEC; --pink-ink:#B3261E;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
-  --tab-h:64px;
+  --tab-h:64px; --sb:54px; --sab:0px;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -37,19 +37,19 @@ body.is-home .statusbar{background:linear-gradient(180deg,#FDFDF0 0%,rgba(255,25
 body.is-home .home-grad{display:block}
 
 /* ---------- scroll area ---------- */
-.app{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;position:relative;z-index:1;padding:0 16px 128px;margin-bottom:21px}
+.app{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;position:relative;z-index:1;padding:0 16px calc(128px + var(--sab));margin-bottom:calc(21px + var(--sab))}
 .app.no-tabs{padding-bottom:40px}
 .app::-webkit-scrollbar{display:none}
 
 /* ---------- floating tab bar ---------- */
-.tabbar{position:absolute;left:16px;right:16px;bottom:20px;height:var(--tab-h);border-radius:32px;background:rgba(255,255,255,.97);border:1px solid #D8D8D8;box-shadow:0 10px 26px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:space-around;padding:0 4px;z-index:30}
+.tabbar{position:absolute;left:16px;right:16px;bottom:calc(20px + var(--sab));height:var(--tab-h);border-radius:32px;background:rgba(255,255,255,.97);border:1px solid #D8D8D8;box-shadow:0 10px 26px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:space-around;padding:0 4px;z-index:30}
 .tabbar[hidden]{display:none}
 .tab{flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;line-height:1;letter-spacing:-.1px;color:#1A1A1A;border-radius:26px}
 .tab.active{background:var(--active)}
 .tab svg{width:24px;height:24px}
 
 /* ---------- header (floats over scrolling content) ---------- */
-.header{display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:54px;z-index:12;margin:54px -16px 0;padding:0 16px;background:transparent}
+.header{display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:var(--sb);z-index:12;margin:var(--sb) -16px 0;padding:0 16px;background:transparent}
 .avatar-btn{width:47px;height:47px;border-radius:50%;background:#fff;border:2px solid #E7E7E7;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.10)}
 .avatar-btn .inner{width:38px;height:38px;border-radius:50%;background:#1A1A1A;display:grid;place-items:center}
 .avatar-btn svg{width:22px;height:22px;color:#fff}
@@ -79,7 +79,7 @@ body.is-home .home-grad{display:block}
 .link-u{text-decoration:underline}
 
 /* ---------- accounts ---------- */
-.acc-top{position:sticky;top:54px;z-index:12;background:#fff;margin:54px -16px 0;padding:0 16px}
+.acc-top{position:sticky;top:var(--sb);z-index:12;background:#fff;margin:var(--sb) -16px 0;padding:0 16px}
 .acc-top .header{position:static;margin:0 -16px}
 .acc-top .page-title{margin:14px 0 2px}
 .acc-top .seg2{margin:14px -16px 0}
@@ -152,7 +152,7 @@ body.is-home .home-grad{display:block}
 /* ---------- inbox ---------- */
 .icon-circle{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #E5E5E5;display:grid;place-items:center}
 .icon-circle svg{width:20px;height:20px}
-.inbox-head{display:flex;align-items:center;justify-content:space-between;height:52px;margin-top:59px}
+.inbox-head{display:flex;align-items:center;justify-content:space-between;height:52px;margin-top:calc(var(--sb) + 5px)}
 .inbox-head + .seg2{margin-top:9px}
 .inbox-head h1{font-size:18px;font-weight:600;margin:0}
 .filter-row{display:flex;align-items:center;gap:8px;margin:18px 0 4px}
@@ -224,7 +224,7 @@ body.is-home .home-grad{display:block}
 .field .box input,.field .box select{border:0;outline:0;font-size:16px;flex:1;min-width:0;background:transparent}
 .divider{height:1px;background:var(--line);margin:14px 0}
 .notice{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:#F5F5F2;margin:10px 0}
-.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#1A1A1A;color:#fff;padding:12px 18px;border-radius:22px;font-size:14px;z-index:60;max-width:88%}
+.toast{position:fixed;left:50%;bottom:calc(104px + var(--sab));transform:translateX(-50%);background:#1A1A1A;color:#fff;padding:12px 18px;border-radius:22px;font-size:14px;z-index:60;max-width:88%}
 .tiny{font-size:12px}.small{font-size:13px}.muted{color:var(--grey)}
 
 .chat{display:flex;flex-direction:column;gap:12px;padding:12px 0}
@@ -255,12 +255,12 @@ button.shortcut,button.tile{font:inherit;color:inherit}
 .statusbar .island{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:118px;height:36px;border-radius:18px;background:#000}
 .battery{background:#1A1A1A;padding-right:0;width:30px;height:15px;border-radius:4px;font-size:11px}
 
-.splash{position:absolute;inset:0;background:#fff;z-index:60;display:grid;place-items:start center;padding-top:38px}
+.splash{position:absolute;inset:0;background:#fff;z-index:60;display:grid;place-items:start center;padding-top:calc(38px + var(--sb))}
 .splash[hidden]{display:none}
 .splash svg{filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
 
 /* login (PIN) */
-.login{min-height:100%;display:flex;flex-direction:column;align-items:stretch;margin:0 -16px;padding:162px 24px 18px;background:#fff}
+.login{min-height:100%;display:flex;flex-direction:column;align-items:stretch;margin:0 -16px;padding:calc(var(--sb) + 108px) 24px 18px;background:#fff}
 .login .login-logo{width:65px;height:65px}
 .login .login-logo svg{width:68px;height:68px}
 .login h1{font-size:20px;font-weight:500;letter-spacing:-.2px;margin:18px 0 0;text-align:left}
@@ -278,7 +278,7 @@ button.shortcut,button.tile{font:inherit;color:inherit}
 .key:active{background:#E4E4E4}
 
 /* account detail */
-.acct-top{display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:54px;z-index:14;background:#fff;margin:54px -16px 0;padding:0 16px}
+.acct-top{display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:var(--sb);z-index:14;background:#fff;margin:var(--sb) -16px 0;padding:0 16px}
 .acct-top h1{font-size:17px;font-weight:600;margin:0}
 .acct-card{height:110px;margin:40px 16px 0;border-radius:16px;background:linear-gradient(100deg,#FFFDF0 0%,#FFE94D 62%,#FFD900 100%);display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px;position:relative}
 .acct-card.plain{background:linear-gradient(100deg,#F4F4F0 0%,#E8E8E2 100%)}
@@ -319,7 +319,7 @@ button.shortcut,button.tile{font:inherit;color:inherit}
 .tx.pending .tx-title b{font-weight:600}
 
 /* filter FAB */
-.fab{position:fixed;right:16px;bottom:104px;width:56px;height:56px;border-radius:50%;background:#F7C600;display:grid;place-items:center;z-index:25;box-shadow:0 8px 20px rgba(0,0,0,.2);color:#111}
+.fab{position:fixed;right:16px;bottom:calc(104px + var(--sab));width:56px;height:56px;border-radius:50%;background:#F7C600;display:grid;place-items:center;z-index:25;box-shadow:0 8px 20px rgba(0,0,0,.2);color:#111}
 .fab svg{width:26px;height:26px}
 @media (min-width:760px) and (min-height:860px){.fab{right:calc(50% - 220px + 16px)}}
 
@@ -365,3 +365,12 @@ button.shortcut,button.tile{font:inherit;color:inherit}
 .tx-card .kv{padding:8px 0}
 .tx-card .divider{margin:6px 0 10px}
 .acct-card{background:linear-gradient(100deg,#FFFEF4 0%,#FFF3A0 28%,#FFE94D 66%,#FFD900 100%)}
+
+/* ---------- installed (standalone) on iPhone: iOS draws the real status bar, so hide the simulated one ---------- */
+html.standalone{--sb: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px)}
+html.standalone .statusbar{display:none}
+html.standalone .home-grad{height:calc(170px + var(--sb))}
+html,body{overscroll-behavior:none}
+body{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation}
+body *{-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}

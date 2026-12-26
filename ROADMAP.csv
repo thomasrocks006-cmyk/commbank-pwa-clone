@@ -39,3 +39,6 @@ R3-07,"New balances: Complete Access $87,324.62 (Pending -$7.97, Available $87,3
 R3-08,"Rewrite the smoke test for round 5 (10 checks, all pass)",P2,asked,done,3,tests/smoke.py,M1b,CHECKS.csv,M1b+1
 R3-09,Add dark mode and an install prompt on the rebuilt screens,P1,beyond,next,3,pwa/app.css,M1b,,
 R4-01,Account holder name: Thomas not Lydia (defaults + migrate saved state),P1,asked,done,4,pwa/app.js DEFAULTS,M1b,tests/smoke.py,M1b+1
+R5-01,"Stop the double iPhone chrome: hide the simulated status bar in standalone, use env(safe-area-inset-top/bottom) for every top and bottom offset",P1,asked,done,5,pwa/app.js; pwa/app.css,M1b,research/shots/standalone-accounts.png,M1b+1
+R5-02,Home screen icon pixel-matched to the real CommBank icon (white tile + yellow folded diamond) from the official logo SVG; all icon sizes regenerated,P1,asked,done,5,tools/mkicons.py; pwa/icons,M2a,tests/smoke.py icons,M2a+1
+R5-03,"Native feel: safe-area tab bar, no tap highlight/selection, auto-reload on new service worker, white theme colour",P1,breadth,done,5,pwa/app.css; pwa/index.html,M1b,tests/smoke.py,M1b+1

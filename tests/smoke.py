@@ -148,6 +148,17 @@ async def main():
         await pg.locator('#scrim').click(position={'x': 20, 'y': 20}); await pg.wait_for_timeout(200)
         checks.append('ceba-search')
 
+        # 11. PWA icons: manifest icons resolve and the iOS touch icon is the real 180x180 CommBank mark
+        man = await pg.evaluate("() => fetch('manifest.webmanifest').then(r => r.json())")
+        for ic in man['icons']:
+            if ic['src'].endswith('.png'):
+                st = await pg.evaluate("(u) => fetch(u).then(r => r.status)", f"http://127.0.0.1:{PORT}/{ic['src']}")
+                assert st == 200, (ic['src'], st)
+        dims = await pg.evaluate("() => new Promise(res => { const i = new Image(); i.onload = () => res([i.width, i.height]); i.src = 'icons/apple-touch-icon.png'; })")
+        assert dims == [180, 180], dims
+        assert await pg.evaluate("document.querySelectorAll('link[rel=apple-touch-icon]').length") >= 1
+        checks.append('icons')
+
         await b.close()
     print('CHECKS PASSED:', len(checks), checks)
     print('ERRORS:', errors[:10])

@@ -193,3 +193,22 @@ research/screenshots/actual-app/transaction-detail-weatherby.png) is the receipt
 profile, Ceba greeting). `load()` also migrates any saved `cbaCloneV3` state that still
 carries the placeholder name, so existing phones update without clearing data.
 Smoke test now asserts "Good afternoon, Thomas" and that "Lydia" is gone: 10/10 pass.
+
+## Round 7 (27 Dec 2026) — no more double iPhone chrome; the real CommBank icon
+
+Tom's phone (standalone PWA) showed the real iOS status bar *and* the clone's simulated one
+stacked (two Dynamic Islands). Fixed: `app.js` adds `html.standalone` when running installed
+(`navigator.standalone` or `display-mode: standalone/fullscreen/minimal-ui`); CSS then hides
+`.statusbar`, sets `--sb: env(safe-area-inset-top, 0px)` and `--sab: env(safe-area-inset-bottom)`,
+and every top/bottom offset now uses those variables (header, accounts header, inbox head, account
+detail header, login padding, tab bar bottom, FAB, toast, splash). Browser preview still shows the
+simulated status bar so the desktop comparison keeps working.
+`index.html`: viewport maximum-scale=1, theme-color #FFFFFF, mobile-web-app-capable,
+apple-touch-icon links at 120/152/167/180.
+
+**Icon**: the old icon files were a broken-image placeholder. Rebuilt from the official
+`research/commBank-logo.svg` with `tools/mkicons.py` (Playwright render at 1024 → ffmpeg downscale):
+white tile + yellow diamond with the amber fold — 192, 512, maskable 512, apple-touch-icon 180,
+167, 152, 120. Matches the real home-screen icon in Tom's screenshot (white squircle, diamond).
+Also: service worker v5; controllerchange reloads so an installed phone picks up new builds itself.
+Tap highlight/selection tuned for a native feel. Smoke: 11 checks (added `icons`) all pass.

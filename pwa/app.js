@@ -1,6 +1,14 @@
 /* CommBank PWA clone — round 5 (27 Dec 2026): account detail + full December ledger,
    held/returned payments, transaction detail, PIN keypad redesign, splash. */
 
+/* installed PWA on iPhone draws the real status bar: mark <html> so CSS hides the simulated one */
+(function () {
+  const mq = w => window.matchMedia && window.matchMedia('(display-mode: ' + w + ')').matches;
+  if (window.navigator.standalone === true || mq('standalone') || mq('fullscreen') || mq('minimal-ui')) {
+    document.documentElement.classList.add('standalone');
+  }
+})();
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
@@ -841,6 +849,11 @@ render();
 
 /* service worker */
 if ('serviceWorker' in navigator) {
+  let hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController) location.reload();
+    hadController = true;
+  });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   });

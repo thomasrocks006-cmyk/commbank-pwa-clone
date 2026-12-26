@@ -82,3 +82,14 @@ plus 440-wide `cmp-*.png`), and the receipt screen `research/screenshots/actual-
 `pwa/index.html` (splash, txdata script), `pwa/sw.js` (v3, caches txdata.js),
 `tests/smoke.py` (rewritten, 10 checks pass), `SCREENS.csv`, `CHECKS.csv`, `README.md`, `notes/FINDINGS.md`.
 **LocalStorage key** moved to `cbaCloneV3` so old saved state does not shadow the new data.
+
+## Round 7 update (27 Dec 2026)
+
+**New inputs:** `research/screenshots/actual-app-3/` (F1 accounts, F2 home, F3 the real CommBank
+home-screen icon) from Tom.
+**Changed:** `pwa/app.js` (standalone detection + SW update reload), `pwa/app.css` (--sb/--sab
+vars, html.standalone rules, native touch tweaks), `pwa/index.html` (icons, viewport, theme),
+`pwa/manifest.webmanifest` (white theme, icons), `pwa/sw.js` (v5), icons rebuilt via
+`tools/mkicons.py` (icon-120/152/167/180/192/512, maskable-512, apple-touch-icon),
+`tests/smoke.py` (11 checks incl. icons), `notes/FINDINGS.md`.
+**New shots:** `research/shots/standalone-accounts.png`, `standalone-home.png`.

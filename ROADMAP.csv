@@ -19,3 +19,13 @@ N1-07,"Add a BPAY biller flow, an overseas-transfer calculation and scheduled tr
 N1-08,Add statement download (generated PDF) and a transaction dispute flow,P1,breadth,next,1,pwa/app.js,M1b,,,,statements,M1b+1
 N1-09,Add offline change notifications and a service-worker update prompt,P1,breadth,next,1,pwa/sw.js,M1b,,,,offline UX,M1b+1
 N1-10,Publish the clone to a public URL (Cloudflare Pages / GitHub Pages) and the phone Files,P1,beyond,next,1,README.md,M1b,INDEX.md,,,publish,M1b+1
+R2-01,"Rebuild Home screen pixel-for-pixel from Tom's real screenshot: header avatar + utility pill, 4 shortcuts, Weekly cash flow, Weekly budgets, Edit widgets / Log off, floating tab bar",P2,asked,done,2,pwa/app.js homeView,M2a;M1a,research/compare/cmp-home.png,M2a+1;
+R2-02,"Rebuild Accounts Overview: title, Overview/Insights tabs, blue banner, 6 account rows with exact numbers, Total $32.06 / Credits / Debits",P2,asked,done,2,pwa/app.js accountsView,M2a;M1a,research/compare/cmp-acc-top.png,M2a+1;M1a+1
+R2-03,"Add Inbox screen: header with X + gear, Notifications/Bank messages tabs, NetBank banner, filters, month-grouped messages with Important badges",P2,asked,done,2,pwa/app.js inboxView,M2a;M1a,research/compare/cmp-inbox-top.png,M2a+1;M1a+1
+R2-04,Make header/title/tabs sticky and status bar blurred so content scrolls under (matches scrolled screenshots),P2,asked,done,2,pwa/app.css,M2a,research/compare/cmp-acc-scrolled.png,M2a+1
+R2-05,Match type scale to 440x956 screenshots with local Inter variable font; floating tab bar 64px with active pill,P2,asked,done,2,pwa/app.css; pwa/fonts,M2a,research/shots,M2a+1
+R2-06,Screenshot harness tools/shots.py (Playwright 440x956) + band-measure script to align text rows within a few px of the real screenshots,P2,asked,done,2,tools/shots.py,M2a,research/compare/all-four.png,M2a+1
+R2-07,Rewrite smoke test for the new design and run it (10 checks),P2,asked,done,2,tests/smoke.py,M1b,CHECKS.csv,M1b+1
+R2-08,"Restyle Pay, Cards, CBA Yello, account detail, Ceba, profile and login to the new design system",P1,breadth,done,2,pwa/app.js,M1a,notes/shots,M1a+1
+R2-09,Update service worker cache (v2 + Inter font) and live check for the deployed build,P1,breadth,done,2,pwa/sw.js; tests/live_check.py,M1b,pwa/sw.js,M1b+1
+R2-10,"Add dark mode, install prompt and pull-to-refresh on top of the rebuilt design",P1,beyond,next,2,pwa/app.css,M1b,,

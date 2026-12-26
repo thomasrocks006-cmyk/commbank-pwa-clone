@@ -1,12 +1,11 @@
 screen,route,status,source
-login,#/login,done,pwa/app.js renderLogin
-home,#/home,done,pwa/app.js renderHome
-accounts,#/accounts,done,pwa/app.js renderAccounts
-account-detail,#/account/:id,done,pwa/app.js renderAccount
-pay,#/pay,done,pwa/app.js renderPay
-cards,#/cards,done,pwa/app.js renderCards
-for-you,#/foryou,done,pwa/app.js renderForYou
-profile,#/profile,done,pwa/app.js renderProfile
-settings,#/settings,done,pwa/app.js renderSettings
-ceba,#/ceba,done,pwa/app.js renderCeba
-investing,#/investing,done,pwa/app.js renderInvesting
+login,#/login,done,pwa/app.js loginView
+home,#/home,done,pwa/app.js homeView (matches real screenshots)
+accounts,#/accounts,done,pwa/app.js accountsView (Overview + Insights)
+account-detail,#/account/:id,done,pwa/app.js accountView
+inbox,#/inbox,done,pwa/app.js inboxView (matches real screenshots)
+pay,#/pay,done,pwa/app.js payView
+cards,#/cards,done,pwa/app.js cardsView
+yello,#/yello,done,pwa/app.js yelloView
+profile,#/profile,done,pwa/app.js profileView
+ceba,#/ceba,done,pwa/app.js cebaView

@@ -113,3 +113,28 @@ click and sending back the "Download" link.
 Because the Turnstile widget fails identically in every environment tried (Chromium, Chrome,
 WebKit, Selenium, CDP-only, real mouse on a desktop, 4 different IPs), the site's free-link
 gate looks broken rather than merely strict.
+
+
+## Round 4 (26 Dec 2026) — rebuilt to the real app screens
+
+Tom sent five screenshots from the actual CommBank iPhone app (1320×2868 = 440×956 @3x):
+Home (scrolled to the widgets), Accounts Overview (top and scrolled), Inbox (top and later).
+They are filed in `research/screenshots/actual-app/` and the clone was rebuilt to match them.
+
+What changed:
+- New design system: floating pill tab bar (64px, active pill #E7E7E7, yellow diamond only when Home is
+  active — outline when not), sticky header (profile avatar 47px, utility pill), sticky Accounts
+  header + Overview/Insights tabs, blue banners, Inter variable font served locally.
+- Home: 4 shortcut cards (Bills & payments, Truyu, Investing Hub, Products and features), Weekly cash
+  flow (Income $1,152 yellow / Spending $1,927 orange, 21 - 27 Dec (resets tomorrow)), Weekly budgets
+  ($69 over and resets tomorrow; Eating out & takeaway $81 left 19%; Entertainment $150 over 100%),
+  Edit widgets + Log off.
+- Accounts: six accounts with exact numbers — NetBank Saver 062-692 4118 0913 ($130.25),
+  Complete Access 063-106 1067 3206 (avail $2.31 / bal $10.28), CDIA 067-167 2851 8340 ($0.00),
+  Smart Access 067-873 1954 4570 (-$108.47), Smart Access 067-873 2545 6331 ($0.00),
+  CommSec Shares 3920813 ($0.00, $0.00 (0.00%)); Total $32.06, Credits $140.53, Debits -$108.47.
+- Inbox: Notifications (0) / Bank messages (36), NetBank banner with "Go to NetBank", All/Unread + Mark
+  all as read, December/November/October/September groups, Important badges (outlined hexagon), unread dots.
+- Verification: tools/shots.py renders the PWA at 440×956; row positions of every text band were
+  measured and aligned to the real screenshots (research/shots/*.gray band script); the side-by-side
+  sheets are in research/compare/. tests/smoke.py rewritten for the new UI: 10/10 pass, 0 errors.

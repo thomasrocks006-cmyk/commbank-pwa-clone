@@ -6,3 +6,4 @@ research/localproxy.py
 research/hunt/chrome_*/
 *.gray
 research/shots/*.raw
+research/hunt/chrome_*/

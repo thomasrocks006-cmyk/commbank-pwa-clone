@@ -212,3 +212,47 @@ white tile + yellow diamond with the amber fold — 192, 512, maskable 512, appl
 167, 152, 120. Matches the real home-screen icon in Tom's screenshot (white squircle, diamond).
 Also: service worker v5; controllerchange reloads so an installed phone picks up new builds itself.
 Tap highlight/selection tuned for a native feel. Smoke: 11 checks (added `icons`) all pass.
+
+## Round 8 (27 Dec 2026) — Home rebuilt to the real screen (G2), full-screen fit, every screen re-cross-checked
+
+Tom sent G1 (his phone showing the clone), G2 (the REAL CommBank home) and G3 (login) and said the
+clone looked nothing like the real layout and did not fill the screen.
+
+### What the real Home actually is (G2, measured at 440 space)
+- header 66–101, **"Hi Thomas"** 138–160 (30px), pale-yellow **CommBank Yello** badge (#FCF9BE)
+  190–198, search bar "Search “Contact us”" 214–258 (44 tall, border #D9D8D2, mic right).
+- **Yellow accounts hero card** 280–392: bright top #F8ED55 with "NetBank Saver" + ••• , black
+  **Transfer** pill (32 tall) and right-aligned **$amount 16px bold** + "Balance …" 12px; then
+  pale **gradient rows #FEFAB4 → #FFFFEB** for Complete Access and CDIA (row pitch 56, 18px padding).
+- quick actions 520–612 (labels 645/664), Weekly cash flow card 723…, bg #F8F7F2, then budgets.
+- Header help icon is a circled "?", not a speech bubble.
+The clone's old Home ("Good afternoon, Thomas" + 3 bare rows) had never been matched to this top
+section (round 4 only ever saw the scrolled part). Rebuilt: greet / badge / search / hero card.
+Row-darkness band comparison after tuning: every band within 0–4px of G2.
+
+### Full screen (standalone on iPhone)
+- The grey strip at the top was **body background #EDEDEA painting the safe-area** → base bg is now
+  #fff (home cream gradient starts at #FFFFF4 as in the real screen).
+- `html.standalone{--sab:0px}`: the real tab bar sits 20px from the bottom edge (G2: icons 886–907),
+  our extra safe-area inset pushed it 34px too high and left a 66px gap — now tab bar bottom = 20.
+- splash: real icon is 144×144 at y=9 overlapping the status bar, green #99E78C (was 96px at 92,
+  #B6FF3B); statusbar is transparent during splash and no longer blocks taps (pointer-events none).
+
+### Other screens (re-cross-checked with tools/cmp_bands.py row-profile matching)
+home top −1px · home scrolled 0 · accounts −1 · accounts scrolled −2 · inbox 1 −1 · inbox 2 −1 ·
+account detail C 0 · tx list A +3 (scroll 900) · tx list B +4 (scroll 440) · splash 0 · PIN E −1 ·
+receipt 0 (score 0.0079, was 0.0327).
+- **Inbox**: real app pins header+tabs+banner; only the list scrolls (inbox-1 scrolled still shows the
+  same top chrome). Restructured with `.inbox-top` sticky; filters scroll with the list.
+- **Transaction list**: day headers are **sticky** in the real app (A shows "Fri 25 Dec" pinned with
+  the earlier row hidden behind it); rows pitch 72 (was 74); first day header 589 ✓ (was 581).
+- **Receipt** rebuilt from the real screen: page bg **#F8F7F2**, full-bleed white cards (r16, 8–10
+  gaps), icon 42 yellow #F8ED55, payee 20.5 regular, amount 31 bold, date/receipt 15.5/16 grey,
+  Payment details heading 20 (padding 33), divider at 12/31, value grey, Spend details row dark;
+  bands 74/187/264/318/346/424/480/566/589/612/688/751 vs real 74/187/264/318/346/424/480/566/589/612/688/751.
+- Header share+help now one white pill (as on the real receipt).
+- Referenced receipt screenshot filed: research/screenshots/actual-app/receipt-weatherby.png
+  (from state/images/upload_vk0sro6y.png).
+- tests/smoke.py: greeting assertion updated to "Hi Thomas"; 11/11 pass.
+- tools/cmp_bands.py (new): objective profile comparison used for every screen; tools/shots.py now
+  uses fixed scroll offsets for A/B.

@@ -93,3 +93,16 @@ vars, html.standalone rules, native touch tweaks), `pwa/index.html` (icons, view
 `tools/mkicons.py` (icon-120/152/167/180/192/512, maskable-512, apple-touch-icon),
 `tests/smoke.py` (11 checks incl. icons), `notes/FINDINGS.md`.
 **New shots:** `research/shots/standalone-accounts.png`, `standalone-home.png`.
+
+## Round 8 update (27 Dec 2026)
+
+**New inputs:** `research/screenshots/actual-app-4/` G1 (phone showing clone), G2 (real home),
+G3 (login); `research/screenshots/actual-app/receipt-weatherby.png` (filed from state/images).
+**New tools:** `tools/cmp_bands.py` (row-profile cross-check for all 12 screen pairs).
+**Changed:** `pwa/app.js` (Hi Thomas home, Yello badge, search bar, yellow hero card, mic icon,
+circled-? help icon, inbox pinned top restructure), `pwa/app.css` (home hero styles, tx-day sticky
+headers, tx padding 15/16, receipt rebuild, standalone --sab 0, body bg white, splash 144),
+`pwa/index.html` (splash svg 144 / #99E78C), `pwa/sw.js` v5, `tools/shots.py` (scroll anchors),
+`tests/smoke.py` (Hi Thomas).
+**New evidence:** `research/compare3/*` (12 side-by-sides incl. cmp-home-top, cmp-receipt2, cmp-txlist-A/B),
+`research/shots/standalone-final-home.png`, `research/shots/standalone-sb62.png`.

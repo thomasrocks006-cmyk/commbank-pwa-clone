@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}
 }
 
 /* ---------- ios status bar (fixed over scrolling content) ---------- */
-.statusbar{position:absolute;top:0;left:0;right:0;height:54px;z-index:20;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 14px;font-size:17px;font-weight:600;letter-spacing:.2px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.statusbar{position:absolute;top:0;left:0;right:0;height:54px;z-index:20;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 14px;font-size:17px;font-weight:600;letter-spacing:.2px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:70;pointer-events:none}
 body.is-home .statusbar{background:linear-gradient(180deg,#FDFDF0 0%,rgba(255,255,255,.86) 100%)}
 .statusbar .sb-l{display:flex;align-items:center;gap:5px}
 .statusbar .sb-r{display:flex;align-items:center;gap:6px}
@@ -33,7 +33,7 @@ body.is-home .statusbar{background:linear-gradient(180deg,#FDFDF0 0%,rgba(255,25
 .battery{width:28px;height:14px;border-radius:4px;background:#4CD964;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;position:relative;padding-right:5px}
 .battery:after{content:"";position:absolute;right:-3px;top:4px;width:2px;height:6px;border-radius:0 2px 2px 0;background:#8E8E93}
 .battery .bolt{position:absolute;right:1px;top:2px}
-.home-grad{display:none;position:absolute;left:0;right:0;top:0;height:170px;background:linear-gradient(180deg,#FDFDF0 0%,#FFFFFF 100%);pointer-events:none;z-index:0}
+.home-grad{display:none;position:absolute;left:0;right:0;top:0;height:170px;background:linear-gradient(180deg,#FFFFF4 0%,#FFFFFF 100%);pointer-events:none;z-index:0}
 body.is-home .home-grad{display:block}
 
 /* ---------- scroll area ---------- */
@@ -255,7 +255,7 @@ button.shortcut,button.tile{font:inherit;color:inherit}
 .statusbar .island{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:118px;height:36px;border-radius:18px;background:#000}
 .battery{background:#1A1A1A;padding-right:0;width:30px;height:15px;border-radius:4px;font-size:11px}
 
-.splash{position:absolute;inset:0;background:#fff;z-index:60;display:grid;place-items:start center;padding-top:calc(38px + var(--sb))}
+.splash{position:absolute;inset:0;background:#fff;z-index:60;display:grid;place-items:start center;padding-top:9px}
 .splash[hidden]{display:none}
 .splash svg{filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
 
@@ -302,10 +302,10 @@ button.shortcut,button.tile{font:inherit;color:inherit}
 
 /* transaction list */
 .tx-list{margin-top:6px}
-.tx-day{display:flex;gap:8px;align-items:baseline;margin:32px 0 12px;font-size:15px}
+.tx-day{display:flex;gap:8px;align-items:baseline;margin:1px 0 4px;padding:31px 0 8px;font-size:15px;position:sticky;top:calc(var(--sb) + 58px);z-index:6;background:#fff}
 .tx-day b{font-weight:600}
 .tx-day span{color:var(--grey)}
-.tx{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:16px 0 17px;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit}
+.tx{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:15px 0 16px;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit}
 .tx-ic{width:40px;height:40px;border-radius:50%;background:#F2F2F2;color:#555;display:grid;place-items:center;flex:none}
 .tx-ic svg{width:21px;height:21px}
 .tx-body{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -348,7 +348,7 @@ button.shortcut,button.tile{font:inherit;color:inherit}
 .acct-rowline .k{color:#1A1A1A}
 .acct-rowline .num{color:var(--grey)}
 
-.acct-top + .acct-card ~ .tx-list > .tx-day:first-child{margin-top:20px}
+.acct-top + .acct-card ~ .tx-list > .tx-day:first-child{margin-top:-9px}
 
 /* ---------- tx detail refinements ---------- */
 .app.txpage{background:#F7F7F7}
@@ -374,3 +374,64 @@ html,body{overscroll-behavior:none}
 body{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation}
 body *{-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text}
+
+/* ---------- round 8: real Home layout (Hi Thomas, Yello badge, search, yellow accounts hero) ---------- */
+html,body{background:#fff}
+body.is-home{background:#FFFFFF}
+@media (min-width:760px) and (min-height:860px){ body{background:#E7E7E3} }
+html.standalone{--sab:0px}
+
+.greet{font-size:30px;font-weight:650;letter-spacing:-.4px;line-height:1.1;margin:22px 0 0}
+.yello-badge{display:inline-block;background:#FCF9BE;border-radius:6px;padding:5px 9px;font-size:12.5px;font-weight:500;color:#111;margin-top:17px}
+.searchbar{display:flex;align-items:center;gap:10px;width:100%;height:44px;border:1px solid #D8D8D8;border-radius:10px;padding:0 14px;margin-top:14px;background:#fff;color:#6E6E6E;font-size:16px;text-align:left}
+.searchbar svg{width:20px;height:20px;color:#1A1A1A;flex:none}
+.searchbar span{flex:1}
+
+.hero-acc{margin-top:20px;border-radius:16px;overflow:hidden;background:#FFFFEB}
+.hero-main{background:#F8ED55;padding:14px 16px 11px}
+.hero-row{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.hero-dots{font-size:15px;letter-spacing:1px}
+.hero-actions{display:flex;justify-content:space-between;align-items:flex-end;margin-top:46px}
+.hero-transfer{background:#1E1E1E;color:#fff;font-size:13px;font-weight:600;border-radius:16px;padding:0 20px;height:32px}
+.hero-bal{text-align:right}
+.hero-amt{font-size:16px;font-weight:700;letter-spacing:-.1px;line-height:1.2}
+.hero-sub{font-size:12px;color:#1A1A1A;opacity:.72;margin-top:4px}
+.hero-rows{background:linear-gradient(180deg,#FEFAB4,#FFFFEB)}
+.hero-line{display:flex;justify-content:space-between;width:100%;padding:18px 16px;font-size:15px;color:#1A1A1A}
+.hero-line b{font-weight:600}
+
+.widget{background:#F8F7F2}
+
+body.splashing .statusbar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* round 8: inbox header, tabs and NetBank banner are pinned; only the list scrolls (as in the real app) */
+.inbox-top{position:sticky;top:calc(var(--sb) + 5px);z-index:12;background:#fff;margin:calc(var(--sb) + 5px) -16px 0;padding:0 16px}
+.inbox-top .inbox-head{margin-top:0}
+.inbox-body{margin-top:0}
+
+/* ---------- round 8: receipt screen rebuilt to the real measurements (upload_vk0sro6y) ---------- */
+.app.txpage{background:#F8F7F2}
+.app.txpage .acct-top{background:#fff;border-bottom:none}
+.app.txpage .acct-top.tx-top{margin-bottom:0}
+.app.txpage .tx-hero{background:#fff;border-radius:0 0 16px 16px;padding:14px 16px 24px;margin:0 -16px}
+.app.txpage .tx-badge{width:42px;height:42px;margin-bottom:16px}
+.app.txpage .tx-badge svg{width:26px;height:26px}
+.app.txpage .tx-name{font-size:20.5px;font-weight:400;line-height:1.3}
+.app.txpage .tx-kind{font-size:20.5px;color:#1A1A1A;margin-top:0}
+.app.txpage .tx-big{font-size:31px;margin-top:24px;line-height:1.15}
+.app.txpage .tx-when{font-size:15.5px;margin-top:21px;line-height:1.25}
+.app.txpage .tx-receipt{font-size:16px;margin-top:7px;line-height:1.25}
+.app.txpage .tx-card{border-radius:16px;padding:24px 16px 25px;margin:10px -16px 0}
+.app.txpage .tx-card:last-child{padding-bottom:120px}
+.app.txpage .tx-card h4{font-size:20px;font-weight:500;margin:0 0 33px}
+.app.txpage .tx-card + .tx-card h4{margin-bottom:40px}
+.app.txpage .tx-card .kv{padding:0 0 2px;font-size:15px}
+.app.txpage .tx-card .kv-k{color:#1A1A1A}
+.app.txpage .tx-card .kv-v{font-weight:400;color:var(--grey)}
+.app.txpage .tx-card .divider{margin:12px 0 31px}
+.app.txpage .tx-tools{background:#fff;border:1px solid #E6E5E0;border-radius:22px;padding:2px;gap:0}
+.app.txpage .tx-tools .icon-circle{border-color:transparent;box-shadow:none;width:38px;height:38px}
+.app.txpage .tx-badge{background:#F8ED55}
+.app.txpage .tx-card:last-child .kv-v{color:#1A1A1A}
+.app.txpage .spend-ic{background:transparent;width:22px;height:22px}
+.app.txpage .spend-ic svg{width:21px;height:21px;stroke:#1A1A1A}

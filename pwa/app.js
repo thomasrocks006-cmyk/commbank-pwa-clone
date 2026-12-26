@@ -16,7 +16,8 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const I = {
   user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="3.5"/><path d="M4.8 19.6c.7-3.4 3.6-5.4 7.2-5.4s6.5 2 7.2 5.4"/></svg>',
   mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="5" width="18.8" height="14" rx="2.6"/><path d="m3.4 7.2 8.6 6.2 8.6-6.2"/></svg>',
-  help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 4.8h15.2a2 2 0 0 1 2 2v7.6a2 2 0 0 1-2 2h-7.4L7.6 20.4v-4H4.4a2 2 0 0 1-2-2V6.8a2 2 0 0 1 2-2Z"/><text x="12" y="14.2" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor" stroke="none" font-family="Arial,sans-serif">?</text></svg>',
+  help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1Z"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.4 4.4"/></svg>',
   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
@@ -74,7 +75,7 @@ const I = {
   diamond: '<svg viewBox="0 0 48 48" width="65" height="65" aria-hidden="true"><path d="M24 3 45 24 24 45 3 24Z" fill="#FFD400"/><path d="M24 45 45 24H24Z" fill="#E0A800"/></svg>',
   faceid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10v1.2M15 10v1.2M9.4 15a3.6 3.6 0 0 0 5.2 0"/></svg>',
   del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6-6.5L9 5.5Z"/><path d="m12.5 9.5 4.5 5M17 9.5l-4.5 5"/></svg>',
-  splash: '<svg viewBox="0 0 120 120" width="96" height="96"><rect width="120" height="120" rx="28" fill="#111"/><path d="M30 46V36a8 8 0 0 1 8-8h9M82 28h9a8 8 0 0 1 8 8v10M99 74v10a8 8 0 0 1-8 8h-9M38 92h-9a8 8 0 0 1-8-8V74" stroke="#B6FF3B" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M46 50v6M74 50v6" stroke="#B6FF3B" stroke-width="5.5" stroke-linecap="round"/><path d="M60 48v16c0 2-1 3.2-3.2 3.2" stroke="#B6FF3B" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M45 75c4.5 5.5 9.5 7.5 15 7.5s10.5-2 15-7.5" stroke="#B6FF3B" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg>',
+  splash: '<svg viewBox="0 0 120 120" width="96" height="96"><rect width="120" height="120" rx="28" fill="#111"/><path d="M30 46V36a8 8 0 0 1 8-8h9M82 28h9a8 8 0 0 1 8 8v10M99 74v10a8 8 0 0 1-8 8h-9M38 92h-9a8 8 0 0 1-8-8V74" stroke="#99E78C" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M46 50v6M74 50v6" stroke="#99E78C" stroke-width="5.5" stroke-linecap="round"/><path d="M60 48v16c0 2-1 3.2-3.2 3.2" stroke="#99E78C" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M45 75c4.5 5.5 9.5 7.5 15 7.5s10.5-2 15-7.5" stroke="#99E78C" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg>',
   mc: '<svg viewBox="0 0 40 24" width="38" height="24" aria-hidden="true"><circle cx="14" cy="12" r="11" fill="#EB001B"/><circle cx="26" cy="12" r="11" fill="#F79E1B" fill-opacity=".85"/></svg>'
 };
 
@@ -275,10 +276,31 @@ function budgetsWidget() {
       </div>`).join('')}
   </section>`;
 }
+function homeHero() {
+  const a = S.accounts[0];
+  const others = S.accounts.slice(1, 3);
+  return `<section class="hero-acc">
+    <div class="hero-main">
+      <div class="hero-row"><span class="hero-name">${a.name}</span><button class="hero-dots" data-go="#/accounts" aria-label="Accounts">•••</button></div>
+      <div class="hero-actions">
+        <button class="hero-transfer" data-sheet="transfer" data-from="${a.id}">Transfer</button>
+        <div class="hero-bal">
+          <div class="hero-amt">${fmt(a.balance)}</div>
+          <div class="hero-sub">Balance ${fmt(a.balance)}</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-rows">
+      ${others.map(o => `<button class="hero-line" data-go="#/account/${o.id}"><span>${o.name}</span><b>${fmt(o.balance)}</b></button>`).join('')}
+    </div>
+  </section>`;
+}
 function homeView() {
   return `${headerHome()}
-    <h1 class="page-title">Good afternoon, ${S.user.name}</h1>
-    <div class="acc-list home-acc">${S.accounts.slice(0, 3).map(homeAccRow).join('')}</div>
+    <h1 class="greet">Hi ${S.user.name}</h1>
+    <button class="yello-badge" data-go="#/yello">CommBank Yello</button>
+    <button class="searchbar" data-sheet="search">${I.search}<span>Search “Contact us”</span>${I.mic}</button>
+    ${homeHero()}
     <div class="shortcuts">${SHORTCUTS.map(s => `<button class="shortcut ${s.beige ? 'beige' : ''}" data-act="shortcut" data-key="${s.key}">
         <span class="box">${I[s.icon]}</span><span>${s.html || s.label}</span></button>`).join('')}</div>
     ${cashflowWidget()}
@@ -493,18 +515,19 @@ function inboxView() {
       : `<p class="muted" style="padding:28px 4px">No notifications.</p>`;
   } else {
     const list = S.messages.filter(m => S.inboxFilter !== 'unread' || m.unread);
-    body = `${S.bannerInbox ? `<div class="banner full">
-        <div class="bt">To delete multiple bank messages at once, you’ll need to log on to NetBank.<div><button class="link-u" data-act="netbank">Go to NetBank</button></div></div>
-        <button class="bx" data-act="dismiss-inbox-banner" aria-label="Dismiss">${I.x}</button>
-      </div>` : ''}
-      <div class="filter-row">
+    body = `<div class="filter-row">
         <button class="pill-btn ${S.inboxFilter === 'all' ? 'active' : ''}" data-act="inbox-filter" data-f="all">All</button>
         <button class="pill-btn ${S.inboxFilter === 'unread' ? 'active' : ''}" data-act="inbox-filter" data-f="unread">Unread</button>
         <button class="mark" data-act="mark-all-read">Mark all as read</button>
       </div>
       ${groupMessages(list)}`;
   }
-  return `<div class="inbox-head">
+  const banner = (view === 'bank' && S.bannerInbox) ? `<div class="banner full">
+        <div class="bt">To delete multiple bank messages at once, you’ll need to log on to NetBank.<div><button class="link-u" data-act="netbank">Go to NetBank</button></div></div>
+        <button class="bx" data-act="dismiss-inbox-banner" aria-label="Dismiss">${I.x}</button>
+      </div>` : '';
+  return `<div class="inbox-top">
+    <div class="inbox-head">
       <button class="icon-circle" data-act="inbox-back" aria-label="Close">${I.x}</button>
       <h1>Inbox</h1>
       <button class="icon-circle" data-sheet="inbox-settings" aria-label="Inbox settings">${I.gear}</button>
@@ -513,7 +536,9 @@ function inboxView() {
       <button class="${view === 'notif' ? 'active' : ''}" data-act="inbox-tab" data-tab="notif">Notifications (0)</button>
       <button class="${view === 'bank' ? 'active' : ''}" data-act="inbox-tab" data-tab="bank">Bank messages (40)</button>
     </div>
-    ${body}`;
+    ${banner}
+  </div>
+  <div class="inbox-body">${body}</div>`;
 }
 
 /* ------------------------------------------------------------------ pay / cards / yello / ceba / profile */
@@ -844,7 +869,8 @@ render();
   const sp = document.getElementById('splash');
   if (!sp) return;
   sp.hidden = false;
-  setTimeout(() => { sp.hidden = true; }, 900);
+  document.body.classList.add('splashing');
+  setTimeout(() => { sp.hidden = true; document.body.classList.remove('splashing'); }, 900);
 })();
 
 /* service worker */

@@ -39,10 +39,12 @@ def main():
         page.evaluate("localStorage.setItem('cbaCloneV3', JSON.stringify({authed:true}))")
         page.goto(url + "#/home"); page.reload(); page.wait_for_timeout(1200)
 
-        def shot(name, route, anchor=None):
+        def shot(name, route, anchor=None, scroll=None):
             page.goto(url + "#" + route); page.wait_for_timeout(400)
             if anchor:
                 page.evaluate(SETTOP, list(anchor)); page.wait_for_timeout(250)
+            if scroll is not None:
+                page.evaluate("(y) => { document.querySelector('#app').scrollTop = y; }", scroll); page.wait_for_timeout(250)
             page.screenshot(path=str(OUT / name))
 
         # round 4 states (regression)
@@ -55,8 +57,9 @@ def main():
 
         # round 5 states
         shot("account-complete-top.png", "/account/complete")
-        shot("account-complete-b.png", "/account/complete", (".tx-day", 0, 140))
-        shot("account-complete-a.png", "/account/complete", (".tx-day", 1, 140))
+        # scrolled states A and B (scroll offsets found by band matching to the real screens)
+        shot("account-complete-b.png", "/account/complete", None, 440)
+        shot("account-complete-a.png", "/account/complete", None, 900)
         # transaction detail: the 23 Dec Weatherby payment (receipt N322369415815)
         txid = page.evaluate("""() => { const a = window.TXDATA.complete || []; const i = a.findIndex(x => x.ref === 'N322369415815'); return i >= 0 ? 'c' + (i + 1) : null; }""")
         shot("tx-weatherby.png", "/tx/" + str(txid))

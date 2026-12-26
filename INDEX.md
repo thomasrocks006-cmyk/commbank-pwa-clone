@@ -54,3 +54,18 @@ evidence copies are already in `research/ipa-evidence/`. Astify wallet key is in
   `research/commbank_home.html`, `research/pdf/page-12.png`, `page-13.png`, `pg-19.png`, `pg-20.png`.
 - Mutated: `NORTH-STAR.csv`, `ROADMAP.csv`, `README.md` (initialised by the roadmap tool, then filled).
 - Removed: none.
+
+## Round 4 update (26 Dec 2026)
+
+**New inputs:** 5 real CommBank iPhone screenshots from Tom (1320×2868 @3x) → filed as
+`research/screenshots/actual-app/{home,inbox-1,inbox-2,accounts-top,accounts-scrolled}.png`
+plus `cmp-*.png` 440-wide copies.
+**New files:** `pwa/fonts/inter-var.woff2` (Inter variable), `tools/shots.py` (Playwright 440×956
+screenshot harness), `research/shots/*.png` (clone renders), `research/compare/*.png` (side-by-sides).
+**Changed:** `pwa/app.css` + `pwa/app.js` rebuilt to the real design (Home, Accounts, Inbox, floating
+tab bar, sticky headers, Inter), `pwa/index.html` (statusbar + gradient), `pwa/sw.js` (v2 + font),
+`tests/smoke.py` (rewritten, 10 checks pass), `tests/live_check.py`, `SCREENS.csv`, `CHECKS.csv`,
+`ROADMAP.csv` (round 2 rows), `README.md`, `notes/FINDINGS.md`.
+**Removed:** Chrome profile dirs untracked from git (they broke the Pages tar with dangling symlinks);
+`.nojekyll` added so Pages serves the repo without Jekyll.
+**After snapshot:** GitHub Pages rebuilt successfully (run 51961212636, 14:28 UTC); live check OK.

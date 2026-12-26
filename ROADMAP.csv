@@ -29,3 +29,12 @@ R2-07,Rewrite smoke test for the new design and run it (10 checks),P2,asked,done
 R2-08,"Restyle Pay, Cards, CBA Yello, account detail, Ceba, profile and login to the new design system",P1,breadth,done,2,pwa/app.js,M1a,notes/shots,M1a+1
 R2-09,Update service worker cache (v2 + Inter font) and live check for the deployed build,P1,breadth,done,2,pwa/sw.js; tests/live_check.py,M1b,pwa/sw.js,M1b+1
 R2-10,"Add dark mode, install prompt and pull-to-refresh on top of the rebuilt design",P1,beyond,next,2,pwa/app.css,M1b,,
+R3-01,"Rebuild the Complete Access account detail to the real screen: inset yellow card, Available/Balance/Pending panel, Transfer/Pay/Manage pills, BSB row, weekly spend row, date-grouped transaction list, filter FAB",P2,asked,done,3,pwa/app.js accountView,M2a;M1a,research/compare2/cmp-C.png,M2a+1;M1a+1
+R3-02,"Build the full December ledger: 121 Complete Access rows + 57 NetBank Saver rows that reconcile to the cent (tools/ledger.py, verify_math.py)",P2,asked,done,3,tools/ledger.py; pwa/txdata.js,M2a,tools/verify_math.py,M2a+1
+R3-03,Held and returned payments: three $460 payments to Benjamin Peter Weatherby with different receipt numbers; 2 Dec and 18 Dec held for a security check and returned 4 Dec / 20 Dec,P2,asked,done,3,pwa/txdata.js,M2a,notes/FINDINGS.md,M2a+1
+R3-04,"Inbox: Payment on hold for a security check / Payment returned to your account messages for 18 Dec, 20 Dec, 02 Dec, 04 Dec",P2,asked,done,3,pwa/app.js messages,M2a,research/shots/inbox-0.png,M2a+1
+R3-05,"Transaction detail screen: dotted-ring badge, receipt number, Payment details (Description, Account details), Spend details",P2,asked,done,3,pwa/app.js txView,M2a,research/compare2/cmp-tx.png,M2a+1
+R3-06,"PIN screen: Enter your PIN, 4 dots, links, square panel keypad with Face ID and delete; splash screen; Dynamic Island status bar",P2,asked,done,3,pwa/app.js loginView; pwa/app.css,M2a,research/compare2/cmp-E.png,M2a+1
+R3-07,"New balances: Complete Access $87,324.62 (Pending -$7.97, Available $87,316.65), NetBank Saver $403,100.00; Total/Credits/Debits computed from balances",P2,asked,done,3,pwa/app.js DEFAULTS,M2a,tools/verify_math.py,M2a+1
+R3-08,"Rewrite the smoke test for round 5 (10 checks, all pass)",P2,asked,done,3,tests/smoke.py,M1b,CHECKS.csv,M1b+1
+R3-09,Add dark mode and an install prompt on the rebuilt screens,P1,beyond,next,3,pwa/app.css,M1b,,

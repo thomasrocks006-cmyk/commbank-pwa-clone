@@ -105,7 +105,7 @@ function seedTransactions() {
 
 const DEFAULTS = {
   authed: false,
-  user: { name: 'Lydia' },
+  user: { name: 'Thomas' },
   bannerAccounts: true,
   bannerInbox: true,
   inboxTab: 'bank',
@@ -165,8 +165,12 @@ const DEFAULTS = {
 
 let S = load();
 function load() {
-  try { const raw = localStorage.getItem(KEY); if (raw) return Object.assign(structuredClone(DEFAULTS), JSON.parse(raw)); } catch (e) {}
-  return structuredClone(DEFAULTS);
+  let st = null;
+  try { const raw = localStorage.getItem(KEY); if (raw) st = Object.assign(structuredClone(DEFAULTS), JSON.parse(raw)); } catch (e) {}
+  if (!st) st = structuredClone(DEFAULTS);
+  // older saved state (and pre-27 Dec builds) carried the placeholder name 'Lydia'
+  if (st.user && st.user.name === 'Lydia') st.user.name = 'Thomas';
+  return st;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 

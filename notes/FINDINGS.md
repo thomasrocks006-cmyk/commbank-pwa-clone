@@ -186,3 +186,10 @@ research/screenshots/actual-app/transaction-detail-weatherby.png) is the receipt
   blue 'Log on with NetBank password', square light-grey panel keypad with Face ID and delete.
 - Splash (D): white screen with the black/lime face-in-brackets app icon for 0.9 s at launch.
 - Status bar now the newer iOS look (Dynamic Island pill, 100% battery).
+
+## Round 6 (27 Dec 2026) — the account holder is Thomas, not Lydia
+
+`DEFAULTS.user.name` is `'Lydia'` → `'Thomas'` (home greeting "Good afternoon, Thomas",
+profile, Ceba greeting). `load()` also migrates any saved `cbaCloneV3` state that still
+carries the placeholder name, so existing phones update without clearing data.
+Smoke test now asserts "Good afternoon, Thomas" and that "Lydia" is gone: 10/10 pass.

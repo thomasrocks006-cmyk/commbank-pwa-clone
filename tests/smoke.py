@@ -38,6 +38,8 @@ async def main():
         await pg.wait_for_timeout(700)
         body = await pg.inner_text('body')
         assert 'Weekly cash flow' in body, 'home did not appear: ' + body[:120]
+        assert 'Good afternoon, Thomas' in body, 'name must be Thomas: ' + body[:200]
+        assert 'Lydia' not in body, 'stale name Lydia still shown'
         checks.append('login')
 
         # 2. home shell

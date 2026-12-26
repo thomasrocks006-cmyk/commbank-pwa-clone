@@ -38,3 +38,4 @@ R3-06,"PIN screen: Enter your PIN, 4 dots, links, square panel keypad with Face 
 R3-07,"New balances: Complete Access $87,324.62 (Pending -$7.97, Available $87,316.65), NetBank Saver $403,100.00; Total/Credits/Debits computed from balances",P2,asked,done,3,pwa/app.js DEFAULTS,M2a,tools/verify_math.py,M2a+1
 R3-08,"Rewrite the smoke test for round 5 (10 checks, all pass)",P2,asked,done,3,tests/smoke.py,M1b,CHECKS.csv,M1b+1
 R3-09,Add dark mode and an install prompt on the rebuilt screens,P1,beyond,next,3,pwa/app.css,M1b,,
+R4-01,Account holder name: Thomas not Lydia (defaults + migrate saved state),P1,asked,done,4,pwa/app.js DEFAULTS,M1b,tests/smoke.py,M1b+1

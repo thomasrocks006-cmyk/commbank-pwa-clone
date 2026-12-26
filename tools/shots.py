@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Screenshot the PWA at 440x956 (1x) in the states matching the real CommBank screenshots."""
+import threading, http.server, socketserver, functools, pathlib
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PWA = ROOT / "pwa"
+OUT = ROOT / "research" / "shots"
+OUT.mkdir(parents=True, exist_ok=True)
+PORT = 8811
+
+def serve():
+    h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(PWA))
+    socketserver.TCPServer.allow_reuse_address = True
+    httpd = socketserver.TCPServer(("127.0.0.1", PORT), h)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd
+
+SETTOP = """(args) => {
+  const [sel, idx, y] = args;
+  const app = document.querySelector('#app');
+  const el = idx === null ? document.querySelector(sel) : document.querySelectorAll(sel)[idx];
+  if (!el) { console.log('anchor not found', sel); return; }
+  const r = el.getBoundingClientRect(), a = app.getBoundingClientRect();
+  app.scrollTop += (r.top - a.top) - y;
+}"""
+
+def main():
+    serve()
+    url = f"http://127.0.0.1:{PORT}/index.html"
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(args=["--force-color-profile=srgb", "--font-render-hinting=none"])
+        ctx = b.new_context(viewport={"width": 440, "height": 956}, device_scale_factor=1)
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(url)
+        page.evaluate("localStorage.setItem('cbaCloneV2', JSON.stringify({authed:true}))")
+        page.goto(url + "#/home"); page.reload(); page.wait_for_timeout(600)
+
+        def shot(name, route, anchor=None):
+            page.goto(url + "#" + route); page.wait_for_timeout(350)
+            if anchor:
+                page.evaluate(SETTOP, list(anchor)); page.wait_for_timeout(250)
+            page.screenshot(path=str(OUT / name))
+
+        shot("home-0.png", "/home")
+        shot("home-shortcuts.png", "/home", (".shortcuts", None, 91))
+        shot("accounts-0.png", "/accounts")
+        shot("accounts-scrolled.png", "/accounts", (".acc", 3, 265))
+        shot("inbox-0.png", "/inbox")
+        shot("inbox-scrolled.png", "/inbox", (".month", 2, 60))
+        page.evaluate("localStorage.setItem('cbaCloneV2', JSON.stringify({authed:false}))")
+        page.goto(url + "#/login"); page.reload(); page.wait_for_timeout(400)
+        page.screenshot(path=str(OUT / "login.png"))
+        print("errors:", errors)
+        b.close()
+
+if __name__ == "__main__":
+    main()

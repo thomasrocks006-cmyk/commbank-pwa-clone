@@ -3,3 +3,6 @@ node_modules/
 research/chrome_*_prof/
 research/bd_zone.json
 research/localproxy.py
+research/hunt/chrome_*/
+*.gray
+research/shots/*.raw

@@ -1,5 +1,0 @@
-2026/12/26-11:22:38.187 35135c Creating DB /workspace/ironbark/dev/commbank-pwa/research/hunt/chrome_c117_prof/Default/Local Storage/leveldb since it was missing.
-2026/12/26-11:22:38.232 35135c Reusing MANIFEST /workspace/ironbark/dev/commbank-pwa/research/hunt/chrome_c117_prof/Default/Local Storage/leveldb/MANIFEST-000001
-2026/12/26-11:37:42.172 351360 Level-0 table #5: started
-2026/12/26-11:37:42.184 351360 Level-0 table #5: 96342 bytes OK
-2026/12/26-11:37:42.192 351360 Delete type=0 #3

@@ -16,7 +16,8 @@ async def main():
             await pg.locator(f'[data-k="{k}"]').click(); await pg.wait_for_timeout(70)
         await pg.wait_for_timeout(700)
         body = await pg.inner_text('body')
-        assert 'Hi Lydia' in body
+        assert 'Weekly cash flow' in body, body[:200]
+        assert 'NetBank Saver' in await pg.evaluate("() => fetch('app.js').then(r => r.text())")
         sw = await pg.evaluate("() => navigator.serviceWorker.getRegistration().then(r => !!r)")
         man = await pg.evaluate("() => fetch('manifest.webmanifest').then(r => r.json()).then(m => m.short_name)")
         print('LIVE OK | sw registered:', sw, '| manifest:', man, '| errors:', errs[:3])

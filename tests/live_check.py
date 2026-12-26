@@ -17,7 +17,8 @@ async def main():
         await pg.wait_for_timeout(700)
         body = await pg.inner_text('body')
         assert 'Weekly cash flow' in body, body[:200]
-        assert 'Good afternoon, Thomas' in body and 'Lydia' not in body
+        assert 'Hi Thomas' in body and 'Lydia' not in body
+        assert 'CommBank Yello' in body and 'Search “Contact us”' in body
         assert 'NetBank Saver' in await pg.evaluate("() => fetch('app.js').then(r => r.text())")
         sw = await pg.evaluate("() => navigator.serviceWorker.getRegistration().then(r => !!r)")
         man = await pg.evaluate("() => fetch('manifest.webmanifest').then(r => r.json()).then(m => m.short_name)")

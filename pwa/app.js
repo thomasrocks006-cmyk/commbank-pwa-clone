@@ -1,5 +1,5 @@
-/* CommBank PWA clone — rebuilt 26 Dec 2026 to match 5 real iPhone screenshots
-   (Home, Accounts ×2 scroll positions, Inbox ×2 scroll positions), 1320×2868 @3x = 440×956 CSS px. */
+/* CommBank PWA clone — round 5 (27 Dec 2026): account detail + full December ledger,
+   held/returned payments, transaction detail, PIN keypad redesign, splash. */
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -15,6 +15,7 @@ const I = {
   info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.4" stroke-linecap="round"/><circle cx="12" cy="7.7" r="1.1" fill="currentColor" stroke="none"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8.5 7.5M12 4l3.5 3.5"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   imp: '<svg viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="1.9"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4L12 2.8Z"/><path d="M12 8v5.2" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="#B3261E" stroke="none"/></svg>',
@@ -23,7 +24,6 @@ const I = {
   /* status bar */
   signal: '<svg width="18" height="12" viewBox="0 0 18 12" fill="#000"><rect x="0" y="7.4" width="3" height="4.6" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.4" width="3" height="9.6" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>',
   wifi: '<svg width="17" height="12" viewBox="0 0 17 12" fill="none"><path d="M1.2 4.2a10.6 10.6 0 0 1 14.6 0" stroke="#000" stroke-width="1.8" stroke-linecap="round"/><path d="M4.1 7a6.4 6.4 0 0 1 8.8 0" stroke="#000" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.5" cy="10.3" r="1.5" fill="#000"/></svg>',
-  bolt: '<svg width="8" height="10" viewBox="0 0 8 10" fill="#fff"><path d="M4.6 0 0 5.6h2.8L2.4 10 7.2 4.2H4.2L4.6 0Z"/></svg>',
   loc: '<svg width="11" height="14" viewBox="0 0 12 15"><path d="M7.8 1 1 14l3.4-5.2L11 6.6Z" fill="#000"/></svg>',
   bed: '<svg width="16" height="13" viewBox="0 0 16 13" fill="#000"><circle cx="4" cy="3.2" r="2"/><path d="M0 11.6V6.4h16v5.2h-1.6v-1.4H1.6v1.4H0Zm6.3-5.2h8v1.2h-8V6.4Zm-4.7 0h3.2v1.2H1.6V6.4Z"/></svg>',
 
@@ -46,21 +46,63 @@ const I = {
   sc_invest: '<svg viewBox="0 0 44 44" width="32" height="32" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 33 16 22l7 6.5L35 14"/><circle cx="7" cy="33" r="3.2" fill="#fff"/><circle cx="16" cy="22" r="3.2" fill="#fff"/><circle cx="23" cy="28.5" r="3.2" fill="#fff"/><circle cx="35" cy="14" r="3.6" fill="#FFE000"/></svg>',
   sc_products: '<svg viewBox="0 0 44 44" width="32" height="32" fill="none" stroke="#1A1A1A" stroke-width="2.2"><rect x="7" y="7" width="13" height="13" rx="3.2" fill="#fff"/><rect x="24" y="7" width="13" height="13" rx="3.2" fill="#FFE000"/><rect x="7" y="24" width="13" height="13" rx="3.2" fill="#fff"/><rect x="24" y="24" width="13" height="13" rx="3.2" fill="#fff"/></svg>',
 
-  /* misc tiles */
+  /* transaction type icons (grey circles) */
+  tx_transfer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h13.5m0 0-3.2-3.2m3.2 3.2-3.2 3.2M20 15.5H6.5m0 0 3.2-3.2m-3.2 3.2 3.2 3.2"/></svg>',
+  tx_fast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2" stroke-dasharray="3.2 2.8"/><path d="M8.6 12h6.8m0 0-2.4-2.4M15.4 12l-2.4 2.4"/></svg>',
+  tx_fee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h8l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5.5 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14.5 3.5v4h4"/><circle cx="9.6" cy="13.6" r="1.1"/><circle cx="13.6" cy="17.2" r="1.1"/><path d="m9.8 17.6 3.6-3.6"/></svg>',
+  tx_ent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.4a1.6 1.6 0 0 0 0 3.2V15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.4a1.6 1.6 0 0 0 0-3.2V9Z"/><path d="M10.6 7v10" stroke-dasharray="2 2"/></svg>',
+  tx_shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5.4 8.4h13.2l.9 11.2a1.4 1.4 0 0 1-1.4 1.5H5.9a1.4 1.4 0 0 1-1.4-1.5l.9-11.2Z"/><path d="M9 8.4a3 3 0 0 1 6 0"/></svg>',
+  tx_bill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="1.8"/><path d="M8.6 8h6.8M8.6 12h6.8M8.6 16h4"/></svg>',
+  tx_salary: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5.5m0 0-4.5 4.5M12 5.5l4.5 4.5"/></svg>',
+
+  /* misc */
   tile_pay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8.5h6M9 11.5h6M12 8.5V16"/></svg>',
   tile_bpay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10M7 13h6"/></svg>',
   tile_transfer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14m0 0-3-3m3 3-3 3M20 16H6m0 0 3-3m-3 3 3 3"/></svg>',
   tile_cardless: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9.5 8h5M9.5 12h5M9.5 16h2"/></svg>',
   send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-6 16-3.2-6.8L4 12Z"/></svg>',
-  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.4-.6L3 21l1.8-4.6A8 8 0 0 1 3.5 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 8.5 8.4Z"/></svg>'
+  filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="5.6"/><path d="m14.2 14.2 4.4 4.4M16.5 8.6h4M17.5 11.4h3"/></svg>',
+  insight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.4h-4.4"/><path d="M12 8.4v7M10 10.2c.4-.6 1.1-1 2-1 1 0 1.8.5 1.8 1.4 0 .8-.6 1.1-1.8 1.4-1.2.3-1.9.7-1.9 1.5 0 .9.8 1.4 1.9 1.4.9 0 1.6-.3 2-.9"/></svg>',
+  diamond: '<svg viewBox="0 0 48 48" width="65" height="65" aria-hidden="true"><path d="M24 3 45 24 24 45 3 24Z" fill="#FFD400"/><path d="M24 45 45 24H24Z" fill="#E0A800"/></svg>',
+  faceid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10v1.2M15 10v1.2M9.4 15a3.6 3.6 0 0 0 5.2 0"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6-6.5L9 5.5Z"/><path d="m12.5 9.5 4.5 5M17 9.5l-4.5 5"/></svg>',
+  splash: '<svg viewBox="0 0 120 120" width="96" height="96"><rect width="120" height="120" rx="28" fill="#111"/><path d="M30 46V36a8 8 0 0 1 8-8h9M82 28h9a8 8 0 0 1 8 8v10M99 74v10a8 8 0 0 1-8 8h-9M38 92h-9a8 8 0 0 1-8-8V74" stroke="#B6FF3B" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M46 50v6M74 50v6" stroke="#B6FF3B" stroke-width="5.5" stroke-linecap="round"/><path d="M60 48v16c0 2-1 3.2-3.2 3.2" stroke="#B6FF3B" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M45 75c4.5 5.5 9.5 7.5 15 7.5s10.5-2 15-7.5" stroke="#B6FF3B" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg>',
+  mc: '<svg viewBox="0 0 40 24" width="38" height="24" aria-hidden="true"><circle cx="14" cy="12" r="11" fill="#EB001B"/><circle cx="26" cy="12" r="11" fill="#F79E1B" fill-opacity=".85"/></svg>'
 };
 
 /* ------------------------------------------------------------------ format */
 const fmt = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmt0 = n => '$' + Number(n).toLocaleString('en-AU');
+const round2 = n => Math.round(n * 100) / 100;
+
+/* ------------------------------------------------------------------ dates */
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const TD = (window.TXDATA && window.TXDATA.today) || '2026-12-27';
+function parseD(s) { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); }
+function dayLabel(iso) { const d = parseD(iso); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; }
+function relLabel(iso) {
+  const days = Math.round((parseD(TD) - parseD(iso)) / 86400000);
+  if (days <= 0) return 'Today';
+  if (days === 1) return 'Yesterday';
+  if (days <= 7) return days + ' days ago';
+  return '';
+}
+function to12(hhmm) { let [h, m] = hhmm.split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; let hh = h % 12; if (hh === 0) hh = 12; return `${String(hh).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ap}`; }
+function fullWhen(t) { const d = parseD(t.d); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${to12(t.t || '12:00')} (Syd/Melb time)`; }
 
 /* ------------------------------------------------------------------ state */
-const KEY = 'cbaCloneV2';
+const KEY = 'cbaCloneV3';
+
+function seedTransactions() {
+  const out = [];
+  const add = (acct, arr, pfx) => (arr || []).forEach((x, i) => {
+    out.push(Object.assign({ id: pfx + (i + 1), account: acct }, x, { ref: x.ref || ('N' + (310000000000 + (i + 1) * 7919 + (acct === 'netsaver' ? 500000 : 0))) }));
+  });
+  if (window.TXDATA) { add('complete', window.TXDATA.complete, 'c'); add('netsaver', window.TXDATA.netsaver, 'n'); }
+  return out;
+}
+
 const DEFAULTS = {
   authed: false,
   user: { name: 'Lydia' },
@@ -68,15 +110,15 @@ const DEFAULTS = {
   bannerInbox: true,
   inboxTab: 'bank',
   inboxFilter: 'all',
+  txFilter: 'all',
   accounts: [
-    { id: 'netsaver', name: 'NetBank Saver', number: '062-692 4118 0913', available: 130.25, balance: 130.25, icon: 'coins' },
-    { id: 'complete', name: 'Complete Access', number: '063-106 1067 3206', available: 2.31, balance: 10.28, icon: 'card' },
+    { id: 'netsaver', name: 'NetBank Saver', number: '062-692 4118 0913', available: 403100.00, balance: 403100.00, icon: 'coins' },
+    { id: 'complete', name: 'Complete Access', number: '063-106 1067 3206', available: 87316.65, balance: 87324.62, pending: -7.97, icon: 'card' },
     { id: 'cdia', name: 'CDIA', number: '067-167 2851 8340', available: 0, balance: 0, icon: 'graph' },
     { id: 'smart1', name: 'Smart Access', number: '067-873 1954 4570', available: -108.47, balance: -108.47, icon: 'card' },
     { id: 'smart2', name: 'Smart Access', number: '067-873 2545 6331', available: 0, balance: 0, icon: 'card' },
     { id: 'commsec', name: 'CommSec Shares', number: '3920813', available: null, balance: 0, icon: 'graph', shares: true }
   ],
-  totals: { credits: 140.53, debits: -108.47 },
   cashflow: { income: 1152, spending: 1927, foot: '21 - 27 Dec (resets tomorrow)' },
   budgets: {
     headline: '$69 over and resets tomorrow',
@@ -86,19 +128,30 @@ const DEFAULTS = {
     ]
   },
   messages: [
-    { id: 'm01', month: 'December', title: 'First-time payment to new account', sub: 'Successful transactions', date: '23 Dec', unread: true },
-    { id: 'm02', month: 'November', title: 'Security Alert: Please check a recent card transaction', sub: 'Security', date: '01 Nov', important: true, unread: false },
-    { id: 'm03', month: 'November', title: 'Security Alert: Please check a recent card transaction', sub: 'Security', date: '01 Nov', important: true, unread: true },
-    { id: 'm04', month: 'October', title: 'Successful payment', sub: 'Successful transactions', date: '28 Oct', unread: true },
-    { id: 'm05', month: 'October', title: 'Successful payment', sub: 'Successful transactions', date: '13 Oct', unread: true },
-    { id: 'm06', month: 'October', title: "Your statement's ready", sub: 'Online statements', date: '03 Oct', unread: true },
-    { id: 'm07', month: 'September', title: 'Successful payment', sub: 'Successful transactions', date: '30 Sep', unread: true },
-    { id: 'm08', month: 'September', title: 'Security Alert: Please check a recent card transaction', sub: 'Security', date: '27 Sep', important: true, unread: true },
-    { id: 'm09', month: 'September', title: 'Security Alert: Please check a recent card transaction', sub: 'Security', date: '27 Sep', important: true, unread: true }
+    { id: 'm01', month: 'December', date: '23 Dec', title: 'First-time payment to new account', sub: 'Successful transactions', unread: true,
+      body: 'Your payment of $460.00 to Benjamin Peter Weatherby has been sent. Receipt number N322369415815.' },
+    { id: 'm10', month: 'December', date: '20 Dec', title: 'Payment returned to your account', sub: 'Successful transactions', unread: true,
+      body: 'The $460.00 payment to Benjamin Peter Weatherby that we put on hold on 18 Dec has been returned to your Complete Access account (063-106 1067 3206). Nothing more is needed from you.' },
+    { id: 'm11', month: 'December', date: '18 Dec', title: 'Payment on hold for a security check', sub: 'Security', important: true, unread: true,
+      body: 'We’ve placed a temporary hold on your $460.00 payment to Benjamin Peter Weatherby while we complete a security check. This can happen with a first-time payment to a new payee. You don’t need to do anything – we’ll let you know as soon as the payment is on its way. Receipt number N320923476109.' },
+    { id: 'm12', month: 'December', date: '04 Dec', title: 'Payment returned to your account', sub: 'Successful transactions', unread: false,
+      body: 'The $460.00 payment to Benjamin Peter Weatherby that we put on hold on 2 Dec has been returned to your Complete Access account (063-106 1067 3206). Nothing more is needed from you.' },
+    { id: 'm13', month: 'December', date: '02 Dec', title: 'Payment on hold for a security check', sub: 'Security', important: true, unread: false,
+      body: 'We’ve placed a temporary hold on your $460.00 payment to Benjamin Peter Weatherby while we complete a security check. This can happen with a first-time payment to a new payee. You don’t need to do anything – we’ll let you know as soon as the payment is on its way. Receipt number N320912774863.' },
+    { id: 'm02', month: 'November', date: '01 Nov', title: 'Security Alert: Please check a recent card transaction', sub: 'Security', important: true, unread: false,
+      body: 'We noticed unusual activity on your card ending 6776. If this was not you, please check your recent transactions and contact us immediately.' },
+    { id: 'm03', month: 'November', date: '01 Nov', title: 'Security Alert: Please check a recent card transaction', sub: 'Security', important: true, unread: true,
+      body: 'We noticed unusual activity on your card ending 6776. If this was not you, please check your recent transactions and contact us immediately.' },
+    { id: 'm04', month: 'October', date: '28 Oct', title: 'Successful payment', sub: 'Successful transactions', unread: true },
+    { id: 'm05', month: 'October', date: '13 Oct', title: 'Successful payment', sub: 'Successful transactions', unread: true },
+    { id: 'm06', month: 'October', date: '03 Oct', title: "Your statement's ready", sub: 'Online statements', unread: true },
+    { id: 'm07', month: 'September', date: '30 Sep', title: 'Successful payment', sub: 'Successful transactions', unread: true },
+    { id: 'm08', month: 'September', date: '27 Sep', title: 'Security Alert: Please check a recent card transaction', sub: 'Security', important: true, unread: true },
+    { id: 'm09', month: 'September', date: '27 Sep', title: 'Security Alert: Please check a recent card transaction', sub: 'Security', important: true, unread: true }
   ],
   notifications: [],
   cards: [
-    { id: 'debit', type: 'debit', name: 'Complete Access Visa Debit', number: '4123 4567 8912 5678', expiry: '08/29', locked: false },
+    { id: 'debit', type: 'debit', name: 'Complete Access Visa Debit', number: '4123 4567 8912 6776', expiry: '08/29', locked: false },
     { id: 'credit', type: 'credit', name: 'Awards Mastercard', number: '5234 8812 3312 4419', expiry: '02/28', locked: false }
   ],
   yello: { tier: 'Gold', points: 91928, offers: [
@@ -107,19 +160,7 @@ const DEFAULTS = {
     { merchant: 'EVEN', offer: 'Win a $500 gift card', pts: '500 pts' },
     { merchant: 'Hopper', offer: '10% back on flight & hotel bookings', pts: 'Perk' }
   ] },
-  transactions: [
-    { id: 't1', account: 'smart1', date: '23 Dec', merchant: 'Woolworths Metro', category: 'Groceries', amount: -23.80 },
-    { id: 't2', account: 'smart1', date: '22 Dec', merchant: 'Salary — Ironbark Pty Ltd', category: 'Income', amount: 2140.00 },
-    { id: 't3', account: 'smart1', date: '22 Dec', merchant: 'Opal Travel', category: 'Transport', amount: -6.50 },
-    { id: 't4', account: 'smart1', date: '21 Dec', merchant: 'Netflix', category: 'Subscriptions', amount: -18.99 },
-    { id: 't5', account: 'smart1', date: '20 Dec', merchant: 'Ampol Foodary', category: 'Fuel', amount: -62.40 },
-    { id: 't6', account: 'smart1', date: '19 Dec', merchant: 'AGL Energy', category: 'Bills', amount: -186.20 },
-    { id: 't7', account: 'netsaver', date: '20 Dec', merchant: 'Transfer from Smart Access', category: 'Transfer', amount: 500.00 },
-    { id: 't8', account: 'netsaver', date: '19 Dec', merchant: 'Interest', category: 'Income', amount: 11.42 },
-    { id: 't9', account: 'complete', date: '18 Dec', merchant: 'Bunnings Warehouse', category: 'Home', amount: -148.50 },
-    { id: 't10', account: 'cdia', date: '17 Dec', merchant: 'CommSec settlement', category: 'Transfer', amount: 0 },
-    { id: 't11', account: 'smart2', date: '16 Dec', merchant: 'Qantas Airways', category: 'Travel', amount: -640.00 }
-  ]
+  transactions: seedTransactions()
 };
 
 let S = load();
@@ -138,8 +179,9 @@ let scrollMemo = {};
 function renderStatus(focus) {
   const sb = $('#statusbar');
   if (!sb) return;
-  sb.innerHTML = `<div class="sb-l"><span>00:08</span>${focus === 'bed' ? I.bed : I.loc}</div>` +
-    `<div class="sb-r">${I.signal}${I.wifi}<span class="battery">52<span class="bolt">${I.bolt}</span></span></div>`;
+  sb.innerHTML = `<div class="sb-l"><span>08:24</span>${focus === 'bed' ? I.bed : I.loc}</div>` +
+    `<span class="island" aria-hidden="true"></span>` +
+    `<div class="sb-r">${I.signal}${I.wifi}<span class="battery">100</span></div>`;
 }
 
 /* ------------------------------------------------------------------ router */
@@ -256,7 +298,9 @@ function accRow(a) {
     </div>
   </div>`;
 }
-function totalOf() { return S.accounts.reduce((s, a) => s + (a.shares ? 0 : a.balance), 0); }
+function creditsOf() { return round2(S.accounts.filter(a => !a.shares && a.balance > 0).reduce((s, a) => s + a.balance, 0)); }
+function debitsOf() { return round2(S.accounts.filter(a => !a.shares && a.balance < 0).reduce((s, a) => s + a.balance, 0)); }
+function totalOf() { return round2(creditsOf() + debitsOf()); }
 function accountsView(tab) {
   const t = tab || 'overview';
   return `<div class="acc-top">
@@ -279,8 +323,8 @@ function overviewBlock() {
     <div class="total-box">
       <div class="total-yellow"><span class="t">Total</span><span class="v">${fmt(totalOf())}</span></div>
       <div class="total-rows">
-        <div class="acc-row"><span class="k">Credits</span><span class="v">${fmt(S.totals.credits)}</span></div>
-        <div class="acc-row"><span class="k">Debits</span><span class="v">-${fmt(S.totals.debits).replace('-', '')}</span></div>
+        <div class="acc-row"><span class="k">Credits</span><span class="v">${fmt(creditsOf())}</span></div>
+        <div class="acc-row"><span class="k">Debits</span><span class="v">${fmt(debitsOf())}</span></div>
       </div>
     </div>
     <div class="bottom-grey"></div>`;
@@ -289,31 +333,123 @@ function insightsBlock() {
   return `${cashflowWidget()}
     <div class="widget">
       <div class="whead"><span>Upcoming bills</span></div>
-      <div class="bud"><div class="bud-row"><span>AGL Energy</span><span class="amt">$186.20</span></div><div class="bud-limit">Due 30 Dec</div></div>
+      <div class="bud"><div class="bud-row"><span>AGL Energy</span><span class="amt">$114.73</span></div><div class="bud-limit">Due 30 Dec</div></div>
       <div class="bud"><div class="bud-row"><span>Telstra</span><span class="amt">$65.00</span></div><div class="bud-limit">Due 2 Jan</div></div>
     </div>
     ${budgetsWidget()}`;
 }
 
-/* ------------------------------------------------------------------ account detail */
+/* ------------------------------------------------------------------ transactions helpers */
+const TX_ICON = { transfer: 'tx_transfer', fast: 'tx_fast', fee: 'tx_fee', ent: 'tx_ent', shop: 'tx_shop', bill: 'tx_bill', salary: 'tx_salary' };
+function txIcon(t) { return I[TX_ICON[t.ic] || 'tx_transfer']; }
+function txList(account) {
+  let list = S.transactions.filter(t => t.account === account);
+  if (S.txFilter === 'in') list = list.filter(t => t.amt > 0);
+  else if (S.txFilter === 'out') list = list.filter(t => t.amt < 0);
+  else if (S.txFilter === 'pending') list = list.filter(t => t.pending);
+  return list;
+}
+function groupTx(list) {
+  const out = []; let cur = null;
+  list.forEach(t => { if (!cur || cur.d !== t.d) { cur = { d: t.d, items: [] }; out.push(cur); } cur.items.push(t); });
+  out.forEach(g => g.items.sort((a, b) => (b.pending ? 1 : 0) - (a.pending ? 1 : 0)));
+  return out;
+}
+function txRow(t) {
+  const title = t.pending ? `<b>PENDING:</b> ${t.title}` : t.title;
+  const amtCls = t.pending ? 'tx-amt pend' : (t.amt > 0 ? 'tx-amt pos' : 'tx-amt');
+  return `<button class="tx ${t.pending ? 'pending' : ''}" data-act="open-tx" data-id="${t.id}">
+    <span class="tx-ic">${txIcon(t)}</span>
+    <span class="tx-body">
+      <span class="tx-title">${title}</span>
+      ${t.sub ? `<span class="tx-sub">${t.sub}</span>` : ''}
+      <span class="tx-cat">${t.cat}</span>
+    </span>
+    <span class="${amtCls}">${fmt(t.amt)}</span>
+  </button>`;
+}
+function txGroupsHTML(list) {
+  return groupTx(list).map(g => `<div class="tx-day"><b>${dayLabel(g.d)}</b><span>${relLabel(g.d)}</span></div>${g.items.map(txRow).join('')}`).join('');
+}
+function weekSpend(account) {
+  return round2(S.transactions.filter(t => t.account === account && !t.pending && t.amt < 0 && t.d >= '2026-12-21' && t.d <= '2026-12-27').reduce((s, t) => s + t.amt, 0));
+}
+
+/* ------------------------------------------------------------------ account detail (real screen) */
 function accountView(id) {
   const a = S.accounts.find(x => x.id === id);
   if (!a) return `<p>Account not found</p>`;
-  const txs = S.transactions.filter(t => t.account === id);
-  return `<div class="inbox-head">
+  const isCard = a.icon === 'card';
+  const list = txList(id);
+  const [bsb, ...rest] = a.number.split(' ');
+  const acctNo = rest.join(' ');
+  const ws = weekSpend(id);
+  return `<div class="acct-top">
       <button class="icon-circle" data-go="#/accounts" aria-label="Back">${I.back}</button>
       <h1>${a.name}</h1>
       <span style="width:44px"></span>
     </div>
-    <div class="total-yellow" style="border-radius:16px;margin-top:8px">
-      <span class="t">${a.shares ? 'Balance' : 'Available'}</span>
-      <span class="v">${fmt(a.shares ? a.balance : a.available)}</span>
+    ${isCard ? `<div class="acct-card" aria-hidden="true"><span class="acard-diamond">${I.diamond}</span><span class="acard-mc">${I.mc}</span></div>` : '<div class="acct-card plain" aria-hidden="true"></div>'}
+    <section class="acct-panel">
+      <div class="ap-label">${a.shares ? 'Balance' : 'Available'}</div>
+      <div class="ap-amount">${fmt(a.shares ? a.balance : a.available)}</div>
+      ${a.shares ? '' : `<div class="ap-row"><span>Balance</span><span>${fmt(a.balance)}</span></div>`}
+      ${a.pending ? `<div class="ap-row"><span>Pending</span><span>${fmt(a.pending)}</span></div>` : ''}
+      <div class="ap-btns">
+        <button class="ap-btn" style="flex:140" data-sheet="transfer" data-from="${a.id}">Transfer</button>
+        <button class="ap-btn" style="flex:90" data-sheet="transfer" data-from="${a.id}">Pay</button>
+        <button class="ap-btn" style="flex:146" data-sheet="manage" data-acc="${a.id}">Manage</button>
+      </div>
+    </section>
+    <div class="acct-rowline">
+      <span><span class="k">BSB</span> <span class="num">${bsb}</span> &nbsp;<span class="k">Account</span> <span class="num">${acctNo}</span></span>
+      <button class="sharebtn" data-act="share-acc" aria-label="Share account details">${I.share}</button>
     </div>
-    <p class="muted small" style="margin:10px 2px 0">${a.number}</p>
-    ${txs.length ? txs.map(t => `<div class="acc-row" style="border-bottom:1px solid var(--line);padding:12px 0;margin:0">
-        <span class="k" style="color:var(--ink);font-size:15px">${t.merchant}<br><span class="small muted">${t.category} · ${t.date}</span></span>
-        <span class="v">${fmt(t.amount)}</span></div>`).join('') : '<p class="muted" style="padding:20px 0">No recent transactions</p>'}
-    <button class="btn-wide btn-dark" data-sheet="transfer" data-from="${a.id}">Transfer money</button>`;
+    ${ws < 0 ? `<div class="acct-insight">
+      <span class="ins-ic">${I.insight}</span>
+      <div><div class="small muted">See 21 - 27 Dec spending</div><div class="ins-amt">${fmt(ws)} spend this week</div></div>
+    </div>` : ''}
+    <div class="tx-list">${list.length ? txGroupsHTML(list) : '<p class="muted" style="padding:20px 0">No recent transactions</p>'}</div>
+    <button class="fab" data-sheet="txfilter" aria-label="Filter transactions">${I.filter}</button>`;
+}
+
+/* ------------------------------------------------------------------ transaction detail (real screen) */
+function txView(id) {
+  const t = S.transactions.find(x => x.id === id);
+  if (!t) return `<p>Transaction not found</p>`;
+  const isTransfer = t.ic === 'transfer' || t.payee;
+  const desc = (t.sub && t.sub.indexOf('CommBank') === 0) ? (t.sub.split(' ').pop()) : 'P2';
+  const acct = S.accounts.find(x => x.id === t.account);
+  const spendCat = (t.cat === 'Transfers & payments') ? 'Uncategorised' : t.cat;
+  return `<div class="acct-top tx-top">
+      <button class="icon-circle" data-go="#/account/${t.account}" aria-label="Back">${I.back}</button>
+      <span></span>
+      <div class="tx-tools">
+        <button class="icon-circle" data-act="tx-share" aria-label="Share">${I.share}</button>
+        <button class="icon-circle" data-go="#/ceba" aria-label="Help">${I.help}</button>
+      </div>
+    </div>
+    <div class="tx-hero">
+      <div class="tx-badge"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="12" r="8.4" stroke-dasharray="3.2 2.8"/></svg></div>
+      <div class="tx-name">${t.title}</div>
+      ${t.sub ? `<div class="tx-kind">${t.sub}</div>` : ''}
+      <div class="tx-big">${fmt(t.amt)}</div>
+      <div class="tx-when">${fullWhen(t)}</div>
+      <div class="tx-receipt">Receipt number: ${t.ref}</div>
+    </div>
+    <section class="tx-card">
+      <h4>${isTransfer ? 'Payment details' : 'Transaction details'}</h4>
+      ${isTransfer ? `<div class="kv col"><span class="kv-k">Description</span><span class="kv-v">${desc}</span></div>
+        <div class="divider"></div>
+        <div class="kv col"><span class="kv-k">Account details</span><span class="kv-v">${t.payee || ''}</span><span class="kv-v sub">${t.acct || (acct ? acct.number : '')}</span></div>`
+        : `<div class="kv col"><span class="kv-k">Description</span><span class="kv-v">${t.title}</span></div>
+           <div class="divider"></div>
+           <div class="kv col"><span class="kv-k">Card</span><span class="kv-v">xx6776</span></div>`}
+    </section>
+    <section class="tx-card">
+      <h4>Spend details</h4>
+      <div class="kv"><span class="spend-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#111" stroke-width="1.9"><circle cx="12" cy="12" r="8.2" stroke-dasharray="3 2.6"/></svg></span><span class="kv-v">${spendCat}</span><button class="link-u" data-act="change-cat" style="margin-left:auto">Change</button></div>
+    </section>`;
 }
 
 /* ------------------------------------------------------------------ inbox */
@@ -363,7 +499,7 @@ function inboxView() {
     </div>
     <div class="seg2">
       <button class="${view === 'notif' ? 'active' : ''}" data-act="inbox-tab" data-tab="notif">Notifications (0)</button>
-      <button class="${view === 'bank' ? 'active' : ''}" data-act="inbox-tab" data-tab="bank">Bank messages (36)</button>
+      <button class="${view === 'bank' ? 'active' : ''}" data-act="inbox-tab" data-tab="bank">Bank messages (40)</button>
     </div>
     ${body}`;
 }
@@ -379,8 +515,8 @@ function payView() {
       <button class="tile" data-sheet="cardless"><span class="ic">${I.tile_cardless}</span><b>Cardless cash</b><span>Withdraw at an ATM</span></button>
     </div>
     <div class="month" style="margin-top:22px">Recent payees</div>
-    <div class="acc-row" style="padding:12px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Lachlan McPherson<br><span class="small muted">BSB 062-000 1234 5678</span></span><span class="v">Send</span></div>
-    <div class="acc-row" style="padding:12px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Woolworths Metro<br><span class="small muted">PayID</span></span><span class="v">Send</span></div>`;
+    <div class="acc-row" style="padding:12px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Benjamin Peter Weatherby<br><span class="small muted">BSB 063145 10261077</span></span><span class="v">Send</span></div>
+    <div class="acc-row" style="padding:12px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Craig Francis Tom<br><span class="small muted">PayID</span></span><span class="v">Send</span></div>`;
 }
 function cardsView() {
   return `${headerAccounts()}
@@ -419,7 +555,7 @@ function cebaView() {
       <div class="msg bot">Hi ${S.user.name}, I'm Ceba — CommBank's virtual assistant. Ask me anything about your accounts or payments.</div>
       <div class="quick">
         <button data-act="ceba-quick">What's my balance?</button>
-        <button data-act="ceba-quick">How do I dispute a transaction?</button>
+        <button data-act="ceba-quick">Why is my payment on hold?</button>
         <button data-act="ceba-quick">Reset my card PIN</button>
       </div>
     </div>
@@ -442,17 +578,21 @@ function profileView() {
 }
 function loginView() {
   return `<div class="login">
-    <img class="logo" src="icons/icon-192.png" alt="CommBank">
-    <h1>CommBank</h1>
-    <p>Enter your passcode to log on</p>
+    <div class="login-logo">${I.diamond}</div>
+    <h1>Enter your PIN</h1>
     <div class="pin-dots">${[0, 1, 2, 3].map(i => `<span class="pin-dot ${i < loginPin.length ? 'on' : ''}"></span>`).join('')}</div>
-    <div class="pin-err">${loginErr || 'Demo passcode: 1234'}</div>
+    <div class="pin-err">${loginErr}</div>
+    <div class="login-links">
+      <button class="lk" data-act="forgot-pin">Forgotten PIN?</button>
+      <button class="lk blue" data-act="netbank-pw">Log on with NetBank password</button>
+    </div>
     <div class="keypad">
       ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="key" data-act="pin" data-k="${n}">${n}</button>`).join('')}
-      <button class="key fn" data-act="pin" data-k="face">Face ID</button>
+      <button class="key fn" data-act="pin" data-k="face">${I.faceid}<span>Face ID</span></button>
       <button class="key" data-act="pin" data-k="0">0</button>
-      <button class="key fn" data-act="pin" data-k="del">⌫</button>
+      <button class="key fn" data-act="pin" data-k="del" aria-label="Delete">${I.del}</button>
     </div>
+    <div class="login-hint">Demo passcode: 1234</div>
   </div>`;
 }
 
@@ -503,9 +643,28 @@ function openSheet(kind, data) {
       <button class="btn ghost" data-act="sheet-close" style="margin-top:12px">Close</button>`;
   } else if (kind === 'message') {
     const m = S.messages.find(x => x.id === data.id);
+    const body = m.body || (m.sub === 'Security' ? 'We noticed unusual activity on your card. If this was not you, please check your recent transactions and contact us immediately.' : 'This is a summary of a recent notification about your account. Log on to NetBank for full details.');
     html = `<div class="grab"></div><h3>${m.title}</h3>
       <p class="small muted">${m.month} · ${m.date} · ${m.sub}</p>
-      <p style="font-size:15px;line-height:1.45">${m.sub === 'Security' ? 'We noticed unusual activity on your card ending 5678. If this was not you, please check your recent transactions and contact us immediately.' : 'This is a summary of a recent notification about your account. Log on to NetBank for full details.'}</p>
+      <p style="font-size:15px;line-height:1.45">${body}</p>
+      <button class="btn ghost" data-act="sheet-close" style="margin-top:12px">Close</button>`;
+  } else if (kind === 'manage') {
+    const a = S.accounts.find(x => x.id === data.acc) || {};
+    html = `<div class="grab"></div><h3>${a.name || 'Account'}</h3>
+      <p class="muted small">${a.number || ''}</p>
+      <div class="acc-list">
+        <div class="acc-row" style="padding:14px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Account nickname</span><span class="v small">${a.name || ''}</span></div>
+        <div class="acc-row" style="padding:14px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Share account details</span><span class="v small">Copy</span></div>
+        <div class="acc-row" style="padding:14px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Hide account</span><span class="v small">Off</span></div>
+      </div>
+      <button class="btn ghost" data-act="sheet-close" style="margin-top:12px">Close</button>`;
+  } else if (kind === 'txfilter') {
+    const f = S.txFilter || 'all';
+    html = `<div class="grab"></div><h3>Filter transactions</h3>
+      <div class="acc-list">
+        ${[['all', 'All transactions'], ['in', 'Money in'], ['out', 'Money out'], ['pending', 'Pending']].map(([k, l]) =>
+          `<button class="acc-row" style="width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);margin:0;align-items:center" data-act="tx-filter" data-f="${k}"><span class="k" style="color:var(--ink)">${l}</span><span class="v">${f === k ? I.check : ''}</span></button>`).join('')}
+      </div>
       <button class="btn ghost" data-act="sheet-close" style="margin-top:12px">Close</button>`;
   }
   sheet.innerHTML = html;
@@ -535,6 +694,8 @@ function act(name, d, el) {
       if (loginPin.length === 4) finishPin(); else render();
       return;
     }
+    case 'forgot-pin': toast('We’ve sent a code to your mobile to reset your PIN'); return;
+    case 'netbank-pw': toast('Opening NetBank log on…'); return;
     case 'logoff': S.authed = false; loginPin = ''; loginErr = ''; save(); location.hash = '#/login'; render(); return;
     case 'seg': location.hash = '#/accounts/' + d.tab; return;
     case 'dismiss-accounts-banner': S.bannerAccounts = false; save(); render(); return;
@@ -553,20 +714,27 @@ function act(name, d, el) {
     case 'tf-go': doTransfer(); return;
     case 'ceba-quick': cebaReply(el.textContent); return;
     case 'ceba-send': { const inp = $('#ceba-in'); if (inp && inp.value.trim()) { cebaReply(inp.value.trim()); inp.value = ''; } return; }
+    case 'open-tx': location.hash = '#/tx/' + d.id; return;
+    case 'tx-filter': S.txFilter = d.f; save(); closeSheet(); render(); return;
+    case 'share-acc': toast('Account details copied'); return;
+    case 'tx-share': toast('Receipt shared'); return;
+    case 'change-cat': toast('Choose a category'); return;
   }
 }
 function finishPin() {
   if (loginPin === '1234') { S.authed = true; loginErr = ''; save(); location.hash = '#/home'; render(); }
-  else { loginErr = 'Incorrect passcode. Try 1234.'; loginPin = ''; render(); }
+  else { loginErr = 'Incorrect PIN. Try 1234.'; loginPin = ''; render(); }
 }
 function doTransfer() {
   const from = $('#tf-from').value, to = $('#tf-to').value, amt = parseFloat($('#tf-amt').value || '0');
   if (!(amt > 0)) { toast('Enter an amount'); return; }
   if (from === to) { toast('Choose two different accounts'); return; }
   const a = S.accounts.find(x => x.id === from), b = S.accounts.find(x => x.id === to);
-  a.available -= amt; a.balance -= amt; b.available += amt; b.balance += amt;
-  S.transactions.unshift({ id: 't' + Date.now(), account: to, date: 'Today', merchant: 'Transfer from ' + a.name, category: 'Transfer', amount: amt });
-  S.transactions.unshift({ id: 't' + (Date.now() + 1), account: from, date: 'Today', merchant: 'Transfer to ' + b.name, category: 'Transfer', amount: -amt });
+  a.available = round2(a.available - amt); a.balance = round2(a.balance - amt);
+  b.available = round2(b.available + amt); b.balance = round2(b.balance + amt);
+  const nm = from === 'netsaver' ? 'xx0913' : (from === 'complete' ? 'xx3206' : from);
+  S.transactions.unshift({ id: 't' + Date.now(), account: to, d: TD, t: '08:24', title: 'Transfer from ' + nm + ' CommBank app', sub: '', cat: 'Transfers & payments', amt: amt, ic: 'transfer', ref: 'N' + Date.now() });
+  S.transactions.unshift({ id: 't' + (Date.now() + 1), account: from, d: TD, t: '08:24', title: 'Transfer to ' + (to === 'netsaver' ? 'xx0913' : (to === 'complete' ? 'xx3206' : to)) + ' CommBank app', sub: '', cat: 'Transfers & payments', amt: -amt, ic: 'transfer', ref: 'N' + (Date.now() + 1) });
   save(); closeSheet(); toast(`Transferred ${fmt(amt)} to ${b.name}`); render();
 }
 function cebaReply(text) {
@@ -577,6 +745,7 @@ function cebaReply(text) {
   let reply = 'I can help with that. Is there anything else?';
   const t = text.toLowerCase();
   if (t.includes('balance')) reply = `Your available balances: NetBank Saver ${fmt(S.accounts[0].available)}, Complete Access ${fmt(S.accounts[1].available)}.`;
+  else if (t.includes('hold')) reply = 'We sometimes hold a first-time payment to a new payee for up to 24 hours while we run a security check. We’ll let you know when it’s on its way, or if it’s returned to your account.';
   else if (t.includes('dispute')) reply = 'To dispute a transaction: open the account, tap the transaction, then choose "Dispute transaction".';
   else if (t.includes('pin')) reply = 'To reset your card PIN: Cards → select your card → Reset PIN.';
   chat.insertAdjacentHTML('beforeend', `<div class="msg bot">${reply}</div>`);
@@ -592,8 +761,10 @@ function onSheetInput(kind) {
     const ql = q.toLowerCase();
     const hits = S.accounts.filter(a => a.name.toLowerCase().includes(ql) || a.number.includes(ql));
     const mh = S.messages.filter(m => m.title.toLowerCase().includes(ql) || m.sub.toLowerCase().includes(ql)).slice(0, 4);
+    const th = S.transactions.filter(t => t.title.toLowerCase().includes(ql)).slice(0, 6);
     l.innerHTML = (hits.map(a => `<div class="acc-row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="k" style="color:var(--ink)">${a.name}</span><span class="v">${fmt(a.balance)}</span></div>`).join('') +
-      mh.map(m => `<div class="acc-row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="k" style="color:var(--ink)">${m.title}</span><span class="v small">${m.date}</span></div>`).join('')) || 'No results';
+      mh.map(m => `<div class="acc-row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="k" style="color:var(--ink)">${m.title}</span><span class="v small">${m.date}</span></div>`).join('') +
+      th.map(t => `<div class="acc-row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="k" style="color:var(--ink)">${t.title}</span><span class="v small">${fmt(t.amt)}</span></div>`).join('')) || 'No results';
   }
 }
 
@@ -606,15 +777,17 @@ function render() {
     app.innerHTML = loginView();
     app.classList.add('no-tabs');
     $('#tabbar').hidden = true;
+    document.body.classList.remove('is-home');
     return;
   }
   if (r.name === 'login') { location.hash = '#/home'; return; }
-  let html = '', showTabs = true, focus = 'arrow';
+  let html = '', showTabs = true, focus = 'arrow', tabActive = r.name;
   switch (r.name) {
     case 'home': html = homeView(); break;
     case 'accounts': html = accountsView(r.params[0]); break;
     case 'inbox': html = inboxView(); showTabs = false; focus = 'bed'; break;
-    case 'account': html = accountView(r.params[0]); showTabs = false; break;
+    case 'account': html = accountView(r.params[0]); tabActive = 'accounts'; break;
+    case 'tx': html = txView(r.params[0]); tabActive = 'accounts'; break;
     case 'pay': html = payView(); break;
     case 'cards': html = cardsView(); break;
     case 'yello': html = yelloView(); break;
@@ -625,10 +798,10 @@ function render() {
   renderStatus(focus);
   document.body.classList.toggle('is-home', r.name === 'home');
   app.innerHTML = html;
+  app.classList.toggle('txpage', r.name === 'tx');
   app.classList.toggle('no-tabs', !showTabs);
   $('#tabbar').hidden = !showTabs;
-  if (showTabs) renderTabs(r.name);
-  // scroll management
+  if (showTabs) renderTabs(tabActive);
   const key = location.hash || '#/home';
   if (key === lastRoute) app.scrollTop = scrollMemo[key] || 0;
   else { app.scrollTop = 0; lastRoute = key; }
@@ -653,6 +826,14 @@ window.addEventListener('hashchange', render);
 $('#app').addEventListener('scroll', () => { if (lastRoute) scrollMemo[lastRoute] = $('#app').scrollTop; }, { passive: true });
 
 render();
+
+/* splash: show the launch icon briefly once */
+(function splash() {
+  const sp = document.getElementById('splash');
+  if (!sp) return;
+  sp.hidden = false;
+  setTimeout(() => { sp.hidden = true; }, 900);
+})();
 
 /* service worker */
 if ('serviceWorker' in navigator) {

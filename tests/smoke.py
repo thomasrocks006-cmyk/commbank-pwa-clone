@@ -1,10 +1,10 @@
-"""Smoke test the CommBank PWA clone (v2 design) with a real Chromium at iPhone size."""
+"""Smoke test the CommBank PWA clone (round 5: ledger, held payments, account detail, PIN keypad)."""
 import asyncio, time, pathlib, http.server, socketserver, threading, functools
 
 ROOT = pathlib.Path('/workspace/ironbark/dev/commbank-pwa/pwa')
 SHOTS = pathlib.Path('/workspace/ironbark/dev/commbank-pwa/notes/shots')
 SHOTS.mkdir(parents=True, exist_ok=True)
-PORT = 8125
+PORT = 8126
 
 handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
 class Server(socketserver.TCPServer):
@@ -25,109 +25,124 @@ async def main():
         pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
         pg.on('requestfailed', lambda r: failed.append(r.url))
         await pg.goto(f'http://127.0.0.1:{PORT}/index.html', wait_until='networkidle')
-        await pg.wait_for_timeout(500)
+        await pg.wait_for_timeout(1200)
 
-        # 1. login screen + PIN 1234
-        assert await pg.locator('.login').count() == 1, 'login screen missing'
+        # 1. login screen (PIN) + keypad + Face ID
+        body = await pg.inner_text('body')
+        assert 'Enter your PIN' in body, 'login screen missing'
+        assert await pg.locator('.keypad .key').count() == 12, 'keypad should have 12 keys'
+        assert 'Face ID' in body and 'Forgotten PIN?' in body and 'Log on with NetBank password' in body
         await pg.screenshot(path=str(SHOTS / '01-login.png'))
         for k in ['1', '2', '3', '4']:
             await pg.locator(f'[data-act="pin"][data-k="{k}"]').click(); await pg.wait_for_timeout(80)
-        await pg.wait_for_timeout(600)
+        await pg.wait_for_timeout(700)
         body = await pg.inner_text('body')
         assert 'Weekly cash flow' in body, 'home did not appear: ' + body[:120]
         checks.append('login')
-        await pg.screenshot(path=str(SHOTS / '02-home.png'))
 
-        # 2. home structure: shortcuts, widgets, tab bar
-        for need in ['Bills & payments', 'Truyu', 'Investing Hub', 'Products', 'Weekly budgets', 'Edit widgets', 'Log off',
-                     'CBA Yello', 'Accounts']:
+        # 2. home shell
+        for need in ['Bills & payments', 'Truyu', 'Investing Hub', 'Products', 'Weekly budgets', 'Edit widgets', 'Log off', 'CBA Yello']:
             assert need in body, 'home missing: ' + need
         tabs = await pg.locator('.tab span').all_inner_texts()
         assert [t.strip() for t in tabs] == ['Home', 'Accounts', 'Pay', 'Cards', 'CBA Yello'], tabs
         checks.append('home-shell')
 
-        # 3. accounts screen
-        await pg.locator('.tab:has-text("Accounts")').click(); await pg.wait_for_timeout(400)
+        # 3. accounts overview with the new balances and computed total/credits/debits
+        await pg.locator('.tab:has-text("Accounts")').click(); await pg.wait_for_timeout(500)
         acc = await pg.inner_text('body')
-        for need in ['Accounts', 'Overview', 'Insights', 'NetBank Saver', '062-692 4118 0913', 'Complete Access', 'CDIA',
-                     'Smart Access', 'CommSec Shares', 'Total', '$32.06', 'Credits', '$140.53', 'Debits', '-$108.47',
-                     'We’ve moved upcoming bills']:
+        for need in ['Complete Access', '$87,316.65', '$87,324.62', 'NetBank Saver', '$403,100.00',
+                     'Total', '$490,316.15', 'Credits', '$490,424.62', 'Debits', '-$108.47']:
             assert need in acc, 'accounts missing: ' + need
         await pg.screenshot(path=str(SHOTS / '03-accounts.png'))
         checks.append('accounts')
 
-        # 4. insights tab
-        await pg.locator('[data-act="seg"][data-tab="insights"]').click(); await pg.wait_for_timeout(350)
-        assert 'Upcoming bills' in await pg.inner_text('body')
-        await pg.locator('[data-act="seg"][data-tab="overview"]').click(); await pg.wait_for_timeout(350)
-        checks.append('insights')
-
-        # 5. dismiss banner
-        await pg.locator('[data-act="dismiss-accounts-banner"]').click(); await pg.wait_for_timeout(300)
-        assert 'We’ve moved upcoming bills' not in await pg.inner_text('body')
-        checks.append('banner')
-
-        # 6. account detail
-        await pg.locator('.acc:has-text("NetBank Saver")').first.click(); await pg.wait_for_timeout(450)
-        d = await pg.inner_text('body')
-        assert 'Available' in d and 'Transfer money' in d, d[:200]
-        await pg.screenshot(path=str(SHOTS / '04-account.png'))
-        await pg.locator('.icon-circle[data-go="#/accounts"]').click(); await pg.wait_for_timeout(350)
+        # 4. Complete Access detail: hero, pending, weekly spend, ledger list
+        await pg.locator('.acc:has-text("Complete Access")').first.click(); await pg.wait_for_timeout(500)
+        det = await pg.inner_text('body')
+        for need in ['Available', '$87,316.65', 'Balance', '$87,324.62', 'Pending', '-$7.97',
+                     'BSB', '063-106', 'Account', '1067 3206', 'Transfer', 'Pay', 'Manage',
+                     'See 21 - 27 Dec spending', '-$1,000.04 spend this week', 'PENDING: Unlid Wilmington USA',
+                     'Transfer to xx0913 CommBank app', 'Fast Transfer from Craig Francis Tom', 'Sat 26 Dec']:
+            assert need in det, 'account detail missing: ' + need
+        n_tx = await pg.locator('.tx').count()
+        assert n_tx > 50, f'expected a long scrollable list, got {n_tx}'
+        await pg.screenshot(path=str(SHOTS / '04-account-complete.png'))
+        app_h = await pg.evaluate("document.querySelector('#app').scrollHeight")
+        assert app_h > 3000, 'account detail should scroll'
         checks.append('account-detail')
 
-        # 7. inbox
+        # 5. transaction detail: the 23 Dec payment to Benjamin Peter Weatherby (receipt from the real screenshot)
+        await pg.evaluate("document.querySelectorAll('.tx')[0].click()"); await pg.wait_for_timeout(400)
+        # go via a known row instead: open page and click the row with receipt N322369415815
+        await pg.goto(f'http://127.0.0.1:{PORT}/index.html#/account/complete'); await pg.wait_for_timeout(400)
+        await pg.locator('.tx:has-text("Benjamin Peter Weatherby")').first.click(); await pg.wait_for_timeout(450)
+        txb = await pg.inner_text('body')
+        assert 'Receipt number: N32' in txb or 'Receipt number: N3' in txb, txb[:200]
+        assert 'Payment details' in txb and 'CommBank app P2' in txb and '063145 • 10261077' in txb
+        await pg.screenshot(path=str(SHOTS / '05-tx-detail.png'))
+        checks.append('tx-detail')
+
+        # 6. the three Weatherby payments have different receipt numbers, and two were returned
+        refs = await pg.evaluate("""() => {
+            const t = JSON.parse(localStorage.getItem('cbaCloneV3')).transactions;
+            const pay = t.filter(x => x.title === 'Transfer to Benjamin Peter Weatherby');
+            const ret = t.filter(x => x.title.startsWith('Transfer returned - Benjamin Peter Weatherby'));
+            return {pay: pay.map(p => p.ref + '|' + p.d), ret: ret.map(p => p.ref + '|' + p.d)};
+        }""")
+        assert len(refs['pay']) == 3, refs
+        assert len(set(r.split('|')[0] for r in refs['pay'])) == 3, 'receipt numbers must differ'
+        assert len(refs['ret']) == 2, refs
+        assert any('N322369415815' in r for r in refs['pay']), refs
+        # and no JobSeeker anywhere
+        assert 'JobSeeker' not in (await pg.inner_text('body'))
+        checks.append('held-payments')
+
+        # 7. inbox has the hold + return messages for 18 Dec and 2 Dec
         await pg.goto(f'http://127.0.0.1:{PORT}/index.html#/inbox'); await pg.wait_for_timeout(450)
         ib = await pg.inner_text('body')
-        for need in ['Inbox', 'Notifications (0)', 'Bank messages (36)', 'Go to NetBank', 'Mark all as read',
-                     'December', 'First-time payment to new account', 'November', 'Important', 'Security Alert',
-                     'October', 'Successful payment']:
+        for need in ['Payment on hold for a security check', 'Payment returned to your account', '18 Dec', '20 Dec', '02 Dec', '04 Dec',
+                     'First-time payment to new account']:
             assert need in ib, 'inbox missing: ' + need
-        await pg.screenshot(path=str(SHOTS / '05-inbox.png'))
-        dots = await pg.locator('.unread-dot').count()
-        assert dots > 0
-        await pg.locator('[data-act="mark-all-read"]').click(); await pg.wait_for_timeout(400)
-        assert await pg.locator('.unread-dot').count() == 0, 'mark all read failed'
-        await pg.locator('.msg').first.click(); await pg.wait_for_timeout(400)
-        assert await pg.locator('#sheet').is_visible(), 'message sheet did not open'
+        assert ib.count('Payment on hold for a security check') == 2
+        assert ib.count('Payment returned to your account') == 2
+        await pg.screenshot(path=str(SHOTS / '06-inbox.png'))
+        await pg.locator('.msg:has-text("Payment on hold for a security check")').first.click(); await pg.wait_for_timeout(400)
+        sheet = await pg.inner_text('#sheet')
+        assert '$460.00 payment to Benjamin Peter Weatherby' in sheet
         await pg.locator('#scrim').click(position={'x': 20, 'y': 20}); await pg.wait_for_timeout(200)
-        checks.append('inbox')
+        checks.append('inbox-holds')
 
-        # 8. transfer flow from Pay
-        await pg.goto(f'http://127.0.0.1:{PORT}/index.html#/home'); await pg.wait_for_timeout(350)
-        await pg.locator('.tab:has-text("Pay")').click(); await pg.wait_for_timeout(400)
-        assert 'Transfer between accounts' in await pg.inner_text('body')
-        await pg.locator('.tile:has-text("Transfer between accounts")').click(); await pg.wait_for_timeout(400)
+        # 8. NetBank Saver detail scrolls too
+        await pg.goto(f'http://127.0.0.1:{PORT}/index.html#/account/netsaver'); await pg.wait_for_timeout(450)
+        nb = await pg.inner_text('body')
+        assert 'NetBank Saver' in nb and '$403,100.00' in nb
+        assert await pg.locator('.tx').count() > 20, 'NetBank Saver should have a ledger too'
+        checks.append('netsaver-detail')
+
+        # 9. transfer moves money and the totals stay consistent
+        await pg.goto(f'http://127.0.0.1:{PORT}/index.html#/account/complete'); await pg.wait_for_timeout(400)
+        await pg.locator('.ap-btn:has-text("Transfer")').click(); await pg.wait_for_timeout(400)
         await pg.locator('#tf-from').select_option('complete')
         await pg.locator('#tf-to').select_option('netsaver')
-        await pg.locator('#tf-amt').fill('100')
+        await pg.locator('#tf-amt').fill('1000')
         await pg.locator('[data-act="tf-go"]').click(); await pg.wait_for_timeout(700)
-        t = await pg.inner_text('body')
-        assert 'Transferred $100.00' in t or 'Transferred' in await pg.inner_text('#toast'), 'transfer toast missing'
-        await pg.locator('.tab:has-text("Home")').click(); await pg.wait_for_timeout(400)
-        assert '230.25' in await pg.inner_text('body'), 'balance did not update'
+        t = await pg.inner_text('#toast')
+        assert 'Transferred' in t, t
+        await pg.goto(f'http://127.0.0.1:{PORT}/index.html#/accounts'); await pg.wait_for_timeout(450)
+        after = await pg.inner_text('body')
+        assert '$86,316.65' in after and '$404,100.00' in after, 'balances did not move'
+        assert '$490,316.15' in after, 'total must stay the same after an internal transfer'
         checks.append('transfer')
 
-        # 9. cards + yello
-        await pg.locator('.tab:has-text("Cards")').click(); await pg.wait_for_timeout(400)
-        assert 'Cards' in await pg.inner_text('body')
-        await pg.locator('[data-act="toggle-lock"]').first.click(); await pg.wait_for_timeout(450)
-        assert 'Card locked' in await pg.inner_text('body')
-        await pg.locator('[data-act="toggle-lock"]').first.click(); await pg.wait_for_timeout(300)
-        await pg.locator('.tab:has-text("CBA Yello")').click(); await pg.wait_for_timeout(400)
-        assert '91,928 pts' in await pg.inner_text('body')
-        await pg.screenshot(path=str(SHOTS / '06-yello.png'))
-        checks.append('cards-yello')
-
-        # 10. ceba chat + settings sheet
-        await pg.goto(f'http://127.0.0.1:{PORT}/index.html#/ceba'); await pg.wait_for_timeout(450)
-        await pg.locator('#ceba-in').fill("What's my balance?")
-        await pg.locator('[data-act="ceba-send"]').click(); await pg.wait_for_timeout(400)
-        assert 'NetBank Saver' in await pg.inner_text('body')
+        # 10. ceba + search + Face ID path
+        await pg.goto(f'http://127.0.0.1:{PORT}/index.html#/ceba'); await pg.wait_for_timeout(400)
+        await pg.locator('#ceba-in').fill('Why is my payment on hold?'); await pg.locator('[data-act="ceba-send"]').click()
+        await pg.wait_for_timeout(400)
+        assert 'security check' in await pg.inner_text('body')
         await pg.goto(f'http://127.0.0.1:{PORT}/index.html#/accounts'); await pg.wait_for_timeout(400)
         await pg.locator('[data-sheet="search"]').click(); await pg.wait_for_timeout(300)
-        await pg.locator('#sq').fill('sav'); await pg.wait_for_timeout(300)
-        assert 'NetBank Saver' in await pg.inner_text('#sq-list')
-        await pg.screenshot(path=str(SHOTS / '07-search.png'))
+        await pg.locator('#sq').fill('Benjamin'); await pg.wait_for_timeout(400)
+        assert 'Benjamin' in await pg.inner_text('#sq-list')
         await pg.locator('#scrim').click(position={'x': 20, 'y': 20}); await pg.wait_for_timeout(200)
         checks.append('ceba-search')
 

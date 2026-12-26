@@ -1,9 +1,10 @@
 screen,route,status,source
-login,#/login,done,pwa/app.js loginView
-home,#/home,done,pwa/app.js homeView (matches real screenshots)
-accounts,#/accounts,done,pwa/app.js accountsView (Overview + Insights)
-account-detail,#/account/:id,done,pwa/app.js accountView
-inbox,#/inbox,done,pwa/app.js inboxView (matches real screenshots)
+login,#/login,done,pwa/app.js loginView (PIN + square keypad + Face ID)
+home,#/home,done,pwa/app.js homeView
+accounts,#/accounts,done,pwa/app.js accountsView
+account-detail,#/account/:id,done,pwa/app.js accountView (real screen, full ledger)
+transaction-detail,#/tx/:id,done,pwa/app.js txView (receipt, payment details, spend details)
+inbox,#/inbox,done,pwa/app.js inboxView (+ hold/return messages)
 pay,#/pay,done,pwa/app.js payView
 cards,#/cards,done,pwa/app.js cardsView
 yello,#/yello,done,pwa/app.js yelloView

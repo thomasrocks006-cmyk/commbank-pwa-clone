@@ -4,20 +4,19 @@
 **Repo:** https://github.com/thomasrocks006-cmyk/commbank-pwa-clone
 **Built:** 24 Dec 2026
 
-A working, installable clone of the CommBank iPhone app, rebuilt 26 Dec 2026 to match five real
-iPhone screenshots Tom took from the app (Home, Accounts ×2 scroll positions, Inbox ×2): the
-floating pill tab bar (Home · Accounts · Pay · Cards · CBA Yello), the sticky header with the
-black profile button and the utility pill, the blue info banners, the six accounts with their
-exact BSBs and balances (Total $32.06 / Credits $140.53 / Debits -$108.47), the Weekly cash flow
-and Weekly budgets widgets, and the month-grouped Inbox with Important badges.
-Scale: 440 × 956 CSS px (screenshots are 1320 × 2868 @3x), Inter variable font packaged locally.
+A working, installable clone of the CommBank iPhone app, rebuilt 27 Dec 2026 against a further
+five real screens: the Complete Access account detail (yellow card, Available/Balance/Pending,
+Transfer/Pay/Manage, BSB row, weekly spend insight), the Complete Access transaction list with
+date headers and a pending row, the transaction detail (receipt number, Payment details, Spend
+details), the 'Enter your PIN' screen with a square-panel keypad + Face ID, and the launch splash.
 
-Design evidence: the 5 real app screenshots (research/screenshots/actual-app/), the 9 App Store
-screenshots, the official "How to use the CommBank app" guide, the CommBank brand mark, and the
-decrypt.day IPA record (`notes/FINDINGS.md`).
-
-Pixel check: `python3 tools/shots.py` screenshots the PWA at 440×956 in the same 4 states
-(research/shots/) and research/compare/ holds side-by-side sheets against the real screenshots.
+Data is a full December 2026 ledger (121 Complete Access transactions + 57 NetBank Saver rows)
+that reconciles to the cent: Complete Access Balance $87,324.62 (Pending -$7.97, Available
+$87,316.65), NetBank Saver $403,100.00, Total $490,316.15 = Credits $490,424.62 + Debits -$108.47,
+and 21-27 Dec spending of -$1,000.04 (exactly the screen's insight line). Three payments to
+Benjamin Peter Weatherby ($460 each, receipts N320912774863 / N320923476109 / N322369415815) sit
+in the list; two were put on hold for a security check (2 Dec and 18 Dec) and returned
+(4 Dec and 20 Dec) with matching Inbox messages.
 
 Run locally: `cd pwa && python3 -m http.server 8123` and open http://127.0.0.1:8123/
 Test: `python3 tests/smoke.py` (headless 440×956, 10 checks, all pass) · `python3 tests/live_check.py`

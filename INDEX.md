@@ -69,3 +69,16 @@ tab bar, sticky headers, Inter), `pwa/index.html` (statusbar + gradient), `pwa/s
 **Removed:** Chrome profile dirs untracked from git (they broke the Pages tar with dangling symlinks);
 `.nojekyll` added so Pages serves the repo without Jekyll.
 **After snapshot:** GitHub Pages rebuilt successfully (run 51961212636, 14:28 UTC); live check OK.
+
+## Round 5 update (27 Dec 2026)
+
+**New inputs:** 5 real screens from Tom in `research/screenshots/actual-app-2/`
+(A complete-access-list-a, B complete-access-list-b, C complete-access-top, D splash, E pin-entry;
+plus 440-wide `cmp-*.png`), and the receipt screen `research/screenshots/actual-app/transaction-detail-weatherby.png`.
+**New files:** `pwa/txdata.js` (generated December ledger), `tools/ledger.py`, `tools/verify_math.py`,
+`research/compare2/*` (round-5 side-by-sides), `research/shots/*` (round-5 clone renders).
+**Changed:** `pwa/app.js` (new ledger, accountView, txView, loginView, inbox messages, transfer),
+`pwa/app.css` (account detail, tx list, tx detail, PIN screen, splash, island status bar),
+`pwa/index.html` (splash, txdata script), `pwa/sw.js` (v3, caches txdata.js),
+`tests/smoke.py` (rewritten, 10 checks pass), `SCREENS.csv`, `CHECKS.csv`, `README.md`, `notes/FINDINGS.md`.
+**LocalStorage key** moved to `cbaCloneV3` so old saved state does not shadow the new data.

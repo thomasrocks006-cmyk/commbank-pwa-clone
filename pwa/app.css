@@ -250,3 +250,118 @@ button.shortcut,button.tile{font:inherit;color:inherit}
 .home-acc .acc{padding:12px 0 14px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ---------- round 5: island status bar, account detail, tx list, PIN screen, splash ---------- */
+.statusbar .island{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:118px;height:36px;border-radius:18px;background:#000}
+.battery{background:#1A1A1A;padding-right:0;width:30px;height:15px;border-radius:4px;font-size:11px}
+
+.splash{position:absolute;inset:0;background:#fff;z-index:60;display:grid;place-items:start center;padding-top:38px}
+.splash[hidden]{display:none}
+.splash svg{filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
+
+/* login (PIN) */
+.login{min-height:100%;display:flex;flex-direction:column;align-items:stretch;margin:0 -16px;padding:162px 24px 18px;background:#fff}
+.login .login-logo{width:65px;height:65px}
+.login .login-logo svg{width:68px;height:68px}
+.login h1{font-size:20px;font-weight:500;letter-spacing:-.2px;margin:18px 0 0;text-align:left}
+.pin-dots{display:flex;gap:32px;margin:57px 0 0}
+.pin-dot{width:17px;height:17px;border-radius:50%;border:2px solid #1A1A1A}
+.pin-dot.on{background:#1A1A1A}
+.pin-err{color:var(--grey);font-size:13px;min-height:18px}
+.login-links{display:flex;flex-direction:column;gap:27px;margin-top:60px;align-items:flex-start}
+.lk{font-size:15.5px;color:#1A1A1A}
+.lk.blue{color:#0066CC}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:340px;margin:auto auto 0;padding-top:20px}
+.key{height:56px;border-radius:12px;background:#F2F2F2;font-size:26px;font-weight:500;display:grid;place-items:center;color:#1A1A1A}
+.key.fn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600}
+.key.fn svg{width:22px;height:22px}
+.key:active{background:#E4E4E4}
+
+/* account detail */
+.acct-top{display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:54px;z-index:14;background:#fff;margin:54px -16px 0;padding:0 16px}
+.acct-top h1{font-size:17px;font-weight:600;margin:0}
+.acct-card{height:110px;margin:40px 16px 0;border-radius:16px;background:linear-gradient(100deg,#FFFDF0 0%,#FFE94D 62%,#FFD900 100%);display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px;position:relative}
+.acct-card.plain{background:linear-gradient(100deg,#F4F4F0 0%,#E8E8E2 100%)}
+.acard-diamond svg{width:38px;height:38px}
+.acard-mc svg{width:40px;height:26px}
+.acct-panel{background:#fff;border-radius:20px 20px 0 0;margin:-40px -16px 0;padding:17px 24px 16px;position:relative;z-index:2;box-shadow:0 -8px 18px rgba(0,0,0,.05)}
+.ap-label{font-size:15px;margin-bottom:6px}
+.ap-amount{font-size:22px;font-weight:700;letter-spacing:-.3px;margin-top:2px;margin-bottom:4px;line-height:26px;font-variant-numeric:tabular-nums}
+.ap-row{display:flex;justify-content:flex-start;gap:6px;font-size:15px;line-height:20px;margin-top:7px}
+.ap-row span:first-child{color:var(--grey)}
+.ap-btns{display:flex;gap:8px;margin-top:14px}
+.ap-btn{flex:1;height:50px;border-radius:25px;background:#F2F2F2;font-size:16px;font-weight:500;display:grid;place-items:center}
+.acct-rowline{display:flex;justify-content:space-between;align-items:center;padding:10px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.acct-rowline .k{color:var(--grey)}
+.sharebtn{width:32px;height:32px;display:grid;place-items:center;color:#333}
+.sharebtn svg{width:22px;height:22px}
+.acct-insight{display:flex;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.ins-ic{width:40px;height:40px;border-radius:50%;background:#F2F2F2;display:grid;place-items:center;color:#333}
+.ins-ic svg{width:22px;height:22px}
+.ins-amt{font-size:16px;font-weight:600;margin-top:2px}
+
+/* transaction list */
+.tx-list{margin-top:6px}
+.tx-day{display:flex;gap:8px;align-items:baseline;margin:32px 0 12px;font-size:15px}
+.tx-day b{font-weight:600}
+.tx-day span{color:var(--grey)}
+.tx{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:16px 0 17px;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit}
+.tx-ic{width:40px;height:40px;border-radius:50%;background:#F2F2F2;color:#555;display:grid;place-items:center;flex:none}
+.tx-ic svg{width:21px;height:21px}
+.tx-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.tx-title{font-size:14.5px;line-height:18px}
+.tx-sub{font-size:13px;line-height:18px;color:var(--grey)}
+.tx-cat{font-size:13px;line-height:18px;color:var(--grey)}
+.tx-amt{font-size:15px;white-space:nowrap;padding-top:1px;font-variant-numeric:tabular-nums}
+.tx-amt.pos{color:#1E7E34;background:#E6F4EA;border-radius:6px;padding:2px 7px;font-weight:500}
+.tx-amt.pend{color:var(--grey)}
+.tx.pending .tx-title{color:#555}
+.tx.pending .tx-title b{font-weight:600}
+
+/* filter FAB */
+.fab{position:fixed;right:16px;bottom:104px;width:56px;height:56px;border-radius:50%;background:#F7C600;display:grid;place-items:center;z-index:25;box-shadow:0 8px 20px rgba(0,0,0,.2);color:#111}
+.fab svg{width:26px;height:26px}
+@media (min-width:760px) and (min-height:860px){.fab{right:calc(50% - 220px + 16px)}}
+
+/* transaction detail */
+.tx-tools{display:flex;gap:8px}
+.tx-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 0 18px}
+.tx-badge{width:76px;height:76px;border-radius:50%;background:#FFE000;display:grid;place-items:center;color:#111;margin-bottom:16px}
+.tx-badge svg{width:34px;height:34px}
+.tx-name{font-size:19px;font-weight:600;line-height:1.25}
+.tx-kind{font-size:15px;color:var(--grey);margin-top:4px}
+.tx-big{font-size:32px;font-weight:700;letter-spacing:-.5px;margin-top:10px}
+.tx-when{font-size:14px;color:var(--grey);margin-top:10px}
+.tx-receipt{font-size:14px;color:var(--grey);margin-top:4px}
+.tx-sec{border-top:1px solid var(--line);padding:16px 0}
+.tx-sec h4{font-size:15px;font-weight:600;margin:0 0 12px}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;padding:6px 0}
+.kv.col{flex-direction:column;align-items:flex-start;gap:2px}
+.kv-k{color:var(--grey)}
+.kv-v{font-weight:500}
+.kv-v.sub{color:var(--grey);font-weight:400}
+.spend-ic{width:26px;height:26px;border-radius:50%;background:#F2F2F2;display:grid;place-items:center;color:#555;flex:none}
+.spend-ic svg{width:15px;height:15px}
+
+.pin-err:empty{display:none}
+.login-hint{font-size:12px;color:#9A9A9A;text-align:center;margin-top:10px}
+.acct-rowline .k{color:#1A1A1A}
+.acct-rowline .num{color:var(--grey)}
+
+.acct-top + .acct-card ~ .tx-list > .tx-day:first-child{margin-top:20px}
+
+/* ---------- tx detail refinements ---------- */
+.app.txpage{background:#F7F7F7}
+.tx-hero{align-items:flex-start;text-align:left;padding:18px 0 14px}
+.tx-badge{width:36px;height:36px;border-radius:50%;background:#FFE000;display:grid;place-items:center;color:#111;margin-bottom:14px}
+.tx-badge svg{width:22px;height:22px}
+.tx-name{font-size:19px;font-weight:600;line-height:1.25}
+.tx-kind{font-size:15px;color:#1A1A1A;margin-top:2px}
+.tx-big{font-size:30px;font-weight:700;letter-spacing:-.5px;margin-top:8px}
+.tx-when{font-size:14px;color:var(--grey);margin-top:8px}
+.tx-receipt{font-size:14px;color:var(--grey);margin-top:3px}
+.tx-card{background:#fff;border-radius:16px;padding:16px 16px 8px;margin:10px -16px 0}
+.tx-card h4{font-size:16px;font-weight:600;margin:0 0 8px}
+.tx-card .kv{padding:8px 0}
+.tx-card .divider{margin:6px 0 10px}
+.acct-card{background:linear-gradient(100deg,#FFFEF4 0%,#FFF3A0 28%,#FFE94D 66%,#FFD900 100%)}

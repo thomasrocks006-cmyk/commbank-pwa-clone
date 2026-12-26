@@ -1,7 +1,7 @@
 /* CommBank PWA clone — offline shell */
-const VERSION = 'cb-clone-v2';
+const VERSION = 'cb-clone-v3';
 const SHELL = [
-  './', './index.html', './app.css', './app.js', './manifest.webmanifest',
+  './', './index.html', './app.css', './app.js', './txdata.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/mark.svg', './fonts/inter-var.woff2'
 ];
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Screenshot the PWA at 440x956 (1x) in the states matching the real CommBank screenshots."""
+"""Screenshot the PWA at 440x956 (1x) in the states matching the real CommBank screenshots (rounds 4 + 5)."""
 import threading, http.server, socketserver, functools, pathlib
 from playwright.sync_api import sync_playwright
 
@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PWA = ROOT / "pwa"
 OUT = ROOT / "research" / "shots"
 OUT.mkdir(parents=True, exist_ok=True)
-PORT = 8811
+PORT = 8813
 
 def serve():
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(PWA))
@@ -35,25 +35,43 @@ def main():
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url)
-        page.evaluate("localStorage.setItem('cbaCloneV2', JSON.stringify({authed:true}))")
-        page.goto(url + "#/home"); page.reload(); page.wait_for_timeout(600)
+        page.wait_for_timeout(1200)
+        page.evaluate("localStorage.setItem('cbaCloneV3', JSON.stringify({authed:true}))")
+        page.goto(url + "#/home"); page.reload(); page.wait_for_timeout(1200)
 
         def shot(name, route, anchor=None):
-            page.goto(url + "#" + route); page.wait_for_timeout(350)
+            page.goto(url + "#" + route); page.wait_for_timeout(400)
             if anchor:
                 page.evaluate(SETTOP, list(anchor)); page.wait_for_timeout(250)
             page.screenshot(path=str(OUT / name))
 
+        # round 4 states (regression)
         shot("home-0.png", "/home")
         shot("home-shortcuts.png", "/home", (".shortcuts", None, 91))
         shot("accounts-0.png", "/accounts")
         shot("accounts-scrolled.png", "/accounts", (".acc", 3, 265))
         shot("inbox-0.png", "/inbox")
-        shot("inbox-scrolled.png", "/inbox", (".month", 2, 60))
-        page.evaluate("localStorage.setItem('cbaCloneV2', JSON.stringify({authed:false}))")
-        page.goto(url + "#/login"); page.reload(); page.wait_for_timeout(400)
+        shot("inbox-scrolled.png", "/inbox", (".month", 1, 60))
+
+        # round 5 states
+        shot("account-complete-top.png", "/account/complete")
+        shot("account-complete-b.png", "/account/complete", (".tx-day", 0, 140))
+        shot("account-complete-a.png", "/account/complete", (".tx-day", 1, 140))
+        # transaction detail: the 23 Dec Weatherby payment (receipt N322369415815)
+        txid = page.evaluate("""() => { const a = window.TXDATA.complete || []; const i = a.findIndex(x => x.ref === 'N322369415815'); return i >= 0 ? 'c' + (i + 1) : null; }""")
+        shot("tx-weatherby.png", "/tx/" + str(txid))
+        # login: enter 2 digits so two dots are filled
+        page.evaluate("localStorage.setItem('cbaCloneV3', JSON.stringify({authed:false}))")
+        page.goto(url + "#/login"); page.reload(); page.wait_for_timeout(1200)
+        page.locator('[data-act="pin"][data-k="1"]').click(); page.wait_for_timeout(80)
+        page.locator('[data-act="pin"][data-k="2"]').click(); page.wait_for_timeout(120)
         page.screenshot(path=str(OUT / "login.png"))
+        # splash state: fresh load screenshot quickly
+        page.reload()
+        page.wait_for_timeout(150)
+        page.screenshot(path=str(OUT / "splash.png"))
         print("errors:", errors)
+        print("txid:", txid)
         b.close()
 
 if __name__ == "__main__":

@@ -106,3 +106,18 @@ headers, tx padding 15/16, receipt rebuild, standalone --sab 0, body bg white, s
 `tests/smoke.py` (Hi Thomas).
 **New evidence:** `research/compare3/*` (12 side-by-sides incl. cmp-home-top, cmp-receipt2, cmp-txlist-A/B),
 `research/shots/standalone-final-home.png`, `research/shots/standalone-sb62.png`.
+
+## Round 9 update (27 Dec 2026)
+
+**Changed:** `pwa/app.js` (accounts: CDIA 512,480 / Smart Access 218,500 & 245,000 / CommSec
+Shares 640,000 (+day move) / two Home Loans -328,450 & -561,780 with loan fields; credits include
+shares; acc_home icon; home hero lists every account; loan account screen Repay/Redraw/Manage loan;
+Manage loan sheet; transfer sheet lists all accounts with preselected destination; income 6,201.46
+with cents; storage key cbaCloneV4; loan Dec transactions), `pwa/sw.js` v7,
+`tests/smoke.py` (new totals, Home Loan rows, $6,201.46), `tools/shots.py` (account-loan,
+accounts-bottom, V4), `tools/verify_math.py` (accounts summary assertions), README, SCREENS.csv,
+notes/FINDINGS.md.
+**New evidence:** `research/official/appstore-shots/` (CommBank 5.68.0 App Store screenshots —
+s8 shows the loan as -$8,414.21), `research/official/commbank-app-screen-accounts.jpg`,
+`research/official/home-loan-redraw-guide.pdf`, `research/official/how-to-use-CommBank-app.pdf`,
+`research/shots/r9-*.png`.

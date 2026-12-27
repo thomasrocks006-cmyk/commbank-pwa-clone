@@ -49,6 +49,8 @@ const I = {
   acc_coins: '<svg viewBox="0 0 44 44" width="44" height="44"><circle cx="20" cy="19" r="11.5" fill="#fff" stroke="#1A1A1A" stroke-width="2.2"/><circle cx="18" cy="26" r="10.5" fill="#fff" stroke="#1A1A1A" stroke-width="2.2"/><circle cx="25" cy="22" r="10.5" fill="#FFE000" stroke="#1A1A1A" stroke-width="2.2"/><text x="25" y="26.6" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1A1A1A" font-family="Arial,sans-serif">$</text></svg>',
   acc_graph: '<svg viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 32 15 21.5l7 6L34 13.5"/><circle cx="7" cy="32" r="3" fill="#fff"/><circle cx="15" cy="21.5" r="3" fill="#fff"/><circle cx="22" cy="27.5" r="3" fill="#fff"/><circle cx="34" cy="13.5" r="3.4" fill="#FFE000"/></svg>',
 
+  acc_home: '<svg viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 23 22 9.5 37.5 23"/><path d="M11 20.8V35h22V20.8"/><rect x="18.6" y="25.6" width="6.8" height="9.4" fill="#FFE000" stroke="#1A1A1A" stroke-width="1.6"/></svg>',
+
   /* shortcuts */
   sc_bills: '<svg viewBox="0 0 44 44" width="32" height="32" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 15 22 26l16-11v18.6a3.2 3.2 0 0 1-3.2 3.2H9.2A3.2 3.2 0 0 1 6 33.6V15Z"/><path d="M14.5 5.5h15v11h-15z" fill="#fff"/><path d="M17.5 9h5M17.5 12h5"/><path d="M26.4 5.8 22.6 11.4h2.8L24.6 15.8 29.4 9.6h-3l1-3.8Z" fill="#F5D400" stroke="none"/></svg>',
   sc_truyu: '<svg viewBox="0 0 44 44" width="32" height="32" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="12" width="34" height="22" rx="4" fill="#fff"/><path d="M5 17a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v3H5v-3Z" fill="#F5D400" stroke="none"/><rect x="5" y="12" width="34" height="22" rx="4"/><circle cx="31" cy="25" r="3"/><path d="M26.4 31c.5-2 2.2-3.2 4.6-3.2s4.1 1.2 4.6 3.2" stroke-linecap="round"/><path d="M10 25.5h9M10 29h6" stroke-linecap="round"/></svg>',
@@ -101,7 +103,7 @@ function to12(hhmm) { let [h, m] = hhmm.split(':').map(Number); const ap = h >= 
 function fullWhen(t) { const d = parseD(t.d); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${to12(t.t || '12:00')} (Syd/Melb time)`; }
 
 /* ------------------------------------------------------------------ state */
-const KEY = 'cbaCloneV3';
+const KEY = 'cbaCloneV4';
 
 function seedTransactions() {
   const out = [];
@@ -123,12 +125,14 @@ const DEFAULTS = {
   accounts: [
     { id: 'netsaver', name: 'NetBank Saver', number: '062-692 4118 0913', available: 403100.00, balance: 403100.00, icon: 'coins' },
     { id: 'complete', name: 'Complete Access', number: '063-106 1067 3206', available: 87316.65, balance: 87324.62, pending: -7.97, icon: 'card' },
-    { id: 'cdia', name: 'CDIA', number: '067-167 2851 8340', available: 0, balance: 0, icon: 'graph' },
-    { id: 'smart1', name: 'Smart Access', number: '067-873 1954 4570', available: -108.47, balance: -108.47, icon: 'card' },
-    { id: 'smart2', name: 'Smart Access', number: '067-873 2545 6331', available: 0, balance: 0, icon: 'card' },
-    { id: 'commsec', name: 'CommSec Shares', number: '3920813', available: null, balance: 0, icon: 'graph', shares: true }
+    { id: 'cdia', name: 'CDIA', number: '067-167 2851 8340', available: 512480.00, balance: 512480.00, icon: 'graph' },
+    { id: 'smart1', name: 'Smart Access', number: '067-873 1954 4570', available: 218500.00, balance: 218500.00, icon: 'card' },
+    { id: 'smart2', name: 'Smart Access', number: '067-873 2545 6331', available: 245000.00, balance: 245000.00, icon: 'card' },
+    { id: 'commsec', name: 'CommSec Shares', number: '3920813', available: 640000.00, balance: 640000.00, icon: 'graph', shares: true, dayAmt: 1280.00, dayPct: 0.20 },
+    { id: 'loan1', name: 'Home Loan', number: '063-106 4412 9087', available: 12400.00, balance: -328450.00, icon: 'home', loan: true, rate: 6.24, repayment: 2020.19, nextRepay: '1 Jan 2027', term: '30 years', loanType: 'Standard Variable Rate' },
+    { id: 'loan2', name: 'Home Loan', number: '063-106 4412 9095', available: 8120.00, balance: -561780.00, icon: 'home', loan: true, rate: 6.09, repayment: 3400.73, nextRepay: '1 Jan 2027', term: '30 years', loanType: 'Standard Variable Rate' }
   ],
-  cashflow: { income: 1152, spending: 1927, foot: '21 - 27 Dec (resets tomorrow)' },
+  cashflow: { income: 6201.46, spending: 1927, foot: '21 - 27 Dec (resets tomorrow)' },
   budgets: {
     headline: '$69 over and resets tomorrow',
     items: [
@@ -169,7 +173,12 @@ const DEFAULTS = {
     { merchant: 'EVEN', offer: 'Win a $500 gift card', pts: '500 pts' },
     { merchant: 'Hopper', offer: '10% back on flight & hotel bookings', pts: 'Perk' }
   ] },
-  transactions: seedTransactions()
+  transactions: seedTransactions().concat([
+    { id: 'ln1', account: 'loan1', d: '2026-12-01', t: '09:00', title: 'Interest charged', sub: '', cat: 'Fees & interest', amt: -1707.34, ic: 'fee', ref: 'HL00000001' },
+    { id: 'ln2', account: 'loan1', d: '2026-12-01', t: '09:00', title: 'Repayment from Complete Access', sub: '', cat: 'Transfers & payments', amt: 2020.19, ic: 'transfer', ref: 'HL00000002' },
+    { id: 'ln3', account: 'loan2', d: '2026-12-01', t: '09:00', title: 'Interest charged', sub: '', cat: 'Fees & interest', amt: -2835.42, ic: 'fee', ref: 'HL00000003' },
+    { id: 'ln4', account: 'loan2', d: '2026-12-01', t: '09:00', title: 'Repayment from Complete Access', sub: '', cat: 'Transfers & payments', amt: 3400.73, ic: 'transfer', ref: 'HL00000004' }
+  ])
 };
 
 let S = load();
@@ -259,7 +268,7 @@ function cashflowWidget() {
   const c = S.cashflow, max = Math.max(c.income, c.spending);
   return `<section class="widget">
     <div class="whead"><span>Weekly cash flow</span><button class="dots" data-sheet="widget-cash" aria-label="Weekly cash flow options">•••</button></div>
-    <div class="cf-row"><span class="lab">Income</span><div class="cf-track"><div class="cf-bar income" style="width:${Math.round(c.income / max * 100)}%">${fmt0(c.income)}</div></div></div>
+    <div class="cf-row"><span class="lab">Income</span><div class="cf-track"><div class="cf-bar income" style="width:${Math.round(c.income / max * 100)}%">${c.income % 1 ? fmt(c.income) : fmt0(c.income)}</div></div></div>
     <div class="cf-row"><span class="lab">Spending</span><div class="cf-track"><div class="cf-bar spend" style="width:${Math.round(c.spending / max * 100)}%">${fmt0(c.spending)}</div></div></div>
     <div class="cf-foot">${c.foot}</div>
   </section>`;
@@ -278,7 +287,7 @@ function budgetsWidget() {
 }
 function homeHero() {
   const a = S.accounts[0];
-  const others = S.accounts.slice(1, 3);
+  const others = S.accounts.slice(1);
   return `<section class="hero-acc">
     <div class="hero-main">
       <div class="hero-row"><span class="hero-name">${a.name}</span><button class="hero-dots" data-go="#/accounts" aria-label="Accounts">•••</button></div>
@@ -318,7 +327,7 @@ function accRow(a) {
         <div class="acc-head"><span class="acc-name">${a.name}</span><span class="acc-dots">•••</span></div>
         <div class="acc-num">${a.number}</div>
         <div class="acc-row balance"><span class="k">Balance</span><span class="v">${fmt(a.balance)}</span></div>
-        <div class="acc-sub">${I.sq} ${fmt(0)} (0.00%)</div>
+        <div class="acc-sub">${I.sq} ${a.dayAmt >= 0 ? '+' : ''}${fmt(a.dayAmt || 0)} (${Number(a.dayPct || 0).toFixed(2)}%)</div>
       </div>
     </div>`;
   }
@@ -332,8 +341,8 @@ function accRow(a) {
     </div>
   </div>`;
 }
-function creditsOf() { return round2(S.accounts.filter(a => !a.shares && a.balance > 0).reduce((s, a) => s + a.balance, 0)); }
-function debitsOf() { return round2(S.accounts.filter(a => !a.shares && a.balance < 0).reduce((s, a) => s + a.balance, 0)); }
+function creditsOf() { return round2(S.accounts.filter(a => a.balance > 0).reduce((s, a) => s + a.balance, 0)); }
+function debitsOf() { return round2(S.accounts.filter(a => a.balance < 0).reduce((s, a) => s + a.balance, 0)); }
 function totalOf() { return round2(creditsOf() + debitsOf()); }
 function accountsView(tab) {
   const t = tab || 'overview';
@@ -414,6 +423,7 @@ function accountView(id) {
   const a = S.accounts.find(x => x.id === id);
   if (!a) return `<p>Account not found</p>`;
   const isCard = a.icon === 'card';
+  const isLoan = !!a.loan;
   const list = txList(id);
   const [bsb, ...rest] = a.number.split(' ');
   const acctNo = rest.join(' ');
@@ -430,9 +440,12 @@ function accountView(id) {
       ${a.shares ? '' : `<div class="ap-row"><span>Balance</span><span>${fmt(a.balance)}</span></div>`}
       ${a.pending ? `<div class="ap-row"><span>Pending</span><span>${fmt(a.pending)}</span></div>` : ''}
       <div class="ap-btns">
-        <button class="ap-btn" style="flex:140" data-sheet="transfer" data-from="${a.id}">Transfer</button>
+        ${isLoan ? `<button class="ap-btn" style="flex:110" data-sheet="transfer" data-from="complete" data-to="${a.id}">Repay</button>
+        <button class="ap-btn" style="flex:110" data-sheet="transfer" data-from="${a.id}" data-to="complete">Redraw</button>
+        <button class="ap-btn" style="flex:156" data-sheet="manage" data-acc="${a.id}">Manage loan</button>`
+        : `<button class="ap-btn" style="flex:140" data-sheet="transfer" data-from="${a.id}">Transfer</button>
         <button class="ap-btn" style="flex:90" data-sheet="transfer" data-from="${a.id}">Pay</button>
-        <button class="ap-btn" style="flex:146" data-sheet="manage" data-acc="${a.id}">Manage</button>
+        <button class="ap-btn" style="flex:146" data-sheet="manage" data-acc="${a.id}">Manage</button>`}
       </div>
     </section>
     <div class="acct-rowline">
@@ -639,10 +652,12 @@ function openSheet(kind, data) {
   const scrim = $('#scrim'), sheet = $('#sheet');
   let html = '';
   if (kind === 'transfer') {
-    const opts = S.accounts.filter(a => !a.shares).map(a => `<option value="${a.id}" ${data.from === a.id ? 'selected' : ''}>${a.name} — ${a.number}</option>`).join('');
+    const list = S.accounts.filter(a => !a.shares);
+    const opts = list.map(a => `<option value="${a.id}" ${data.from === a.id ? 'selected' : ''}>${a.name} — ${a.number}</option>`).join('');
+    const optsTo = list.map(a => `<option value="${a.id}" ${(data.to || 'netsaver') === a.id ? 'selected' : ''}>${a.name} — ${a.number}</option>`).join('');
     html = `<div class="grab"></div><h3>Transfer money</h3>
       <div class="field"><label>From</label><div class="box"><select id="tf-from">${opts}</select></div></div>
-      <div class="field"><label>To</label><div class="box"><select id="tf-to"><option value="netsaver">NetBank Saver — 062-692 4118 0913</option><option value="complete">Complete Access — 063-106 1067 3206</option><option value="smart1">Smart Access — 067-873 1954 4570</option><option value="cdia">CDIA — 067-167 2851 8340</option></select></div></div>
+      <div class="field"><label>To</label><div class="box"><select id="tf-to">${optsTo}</select></div></div>
       <div class="field"><label>Amount</label><div class="box"><span>$</span><input id="tf-amt" type="number" min="0.01" step="0.01" placeholder="0.00" inputmode="decimal"></div></div>
       <button class="btn primary" data-act="tf-go">Transfer</button>
       <button class="btn ghost" data-act="sheet-close" style="margin-top:8px">Cancel</button>`;
@@ -687,6 +702,21 @@ function openSheet(kind, data) {
       <button class="btn ghost" data-act="sheet-close" style="margin-top:12px">Close</button>`;
   } else if (kind === 'manage') {
     const a = S.accounts.find(x => x.id === data.acc) || {};
+    if (a.loan) {
+      html = `<div class="grab"></div><h3>Manage loan</h3>
+        <p class="muted small">${a.loanType || 'Home Loan'} · ${a.number || ''}</p>
+        <div class="acc-list">
+          <div class="acc-row" style="padding:14px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Interest rate</span><span class="v">${Number(a.rate).toFixed(2)}% p.a.</span></div>
+          <div class="acc-row" style="padding:14px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Available to redraw</span><span class="v">${fmt(a.available)}</span></div>
+          <div class="acc-row" style="padding:14px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Redraw balance</span><span class="v">${fmt(a.available)}</span></div>
+          <div class="acc-row" style="padding:14px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Repayment</span><span class="v">${fmt(a.repayment)} monthly</span></div>
+          <div class="acc-row" style="padding:14px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Next repayment</span><span class="v">${a.nextRepay || ''}</span></div>
+          <div class="acc-row" style="padding:14px 0;border-bottom:1px solid var(--line);margin:0"><span class="k" style="color:var(--ink)">Loan term</span><span class="v">${a.term || ''}</span></div>
+        </div>
+        <p class="muted small" style="margin-top:14px">Summary · Repayments · Redraw &amp; Offset · Change your loan · Statements</p>
+        <button class="btn ghost" data-act="sheet-close" style="margin-top:12px">Close</button>`;
+      sheet.innerHTML = html; scrim.hidden = false; sheet.hidden = false; sheetOpen = kind; return;
+    }
     html = `<div class="grab"></div><h3>${a.name || 'Account'}</h3>
       <p class="muted small">${a.number || ''}</p>
       <div class="acc-list">
@@ -769,9 +799,9 @@ function doTransfer() {
   const a = S.accounts.find(x => x.id === from), b = S.accounts.find(x => x.id === to);
   a.available = round2(a.available - amt); a.balance = round2(a.balance - amt);
   b.available = round2(b.available + amt); b.balance = round2(b.balance + amt);
-  const nm = from === 'netsaver' ? 'xx0913' : (from === 'complete' ? 'xx3206' : from);
-  S.transactions.unshift({ id: 't' + Date.now(), account: to, d: TD, t: '08:24', title: 'Transfer from ' + nm + ' CommBank app', sub: '', cat: 'Transfers & payments', amt: amt, ic: 'transfer', ref: 'N' + Date.now() });
-  S.transactions.unshift({ id: 't' + (Date.now() + 1), account: from, d: TD, t: '08:24', title: 'Transfer to ' + (to === 'netsaver' ? 'xx0913' : (to === 'complete' ? 'xx3206' : to)) + ' CommBank app', sub: '', cat: 'Transfers & payments', amt: -amt, ic: 'transfer', ref: 'N' + (Date.now() + 1) });
+  const shortName = id => ({ netsaver: 'xx0913', complete: 'xx3206', cdia: 'xx8340', smart1: 'xx4570', smart2: 'xx6331', loan1: 'Home Loan', loan2: 'Home Loan' }[id] || id);
+  S.transactions.unshift({ id: 't' + Date.now(), account: to, d: TD, t: '08:24', title: 'Transfer from ' + shortName(from) + (/_/.test(shortName(from)) ? '' : ' CommBank app'), sub: '', cat: 'Transfers & payments', amt: amt, ic: 'transfer', ref: 'N' + Date.now() });
+  S.transactions.unshift({ id: 't' + (Date.now() + 1), account: from, d: TD, t: '08:24', title: 'Transfer to ' + shortName(to) + (/_/.test(shortName(to)) ? '' : ' CommBank app'), sub: '', cat: 'Transfers & payments', amt: -amt, ic: 'transfer', ref: 'N' + (Date.now() + 1) });
   save(); closeSheet(); toast(`Transferred ${fmt(amt)} to ${b.name}`); render();
 }
 function cebaReply(text) {

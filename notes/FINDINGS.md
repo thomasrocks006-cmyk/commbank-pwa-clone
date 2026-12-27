@@ -256,3 +256,46 @@ receipt 0 (score 0.0079, was 0.0327).
 - tests/smoke.py: greeting assertion updated to "Hi Thomas"; 11/11 pass.
 - tools/cmp_bands.py (new): objective profile comparison used for every screen; tools/shots.py now
   uses fixed scroll offsets for A/B.
+
+
+## Round 9 (27 Dec 2026) — income $6,201.46, accounts to ~$2.1M credits, two home loans as debits
+
+Tom: "make the income 6,201.46 … make the other accounts like cdia and shares and the one in
+debits all positive in the hundreds of thousands amounting to a total of 2.1 or so million
+roughly but not exact … have 2 home loans of 328k roughly and the other 561k roughly but it
+would be debited … research how it is displayed on the commbank app".
+
+### What the real app does (sources)
+- CommBank app review thread (r/aus) and the app's own Accounts summary: **Credits = money you
+  possess, Debits = money you owe**; Total = Credits + Debits (net).
+- App Store screenshots for CommBank 5.68.0 (research/official/appstore-shots/, s8): a loan is
+  shown with a leading minus — `BetterBusiness Loan -$8,414.21` — in the pale account rows, the
+  same list layout as the positive accounts.
+- CommBank home-loan help (support-for-home-loan-customers.html): Accounts → select your home
+  loan → **Manage** to view the interest rate; "Manage loan" holds Summary · Repayments · Redraw &
+  Offset · Change your loan · Statements (MADD/CommBank Everyday Offset guide).
+- Redraw guide: "available redraw", "Redraw balance", "Available to redraw".
+- The old official Accounts screen (research/official/commbank-app-screen-accounts.jpg): a
+  liability shows `Available` then `Balance -$2,338.97` (negative in the Balance line).
+
+### Built
+- Accounts: CDIA $512,480.00, Smart Access $218,500.00 & $245,000.00, CommSec Shares $640,000.00
+  (+$1,280.00 / 0.20% day move), NetBank Saver $403,100.00, Complete Access $87,324.62 →
+  **Credits $2,106,404.62**; new **Home Loan** accounts -$328,450.00 (Available redraw $12,400.00,
+  6.24% p.a., $2,020.19 monthly) and -$561,780.00 ($8,120.00 redraw, 6.09%, $3,400.73) →
+  **Debits -$890,230.00**; **Total $1,216,174.62**.
+- Shares now count in Credits (they were excluded before) — "money you possess".
+- Loan house icon (acc_home); loans on the Home hero pale rows with a leading minus (as s8 shows);
+  loan account screen: Available (redraw) / Balance negative, Repay / Redraw / Manage loan
+  buttons, BSB row, Dec ledger rows (interest charged, repayment); Manage loan sheet: Interest
+  rate, Available to redraw, Redraw balance, Repayment, Next repayment, Loan term.
+- Transfer sheet lists every account (loans included) and accepts a preselected destination
+  (Repay = from Complete Access → loan; Redraw = loan → Complete Access); doTransfer titles use
+  readable short names.
+- Weekly cash flow income **$6,201.46** (shows cents when present; spending $1,927 unchanged).
+- Storage key cbaCloneV3 → **cbaCloneV4** so existing installs take the new accounts; smoke updated
+  to the new totals and asserts Home Loan rows and $6,201.46.
+- verify_math now parses the accounts block and asserts credits 2106404.62 / debits -890230.00 /
+  total 1216174.62 → MATH OK. Smoke 11/11 pass.
+- Shots: research/shots/r9-*.png (home, hero with loans, accounts top/scrolled/total, loan1,
+  manage sheet).

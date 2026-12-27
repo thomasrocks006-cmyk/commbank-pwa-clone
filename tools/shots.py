@@ -36,7 +36,7 @@ def main():
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url)
         page.wait_for_timeout(1200)
-        page.evaluate("localStorage.setItem('cbaCloneV3', JSON.stringify({authed:true}))")
+        page.evaluate("localStorage.setItem('cbaCloneV4', JSON.stringify({authed:true}))")
         page.goto(url + "#/home"); page.reload(); page.wait_for_timeout(1200)
 
         def shot(name, route, anchor=None, scroll=None):
@@ -57,6 +57,8 @@ def main():
 
         # round 5 states
         shot("account-complete-top.png", "/account/complete")
+        shot("account-loan.png", "/account/loan1")
+        shot("accounts-bottom.png", "/accounts", None, 99999)
         # scrolled states A and B (scroll offsets found by band matching to the real screens)
         shot("account-complete-b.png", "/account/complete", None, 440)
         shot("account-complete-a.png", "/account/complete", None, 900)
@@ -64,7 +66,7 @@ def main():
         txid = page.evaluate("""() => { const a = window.TXDATA.complete || []; const i = a.findIndex(x => x.ref === 'N322369415815'); return i >= 0 ? 'c' + (i + 1) : null; }""")
         shot("tx-weatherby.png", "/tx/" + str(txid))
         # login: enter 2 digits so two dots are filled
-        page.evaluate("localStorage.setItem('cbaCloneV3', JSON.stringify({authed:false}))")
+        page.evaluate("localStorage.setItem('cbaCloneV4', JSON.stringify({authed:false}))")
         page.goto(url + "#/login"); page.reload(); page.wait_for_timeout(1200)
         page.locator('[data-act="pin"][data-k="1"]').click(); page.wait_for_timeout(80)
         page.locator('[data-act="pin"][data-k="2"]').click(); page.wait_for_timeout(120)

@@ -12,14 +12,20 @@ details), the 'Enter your PIN' screen with a square-panel keypad + Face ID, and 
 
 Data is a full December 2026 ledger (121 Complete Access transactions + 57 NetBank Saver rows)
 that reconciles to the cent: Complete Access Balance $87,324.62 (Pending -$7.97, Available
-$87,316.65), NetBank Saver $403,100.00, Total $490,316.15 = Credits $490,424.62 + Debits -$108.47,
+$87,316.65), NetBank Saver $403,100.00. From round 9 the accounts are: NetBank Saver $403,100.00,
+Complete Access $87,324.62, CDIA $512,480.00, Smart Access $218,500.00 and $245,000.00,
+CommSec Shares $640,000.00 → Credits $2,106,404.62; plus two Home Loans shown as debits
+-$328,450.00 and -$561,780.00 → Debits -$890,230.00; Total $1,216,174.62. Weekly cash flow income
+$6,201.46 (spending $1,927). Loans follow the real app: leading minus on the balance, house icon,
+Repay / Redraw / Manage loan, and a Manage loan sheet with the interest rate, available-to-redraw
+and redraw balance wording (CommBank: Credits = money you possess, Debits = money you owe).
 and 21-27 Dec spending of -$1,000.04 (exactly the screen's insight line). Three payments to
 Benjamin Peter Weatherby ($460 each, receipts N320912774863 / N320923476109 / N322369415815) sit
 in the list; two were put on hold for a security check (2 Dec and 18 Dec) and returned
 (4 Dec and 20 Dec) with matching Inbox messages.
 
 Run locally: `cd pwa && python3 -m http.server 8123` and open http://127.0.0.1:8123/
-Test: `python3 tests/smoke.py` (headless 440×956, 10 checks, all pass) · `python3 tests/live_check.py`
+Test: `python3 tests/smoke.py` (headless 440×956, 11 checks, all pass) · `python3 tests/live_check.py`
 
 # CommBank PWA clone: North Star, roadmap and tracker (from 24 Dec 2026)
 

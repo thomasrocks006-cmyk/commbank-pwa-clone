@@ -43,7 +43,7 @@ async def main():
         checks.append('login')
 
         # 2. home shell
-        for need in ['Bills & payments', 'Truyu', 'Investing Hub', 'Products', 'Weekly budgets', 'Edit widgets', 'Log off', 'CBA Yello']:
+        for need in ['Bills & payments', 'Truyu', 'Investing Hub', 'Products', 'Weekly budgets', 'Edit widgets', 'Log off', 'CBA Yello', 'Income', '$6,201.46']:
             assert need in body, 'home missing: ' + need
         tabs = await pg.locator('.tab span').all_inner_texts()
         assert [t.strip() for t in tabs] == ['Home', 'Accounts', 'Pay', 'Cards', 'CBA Yello'], tabs
@@ -53,7 +53,8 @@ async def main():
         await pg.locator('.tab:has-text("Accounts")').click(); await pg.wait_for_timeout(500)
         acc = await pg.inner_text('body')
         for need in ['Complete Access', '$87,316.65', '$87,324.62', 'NetBank Saver', '$403,100.00',
-                     'Total', '$490,316.15', 'Credits', '$490,424.62', 'Debits', '-$108.47']:
+                     'Total', '$1,216,174.62', 'Credits', '$2,106,404.62', 'Debits', '-$890,230.00',
+                     'CDIA', '$512,480.00', 'CommSec Shares', '$640,000.00', 'Home Loan', '-$328,450.00', '-$561,780.00']:
             assert need in acc, 'accounts missing: ' + need
         await pg.screenshot(path=str(SHOTS / '03-accounts.png'))
         checks.append('accounts')
@@ -86,7 +87,7 @@ async def main():
 
         # 6. the three Weatherby payments have different receipt numbers, and two were returned
         refs = await pg.evaluate("""() => {
-            const t = JSON.parse(localStorage.getItem('cbaCloneV3')).transactions;
+            const t = JSON.parse(localStorage.getItem('cbaCloneV4')).transactions;
             const pay = t.filter(x => x.title === 'Transfer to Benjamin Peter Weatherby');
             const ret = t.filter(x => x.title.startsWith('Transfer returned - Benjamin Peter Weatherby'));
             return {pay: pay.map(p => p.ref + '|' + p.d), ret: ret.map(p => p.ref + '|' + p.d)};
@@ -133,7 +134,7 @@ async def main():
         await pg.goto(f'http://127.0.0.1:{PORT}/index.html#/accounts'); await pg.wait_for_timeout(450)
         after = await pg.inner_text('body')
         assert '$86,316.65' in after and '$404,100.00' in after, 'balances did not move'
-        assert '$490,316.15' in after, 'total must stay the same after an internal transfer'
+        assert '$1,216,174.62' in after, 'total must stay the same after an internal transfer'
         checks.append('transfer')
 
         # 10. ceba + search + Face ID path

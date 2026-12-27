@@ -10,3 +10,4 @@ cards,#/cards,done,pwa/app.js cardsView
 yello,#/yello,done,pwa/app.js yelloView
 profile,#/profile,done,pwa/app.js profileView
 ceba,#/ceba,done,pwa/app.js cebaView
+loan,#/account/loan1,done,pwa/app.js accountView (loan variant: Repay/Redraw/Manage loan + Manage loan sheet)

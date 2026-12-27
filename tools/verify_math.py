@@ -22,5 +22,15 @@ print('returned: %d rows' % len(ret), [(x['d'], x['amt'], x['ref']) for x in ret
 assert round(s + (bal - s), 2) == bal
 assert week == -1000.04
 assert len(pay) == 3 and len({x['ref'] for x in pay}) == 3 and len(ret) == 2
-print('credits 490424.62 + debits -108.47 = total 490316.15 ->', 490424.62 - 108.47 == 490316.15)
+# accounts summary: Credits = money you possess, Debits = money you owe (CommBank's own wording)
+import re as _re
+app_js = (pathlib.Path(__file__).resolve().parent.parent / 'pwa' / 'app.js').read_text()
+blk = app_js[app_js.index('  accounts: [') : app_js.index('  cashflow:')]
+bals = [float(x) for x in _re.findall(r'balance: (-?[0-9.]+)', blk)]
+credits = round(sum(b for b in bals if b > 0), 2)
+debits = round(sum(b for b in bals if b < 0), 2)
+total = round(credits + debits, 2)
+print('accounts: %d, credits %.2f, debits %.2f, total %.2f' % (len(bals), credits, debits, total))
+assert credits == 2106404.62 and debits == -890230.00 and total == 1216174.62, (credits, debits, total)
+assert round(sum(bals), 2) == total
 print('MATH OK')

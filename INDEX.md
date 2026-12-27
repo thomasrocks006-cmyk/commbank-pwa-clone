@@ -121,3 +121,13 @@ notes/FINDINGS.md.
 s8 shows the loan as -$8,414.21), `research/official/commbank-app-screen-accounts.jpg`,
 `research/official/home-loan-redraw-guide.pdf`, `research/official/how-to-use-CommBank-app.pdf`,
 `research/shots/r9-*.png`.
+
+## Round 10 update (27 Dec 2026)
+
+**New inputs:** `research/screenshots/actual-app-5/H1..H5` (real Accounts top/scrolled + Home).
+**Changed:** `pwa/app.js` (two link rows + actions, banner off by default, rotating search hint,
+shares Balance bold, redrawn acc_coins/acc_card/acc_graph), `pwa/app.css` (total band full-bleed
+#F8ED55 70px square-top, 22px amount, 14.5px credits, link-card styles, acc typography 15/17/14.5,
+gap 15, padding 28, acc-list margin 10), `pwa/sw.js` v8, `tools/cmp_bands.py` (H5/H3 pairs),
+`notes/FINDINGS.md`.
+**New evidence:** `research/shots/r10-*.png`, `research/compare3/cmp10-accounts-top.png`.

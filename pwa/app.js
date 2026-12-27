@@ -45,9 +45,9 @@ const I = {
   yello: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11.6" rx="2.2"/><path d="M3 12.6h18M12 9v11.6"/><path d="M8.4 9a2.4 2.4 0 1 1 0-4.8C10.8 4.2 12 9 12 9s1.2-4.8 3.6-4.8a2.4 2.4 0 1 1 0 4.8"/></svg>',
 
   /* account icons */
-  acc_card: '<svg viewBox="0 0 44 44" width="44" height="44"><rect x="5" y="10" width="34" height="24" rx="5" fill="#F5D400"/><path d="M7 18c7 5 16 9 29 10v3c-11 2-21 1-29-2Z" fill="#FFE955" opacity=".65"/><path d="M14.4 16.4 20 22l-5.6 5.4L8.8 22Z" fill="#1A1A1A" opacity=".8"/><circle cx="33" cy="29" r="4.2" fill="#E44A3D"/><rect x="28" y="15.6" width="7" height="2" rx="1" fill="#1A1A1A" opacity=".45"/></svg>',
-  acc_coins: '<svg viewBox="0 0 44 44" width="44" height="44"><circle cx="20" cy="19" r="11.5" fill="#fff" stroke="#1A1A1A" stroke-width="2.2"/><circle cx="18" cy="26" r="10.5" fill="#fff" stroke="#1A1A1A" stroke-width="2.2"/><circle cx="25" cy="22" r="10.5" fill="#FFE000" stroke="#1A1A1A" stroke-width="2.2"/><text x="25" y="26.6" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1A1A1A" font-family="Arial,sans-serif">$</text></svg>',
-  acc_graph: '<svg viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 32 15 21.5l7 6L34 13.5"/><circle cx="7" cy="32" r="3" fill="#fff"/><circle cx="15" cy="21.5" r="3" fill="#fff"/><circle cx="22" cy="27.5" r="3" fill="#fff"/><circle cx="34" cy="13.5" r="3.4" fill="#FFE000"/></svg>',
+  acc_card: '<svg viewBox="0 0 44 44" width="44" height="44"><defs><linearGradient id="cbCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#FFF9C4"/><stop offset="0.8" stop-color="#FFD54F"/><stop offset="1" stop-color="#FFC107"/></linearGradient></defs><rect x="5" y="9.5" width="34" height="23" rx="4.5" fill="url(#cbCard)"/><path d="M10.4 12.4 13 15l-2.6 2.6L7.8 15Z" fill="#FFD600"/><path d="M13 15v2.6h-2.6Z" fill="#F9A825"/><circle cx="29.6" cy="27.4" r="4" fill="#EB001B"/><circle cx="34" cy="27.4" r="4" fill="#F79E1B" opacity="0.9"/></svg>',
+  acc_coins: '<svg viewBox="0 0 44 44" width="44" height="44"><path d="M16.3 3.5 L22.8 7.3 L26.2 14.0 L23.6 21.1 L17.5 25.5 L10.1 24.2 L4.7 19.0 L4.7 11.5 L8.9 5.2 Z" fill="#fff" stroke="#1A1A1A" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12.2" cy="30.2" r="6" fill="#fff" stroke="#1A1A1A" stroke-width="1.7"/><circle cx="27.4" cy="26.2" r="8.4" fill="#FFE94A" stroke="#1A1A1A" stroke-width="1.7"/><text x="27.4" y="30" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1A1A1A" font-family="Arial,sans-serif">$</text></svg>',
+  acc_graph: '<svg viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 16 21 25 25 34 13"/><circle cx="10" cy="30" r="3" fill="#fff"/><circle cx="16" cy="21" r="3" fill="#fff"/><circle cx="25" cy="25" r="3" fill="#fff"/><circle cx="34" cy="13" r="3.4" fill="#FFE94A"/></svg>',
 
   acc_home: '<svg viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 23 22 9.5 37.5 23"/><path d="M11 20.8V35h22V20.8"/><rect x="18.6" y="25.6" width="6.8" height="9.4" fill="#FFE000" stroke="#1A1A1A" stroke-width="1.6"/></svg>',
 
@@ -117,7 +117,7 @@ function seedTransactions() {
 const DEFAULTS = {
   authed: false,
   user: { name: 'Thomas' },
-  bannerAccounts: true,
+  bannerAccounts: false,
   bannerInbox: true,
   inboxTab: 'bank',
   inboxFilter: 'all',
@@ -285,6 +285,17 @@ function budgetsWidget() {
       </div>`).join('')}
   </section>`;
 }
+const HINT = ['Contact us', 'How do I lock my card?', 'Transactions', 'How do I dispute a transaction?'];
+let hintIdx = 0, hintTimer = null;
+function startHintRotate() {
+  clearInterval(hintTimer);
+  hintTimer = setInterval(() => {
+    const el = document.getElementById('rectext');
+    if (!el) { clearInterval(hintTimer); return; }
+    hintIdx = (hintIdx + 1) % HINT.length;
+    el.textContent = `Search “${HINT[hintIdx]}”`;
+  }, 5000);
+}
 function homeHero() {
   const a = S.accounts[0];
   const others = S.accounts.slice(1);
@@ -308,7 +319,7 @@ function homeView() {
   return `${headerHome()}
     <h1 class="greet">Hi ${S.user.name}</h1>
     <button class="yello-badge" data-go="#/yello">CommBank Yello</button>
-    <button class="searchbar" data-sheet="search">${I.search}<span>Search “Contact us”</span>${I.mic}</button>
+    <button class="searchbar" data-sheet="search">${I.search}<span id="rectext">Search “${HINT[0]}”</span>${I.mic}</button>
     ${homeHero()}
     <div class="shortcuts">${SHORTCUTS.map(s => `<button class="shortcut ${s.beige ? 'beige' : ''}" data-act="shortcut" data-key="${s.key}">
         <span class="box">${I[s.icon]}</span><span>${s.html || s.label}</span></button>`).join('')}</div>
@@ -326,7 +337,7 @@ function accRow(a) {
       <div class="acc-body">
         <div class="acc-head"><span class="acc-name">${a.name}</span><span class="acc-dots">•••</span></div>
         <div class="acc-num">${a.number}</div>
-        <div class="acc-row balance"><span class="k">Balance</span><span class="v">${fmt(a.balance)}</span></div>
+        <div class="acc-row"><span class="k">Balance</span><span class="v">${fmt(a.balance)}</span></div>
         <div class="acc-sub">${I.sq} ${a.dayAmt >= 0 ? '+' : ''}${fmt(a.dayAmt || 0)} (${Number(a.dayPct || 0).toFixed(2)}%)</div>
       </div>
     </div>`;
@@ -370,7 +381,11 @@ function overviewBlock() {
         <div class="acc-row"><span class="k">Debits</span><span class="v">${fmt(debitsOf())}</span></div>
       </div>
     </div>
-    <div class="bottom-grey"></div>`;
+    <div class="acc-gap"></div>
+    <div class="link-card">
+      <button class="link-row" data-act="link-services"><span>Link third-party services</span><span class="chev">${I.chev}</span></button>
+      <button class="link-row" data-act="browse-products"><span>Browse products &amp; services</span><span class="chev">${I.chev}</span></button>
+    </div>`;
 }
 function insightsBlock() {
   return `${cashflowWidget()}
@@ -784,6 +799,8 @@ function act(name, d, el) {
     case 'open-tx': location.hash = '#/tx/' + d.id; return;
     case 'tx-filter': S.txFilter = d.f; save(); closeSheet(); render(); return;
     case 'share-acc': toast('Account details copied'); return;
+    case 'link-services': toast('Link third-party services — demo link'); return;
+    case 'browse-products': toast('Browse products & services — demo link'); return;
     case 'tx-share': toast('Receipt shared'); return;
     case 'change-cat': toast('Choose a category'); return;
   }
@@ -869,6 +886,7 @@ function render() {
   app.classList.toggle('no-tabs', !showTabs);
   $('#tabbar').hidden = !showTabs;
   if (showTabs) renderTabs(tabActive);
+  if (r.name === 'home') startHintRotate(); else { clearInterval(hintTimer); }
   const key = location.hash || '#/home';
   if (key === lastRoute) app.scrollTop = scrollMemo[key] || 0;
   else { app.scrollTop = 0; lastRoute = key; }

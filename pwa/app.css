@@ -58,11 +58,11 @@ body.is-home .home-grad{display:block}
 .util-pill svg{width:24px;height:24px}
 .badge-dot{position:absolute;top:3px;right:4px;width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid #FAFAFA}
 
-.page-title{font-size:29px;line-height:1.15;font-weight:600;letter-spacing:-.3px;margin:14px 0 2px}
+.page-title{font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.3px;margin:14px 0 2px}
 
 /* ---------- segmented ---------- */
 .seg2{display:flex;border-bottom:1px solid var(--line);margin:14px -16px 0}
-.seg2 button{flex:1;padding:10px 0 11px;font-size:16px;color:var(--grey);position:relative;text-align:center}
+.seg2 button{flex:1;padding:10px 0 11px;font-size:14.5px;color:var(--grey);position:relative;text-align:center}
 .seg2 button.active{color:#000;font-weight:500}
 .seg2 button.active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#000}
 .seg2 button:not(.active):after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line)}
@@ -83,31 +83,31 @@ body.is-home .home-grad{display:block}
 .acc-top .header{position:static;margin:0 -16px}
 .acc-top .page-title{margin:14px 0 2px}
 .acc-top .seg2{margin:14px -16px 0}
-.acc-list{margin-top:38px}
-.acc{display:flex;gap:12px;padding:15px 0 26px;border-bottom:1px solid var(--line)}
+.acc-list{margin-top:10px}
+.acc{display:flex;gap:15px;padding:15px 0 28px;border-bottom:1px solid var(--line)}
 .acc:last-child{border-bottom:0}
 .acc-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:8px;align-self:flex-start}
 .acc-body{flex:1;min-width:0}
 .acc-head{display:flex;justify-content:space-between;align-items:flex-start}
-.acc-name{font-size:17px;font-weight:500;line-height:21px}
-.acc-num{font-size:15px;color:var(--grey2);margin-top:2px;line-height:20px}
+.acc-name{font-size:15px;font-weight:500;line-height:19px}
+.acc-num{font-size:17px;color:var(--grey2);margin-top:2px;line-height:22px}
 .acc-dots{font-size:14px;letter-spacing:1px;line-height:1;padding:3px 0 0 8px;color:#1A1A1A}
-.acc-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:15.5px;line-height:20px}
+.acc-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:11px;font-size:14.5px;line-height:19px}
 .acc-row .k{color:var(--grey2)}
 .acc-row .v{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
 .acc-row.balance .v{color:var(--grey2);font-weight:500}
-.acc .acc-row + .acc-row{margin-top:3px}
+.acc .acc-row + .acc-row{margin-top:4px}
 .acc-sub{margin-left:auto;text-align:right;font-size:14px;color:var(--grey2);margin-top:4px}
 
 /* total banner */
-.total-box{border-radius:16px;overflow:hidden;margin:9px -16px 0;background:#fff}
-.total-yellow{background:var(--yellow);display:flex;justify-content:space-between;align-items:center;padding:16px 18px}
-.total-yellow .t{font-size:21px;font-weight:500}
-.total-yellow .v{font-size:25px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
-.total-rows{padding:10px 18px 16px}
-.total-rows .acc-row{margin-top:8px;font-size:16px}
+.total-box{border-radius:0 0 16px 16px;overflow:hidden;margin:9px -16px 0;background:#fff}
+.total-yellow{background:#F8ED55;display:flex;justify-content:space-between;align-items:center;padding:20px 15px}
+.total-yellow .t{font-size:20px;font-weight:500}
+.total-yellow .v{font-size:22px;font-weight:700;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.total-rows{padding:12px 18px 22px}
+.total-rows .acc-row{margin-top:11px;font-size:14.5px}
 .total-rows .acc-row .k{color:#1A1A1A}
-.total-rows .acc-row .v{font-weight:600}
+.total-rows .acc-row .v{font-weight:400}
 .bottom-grey{background:#F5F5F5;height:22px;margin:0 -16px}
 
 /* ---------- home ---------- */
@@ -435,3 +435,11 @@ body.splashing .statusbar{background:transparent;backdrop-filter:none;-webkit-ba
 .app.txpage .tx-card:last-child .kv-v{color:#1A1A1A}
 .app.txpage .spend-ic{background:transparent;width:22px;height:22px}
 .app.txpage .spend-ic svg{width:21px;height:21px;stroke:#1A1A1A}
+
+/* round 10: Accounts bottom — gap + the two link rows the real app shows below Credits/Debits */
+.acc-gap{height:9px;margin:0 -16px;background:#F8F7F2}
+.link-card{background:#fff;border-radius:16px;margin:0 -16px;overflow:hidden}
+.link-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 18px;height:80px;font-size:16px;color:var(--ink);text-align:left}
+.link-row + .link-row{border-top:1px solid var(--line)}
+.link-row .chev{width:20px;height:20px;display:grid;place-items:center;color:#1A1A1A}
+.link-row .chev svg{width:16px;height:16px}

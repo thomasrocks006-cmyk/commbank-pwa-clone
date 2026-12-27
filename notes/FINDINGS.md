@@ -299,3 +299,37 @@ would be debited … research how it is displayed on the commbank app".
   total 1216174.62 → MATH OK. Smoke 11/11 pass.
 - Shots: research/shots/r9-*.png (home, hero with loans, accounts top/scrolled/total, loan1,
   manage sheet).
+
+## Round 10 (27 Dec 2026) — the real Accounts screen matched (new reference set H1–H5)
+
+Tom sent 5 more real screens (research/screenshots/actual-app-5/): H3/H2 = Accounts top (no banner
+now), H1 = Accounts scrolled to the bottom, H4/H5 = Home (two different rotating search hints:
+"Contact us" and "How do I lock my card?"). "It needs to look exactly like the app with our new figures."
+
+### What the real Accounts screen has that the clone lacked
+- **Bottom of the list**: below Credits/Debits a #F8F7F2 gap then a white rounded card with two
+  rows — **"Link third-party services ›"** and **"Browse products & services ›"** (row pitch 81,
+  ~80 tall, thin divider between). Added (markup + CSS + toast actions).
+- **Total band**: full-bleed, **square top corners** (border-radius only at the bottom), colour
+  **#F8ED55** (not #FFE000), 70px tall (was 61), "Total" 20px, amount 22px bold, text inset 15px;
+  Credits/Debits 14.5px regular (not bold), 68/31/80 px rhythm.
+- **Account rows**: name 15px (was 17), number **17px** (was 15), Available/Balance 14.5px
+  (was 15.5), icon→text gap 15 (was 12), row pitch 140 (padding-bottom 28), list margin-top 10
+  (was 38 — that was for the info banner, which the real screens no longer show: bannerAccounts
+  now defaults to false).
+- **CommSec Shares row**: Balance value is bold black (not grey) like Available on other rows;
+  the change line stays grey.
+- **Icons redrawn from 3x crops**: NetBank Saver = faceted white coin + small circle + yellow $
+  coin; card = gradient #FFFFFF→#FFF9C4→#FFD54F→#FFC107 with chip diamond + Mastercard circles;
+  CDIA graph = 3 white nodes + yellow node, thinner stroke. (House icon kept for loans.)
+- **Search field** on Home now rotates the real suggestion list every 5s starting with
+  "Contact us" (H5), then "How do I lock my card?" (H4), "Transactions",
+  "How do I dispute a transaction?".
+- Storage key stays cbaCloneV4 (same data as round 9); service worker v8.
+
+### Checks (tools/cmp_bands.py + band positions)
+- accounts top vs H3: shift −1px, score 0.0141 (best)
+- band starts after tuning: 241/295/318/381/434/457/519/573/596/658/712/735 vs real
+  242/295/318/382/435/458/522/575/598/662/… (≤ 2px through five rows)
+- Total block: real 558→627→658→738→818 ; clone 506→574→604→681→761 (68/30/77/80 vs 69/31/80/80)
+- smoke 11/11, verify_math MATH OK, live check OK.

@@ -1,4 +1,4 @@
-/* CommBank PWA clone — offline shell (v6: navigation network-first, assets stale-while-revalidate) */
+/* CommBank PWA clone — offline shell (v7: navigation network-first, assets stale-while-revalidate) */
 const VERSION = 'cb-clone-v7';
 const SHELL = [
   './', './index.html', './app.css', './app.js', './txdata.js', './manifest.webmanifest',

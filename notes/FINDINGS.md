@@ -361,3 +361,29 @@ H1 real vs clone aligned at the CommSec row: 418→419, 471→473, 493→496, **
 Total label x 16–60 (real 16–60), value right edge 423 (real 422).
 Accounts top H3 vs clone: 242→240, 295→295, 318→318, 382→381, 435→435, 458→459, 522→521.
 smoke 11/11, verify_math MATH OK. Service worker v9.
+
+## Round 12-13 (27 Dec 2026) — Home shows three accounts again (hero + two rows), not eight
+
+Tom: "it doesn't have all of those accounts in that first page … why are you putting them all under
+each other? Make it look exactly like that screen." He re-sent the real Home (K4 = H4: search hint
+"How do I lock my card?"). He also sent two duplicate screenshots (K1 = H1, K2 = H3) and one old
+clone screenshot from round 4 (K3 = "Good afternoon, Thomas") — he said "my bad, wrong screenshots".
+
+### The cause
+Round 9 changed `homeHero()` from `S.accounts.slice(1, 3)` to `S.accounts.slice(1)` so that every
+account (CDIA, Smart Access ×2, CommSec, Home Loans ×2) was stacked inside the yellow card. The real
+Home card shows **only three accounts at all times**: the hero account plus the next two
+(H3 shows the real account list has 6 accounts, yet H4/H5's Home card still shows just
+NetBank Saver + Complete Access + CDIA). With 8 rows the quick tiles and Weekly cash flow were
+pushed ~250px down the screen.
+
+### Fix
+`const others = S.accounts.slice(1, 3);` — the hero card is NetBank Saver + Complete Access +
+CDIA again, so the rest of the Home screen (quick tiles, Weekly cash flow with $6,201.46,
+Weekly budgets) sits exactly where the real screenshot has it.
+
+### Verified (OCR + band positions, 440-space; vision API still 503)
+H4 real vs clone: Hi Thomas 138→137, search 231→235, Complete Access 437→435, CDIA 493→490,
+tiles 645→643, Weekly cash flow 722→721, Income 765→763, Spending 790→793, footer 841→842,
+nav 886→888/914→913. Row-profile matcher: home H4 shift −1px score 0.0157, home H5 0.0153.
+smoke 11/11, verify_math MATH OK. SW v10.

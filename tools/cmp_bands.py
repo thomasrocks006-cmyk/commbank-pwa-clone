@@ -35,6 +35,7 @@ def best(a,b,lo=-80,hi=81):
 PAIRS = [
  ('home top', 'screenshots/actual-app-4/G2.png', 'shots/home-0.png'),
  ('home H5', 'screenshots/actual-app-5/H5.png', 'shots/home-0.png'),
+ ('home H4', 'screenshots/actual-app-7/K4.png', 'shots/home-0.png'),
  ('accounts top H3', 'screenshots/actual-app-5/H3.png', 'shots/accounts-0.png'),
  ('home scrolled', 'screenshots/actual-app/home.png', 'shots/home-shortcuts.png'),
  ('accounts top', 'screenshots/actual-app/accounts-top.png', 'shots/accounts-0.png'),

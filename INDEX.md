@@ -140,3 +140,10 @@ account again), `pwa/app.css` (.acc-list .acc:last-child padding 15), `pwa/sw.js
 `tools/shots.py` (accounts-aligned shot), `research/compare3/cmp11-accounts-aligned.png`.
 **Note:** vision_analyze returned HTTP 503 all round — verification done with tesseract OCR and
 the band matcher instead (`research/shots/accounts-aligned.png`, OCR positions in notes/FINDINGS.md).
+
+## Round 12-13 update (27 Dec 2026)
+
+**New inputs:** `research/screenshots/actual-app-7/K1..K4` (K1=H1, K2=H3, K4=H4 duplicates;
+K3 = old round-4 clone screenshot).
+**Changed:** `pwa/app.js` homeHero back to `slice(1, 3)` (hero + two rows only), `pwa/sw.js` v10,
+`tools/cmp_bands.py` (home H4 pair), `research/compare3/cmp12-home-H4.png`.

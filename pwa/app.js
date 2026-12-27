@@ -298,7 +298,7 @@ function startHintRotate() {
 }
 function homeHero() {
   const a = S.accounts[0];
-  const others = S.accounts.slice(1);
+  const others = S.accounts.slice(1, 3); // the real Home card shows the hero account plus the next two only
   return `<section class="hero-acc">
     <div class="hero-main">
       <div class="hero-row"><span class="hero-name">${a.name}</span><button class="hero-dots" data-go="#/accounts" aria-label="Accounts">•••</button></div>

@@ -35,9 +35,11 @@ def main():
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url)
+        page.wait_for_timeout(1550)
+        page.screenshot(path=str(OUT / "faceid.png"))       # Face ID sign-in screen (scanning)
         page.wait_for_timeout(1200)
         page.evaluate("localStorage.setItem('cbaCloneV4', JSON.stringify({authed:true}))")
-        page.goto(url + "#/home"); page.reload(); page.wait_for_timeout(1200)
+        page.goto(url + "#/home"); page.reload(); page.wait_for_timeout(2600)
 
         def shot(name, route, anchor=None, scroll=None):
             page.goto(url + "#" + route); page.wait_for_timeout(400)
@@ -70,9 +72,11 @@ def main():
         # transaction detail: the 23 Dec Weatherby payment (receipt N322369415815)
         txid = page.evaluate("""() => { const a = window.TXDATA.complete || []; const i = a.findIndex(x => x.ref === 'N322369415815'); return i >= 0 ? 'c' + (i + 1) : null; }""")
         shot("tx-weatherby.png", "/tx/" + str(txid))
-        # login: enter 2 digits so two dots are filled
-        page.evaluate("localStorage.setItem('cbaCloneV4', JSON.stringify({authed:false}))")
-        page.goto(url + "#/login"); page.reload(); page.wait_for_timeout(1200)
+        # message detail screens (real layout) + login: log off, then enter 2 digits
+        shot("msg-m01.png", "/msg/m01")
+        shot("msg-m02.png", "/msg/m02")
+        page.goto(url + "#/home"); page.wait_for_timeout(500)
+        page.locator('[data-act="logoff"]').click(); page.wait_for_timeout(600)
         page.locator('[data-act="pin"][data-k="1"]').click(); page.wait_for_timeout(80)
         page.locator('[data-act="pin"][data-k="2"]').click(); page.wait_for_timeout(120)
         page.screenshot(path=str(OUT / "login.png"))

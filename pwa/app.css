@@ -446,3 +446,50 @@ body.splashing .statusbar{background:transparent;backdrop-filter:none;-webkit-ba
 
 /* round 11: the last account row sits closer to the yellow Total band (real: 26px from the CommSec change line) */
 .acc-list .acc:last-child{padding-bottom:15px}
+
+/* ============ round 14: Face ID sign-in screen, iOS push/pop transitions, message detail ============ */
+.statusbar{z-index:95}
+.faceid{position:absolute;inset:0;background:#F3F3F7;z-index:85;display:flex;flex-direction:column;align-items:center;padding-top:292px}
+.faceid[hidden]{display:none}
+.fid-wrap{position:relative;width:132px;height:132px;color:#1A1A1A}
+.fid-wrap svg{position:absolute;inset:0;width:132px;height:132px}
+.fid-face{opacity:0;transform:scale(.86);transition:opacity .25s ease-out,transform .25s ease-out}
+.faceid.in .fid-face{opacity:1;transform:none}
+.faceid.scan .fid-face{animation:fidPulse .62s ease-in-out infinite}
+.fid-tick{opacity:0}
+.faceid.ok .fid-face{opacity:0;transform:scale(1.07);transition:opacity .18s ease-in,transform .18s ease-in}
+.faceid.ok .fid-tick{animation:fidTick .34s cubic-bezier(.2,.9,.3,1.12) both}
+.fid-1{margin-top:30px;font-size:20px;line-height:24px;color:#85858B;opacity:0;transition:opacity .3s .12s}
+.fid-2{font-size:20px;line-height:24px;color:#BCBCC1;opacity:0;transition:opacity .3s .12s}
+.faceid.in .fid-1,.faceid.in .fid-2{opacity:1}
+@keyframes fidPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes fidTick{0%{opacity:0;transform:scale(.62)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+
+/* iOS-style push / pop / modal transitions on route change */
+.route-snap{position:absolute;inset:0;background:#fff;overflow:hidden;z-index:22;pointer-events:none}
+.route-snap.push{animation:snapPush .36s cubic-bezier(.32,.72,0,1) both}
+.route-snap.pop{animation:snapPop .36s cubic-bezier(.32,.72,0,1) both}
+.route-snap.up{animation:snapUp .36s cubic-bezier(.32,.72,0,1) both}
+.app.anim-push{animation:pagePush .36s cubic-bezier(.32,.72,0,1) both}
+.app.anim-pop{animation:pagePop .36s cubic-bezier(.32,.72,0,1) both}
+.app.anim-up{animation:pageUp .36s cubic-bezier(.32,.72,0,1) both}
+@keyframes snapPush{from{transform:none}to{transform:translateX(-28%)}}
+@keyframes snapPop{from{transform:none}to{transform:translateX(100%)}}
+@keyframes snapUp{from{transform:none}to{transform:translateY(-12%)}}
+@keyframes pagePush{from{transform:translateX(100%)}to{transform:none}}
+@keyframes pagePop{from{transform:translateX(-28%)}to{transform:none}}
+@keyframes pageUp{from{transform:translateY(100%)}to{transform:none}}
+
+/* message detail screen (real layout: back chevron, round icon, big title, grey meta, letter body) */
+.msgv{padding:0 0 60px;background:#fff;min-height:100%}
+.msgv-top{height:44px;margin-top:calc(var(--sb) + 8px);display:flex;align-items:center}
+.msgv-back{width:40px;height:40px;margin-left:-10px;display:grid;place-items:center;color:#1A1A1A}
+.msgv-back svg{width:22px;height:22px}
+.msgv-ic{width:54px;height:54px;margin-top:31px;color:#1A1A1A}
+.msgv-ic svg{width:54px;height:54px}
+.msgv-title{font-size:28px;line-height:43px;font-weight:600;letter-spacing:-.2px;margin:29px 0 0}
+.msgv-sub{margin-top:14px;font-size:15px;line-height:19px;color:#5A5A5A}
+.msgv-date{font-size:15px;line-height:19px;color:#7A7A7A}
+.msgv-body{margin-top:24px;font-size:16px;line-height:19.5px;color:#1A1A1A}
+.msgv-body p{margin:0 0 8.5px}
+.msgv-del{margin-top:42px;font-size:16.5px;font-weight:500;color:#1A1A1A}

@@ -51,6 +51,9 @@ const I = {
 
   acc_home: '<svg viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 23 22 9.5 37.5 23"/><path d="M11 20.8V35h22V20.8"/><rect x="18.6" y="25.6" width="6.8" height="9.4" fill="#FFE000" stroke="#1A1A1A" stroke-width="1.6"/></svg>',
 
+  msg_info: '<svg viewBox="0 0 54 54" fill="none"><circle cx="27" cy="27" r="24.8" stroke="#1A1A1A" stroke-width="2.4"/><path d="M27 14.4v4.4" stroke="#1A1A1A" stroke-width="3.6" stroke-linecap="round"/><rect x="25.1" y="22" width="3.8" height="17.6" rx="1.9" fill="#1A1A1A"/></svg>',
+  msg_bang: '<svg viewBox="0 0 54 54" fill="none"><circle cx="27" cy="27" r="24.8" stroke="#1A1A1A" stroke-width="2.4"/><rect x="25.1" y="13.4" width="3.8" height="18.6" rx="1.9" fill="#1A1A1A"/><circle cx="27" cy="38.4" r="2.6" fill="#1A1A1A"/></svg>',
+
   /* shortcuts */
   sc_bills: '<svg viewBox="0 0 44 44" width="32" height="32" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 15 22 26l16-11v18.6a3.2 3.2 0 0 1-3.2 3.2H9.2A3.2 3.2 0 0 1 6 33.6V15Z"/><path d="M14.5 5.5h15v11h-15z" fill="#fff"/><path d="M17.5 9h5M17.5 12h5"/><path d="M26.4 5.8 22.6 11.4h2.8L24.6 15.8 29.4 9.6h-3l1-3.8Z" fill="#F5D400" stroke="none"/></svg>',
   sc_truyu: '<svg viewBox="0 0 44 44" width="32" height="32" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="12" width="34" height="22" rx="4" fill="#fff"/><path d="M5 17a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v3H5v-3Z" fill="#F5D400" stroke="none"/><rect x="5" y="12" width="34" height="22" rx="4"/><circle cx="31" cy="25" r="3"/><path d="M26.4 31c.5-2 2.2-3.2 4.6-3.2s4.1 1.2 4.6 3.2" stroke-linecap="round"/><path d="M10 25.5h9M10 29h6" stroke-linecap="round"/></svg>',
@@ -661,6 +664,106 @@ function loginView() {
   </div>`;
 }
 
+/* ------------------------------------------------------------------ message detail (real screen: back chevron, icon, big title, letter) */
+function msgDetail(m) {
+  const pay = [
+    'To: Benjamin Peter Weatherby',
+    'Account: 063-145 1026 1077',
+    'Amount: $460.00',
+    'From: Complete Access 063-106 **** 3206',
+    'Reference:',
+    'Description: P2'
+  ];
+  const security = [
+    'Hi Thomas,',
+    'We need to confirm the following transaction you made on your CommBank card.',
+    'Date 01/11/2026 at 5:03am (Syd/Melb time)',
+    'Amount AUD139.56',
+    'Paid To ANTHROPIC* CLAUDE SUB SAN FRANCISCO USA',
+    'Card Number x6776',
+    'Please note the merchant name may appear differently in your CommBank app.',
+    'For your security, we’ve sent you a notification in your secure inbox in the CommBank app.',
+    'Please confirm if this transaction was made by you by tapping the ‘Did you try to make this transaction’ notification on the home screen of the CommBank app, then follow the prompts.',
+    'If you can’t see this notification or haven’t been notified by us in your CommBank app and this transaction was not authorised by you, contact us straight away by messaging us in the CommBank app or visit commbank.com.au/contact-us.',
+    'Yours sincerely,',
+    'CommBank',
+    'Replies to these messages are not monitored. Please do not reply to this message.'
+  ];
+  switch (m.id) {
+    case 'm01': return { stamp: '23/12/2026, 07:51', lines: [
+      'Dear THOMAS FRANCIS,',
+      'Your first payment to the following account has been submitted.',
+      ...pay,
+      'Date: 23 Dec 2026 07:51am (Syd/Melb time)',
+      'Receipt number: N322369415815',
+      'Didn’t make this payment? Call 13 2221 immediately or +61 2 9999 3283 if overseas.'
+    ] };
+    case 'm11': return { stamp: '18/12/2026, 10:02', lines: [
+      'Hi THOMAS FRANCIS,',
+      'We’ve placed a temporary hold on your $460.00 payment to Benjamin Peter Weatherby while we complete a security check. This can happen with a first-time payment to a new payee. You don’t need to do anything – we’ll let you know as soon as the payment is on its way.',
+      ...pay,
+      'Date: 18 Dec 2026 10:02am (Syd/Melb time)',
+      'Receipt number: N320923476109'
+    ] };
+    case 'm13': return { stamp: '02/12/2026, 09:58', lines: [
+      'Hi THOMAS FRANCIS,',
+      'We’ve placed a temporary hold on your $460.00 payment to Benjamin Peter Weatherby while we complete a security check. This can happen with a first-time payment to a new payee. You don’t need to do anything – we’ll let you know as soon as the payment is on its way.',
+      ...pay,
+      'Date: 02 Dec 2026 09:58am (Syd/Melb time)',
+      'Receipt number: N320912774863'
+    ] };
+    case 'm10': return { stamp: '20/12/2026, 09:12', lines: [
+      'Hi THOMAS FRANCIS,',
+      'The $460.00 payment to Benjamin Peter Weatherby that we put on hold on 18 Dec has been returned to your Complete Access account 063-106 1067 3206. Nothing more is needed from you.',
+      ...pay,
+      'Date: 20 Dec 2026 09:12am (Syd/Melb time)',
+      'Receipt number: N321045533208'
+    ] };
+    case 'm12': return { stamp: '04/12/2026, 08:40', lines: [
+      'Hi THOMAS FRANCIS,',
+      'The $460.00 payment to Benjamin Peter Weatherby that we put on hold on 2 Dec has been returned to your Complete Access account 063-106 1067 3206. Nothing more is needed from you.',
+      ...pay,
+      'Date: 04 Dec 2026 08:40am (Syd/Melb time)',
+      'Receipt number: N320926614857'
+    ] };
+    case 'm02': case 'm03': return { stamp: '01/11/2026, 05:03', lines: security };
+    case 'm08': case 'm09': return { stamp: '27/09/2026, 09:14', lines: security.map(l => l.replace('01/11/2026', '27/09/2026').replace('5:03am', '9:14am')) };
+    case 'm04': return { stamp: '28/10/2026, 11:40', lines: [
+      'Hi THOMAS FRANCIS,', 'Your payment has been processed successfully. You can view the details in your CommBank app.',
+      'From: Complete Access 063-106 **** 3206', 'Card Number x6776',
+      'Replies to these messages are not monitored. Please do not reply to this message.' ] };
+    case 'm05': return { stamp: '13/10/2026, 16:20', lines: [
+      'Hi THOMAS FRANCIS,', 'Your payment has been processed successfully. You can view the details in your CommBank app.',
+      'From: Complete Access 063-106 **** 3206', 'Card Number x6776',
+      'Replies to these messages are not monitored. Please do not reply to this message.' ] };
+    case 'm07': return { stamp: '30/09/2026, 15:05', lines: [
+      'Hi THOMAS FRANCIS,', 'Your payment has been processed successfully. You can view the details in your CommBank app.',
+      'From: Complete Access 063-106 **** 3206', 'Card Number x6776',
+      'Replies to these messages are not monitored. Please do not reply to this message.' ] };
+    case 'm06': return { stamp: '03/10/2026, 08:00', lines: [
+      'Hi Thomas,',
+      'Your statement for Complete Access 063-106 1067 3206 is ready to view.',
+      'Statement period: 01 Sep 2026 – 30 Sep 2026',
+      'Log on to the CommBank app or NetBank to view or download your statement.' ] };
+    default: return { stamp: '', lines: [m.body || ''] };
+  }
+}
+function msgView(id) {
+  const m = S.messages.find(x => x.id === id);
+  if (!m) return `<p class="muted" style="padding:40px 16px">Message not found</p>`;
+  const d = msgDetail(m);
+  const bang = m.sub === 'Security' || m.important;
+  return `<div class="msgv">
+    <div class="msgv-top"><button class="msgv-back" data-go="#/inbox" aria-label="Back">${I.back}</button></div>
+    <div class="msgv-ic">${bang ? I.msg_bang : I.msg_info}</div>
+    <h1 class="msgv-title">${m.title}</h1>
+    <div class="msgv-sub">${m.sub}</div>
+    <div class="msgv-date">${d.stamp}</div>
+    <div class="msgv-body">${d.lines.map(l => `<p>${l}</p>`).join('')}</div>
+    <button class="msgv-del" data-act="msg-delete" data-id="${m.id}">Delete</button>
+  </div>`;
+}
+
 /* ------------------------------------------------------------------ sheets */
 let sheetOpen = null;
 function openSheet(kind, data) {
@@ -770,7 +873,7 @@ function act(name, d, el) {
   switch (name) {
     case 'pin': {
       const k = d.k;
-      if (k === 'face') { loginPin = '1234'; finishPin(); return; }
+      if (k === 'face') { runFaceId(); return; }
       if (k === 'del') { loginPin = loginPin.slice(0, -1); render(); return; }
       if (loginPin.length < 4) loginPin += k;
       if (loginPin.length === 4) finishPin(); else render();
@@ -786,7 +889,8 @@ function act(name, d, el) {
     case 'inbox-filter': S.inboxFilter = d.f; save(); render(); return;
     case 'inbox-back': location.hash = '#/home'; return;
     case 'mark-all-read': S.messages.forEach(m => { m.unread = false; }); save(); toast('All messages marked as read'); render(); return;
-    case 'open-msg': { const m = S.messages.find(x => x.id === d.id); if (m) { m.unread = false; save(); } openSheet('message', { id: d.id }); render(); return; }
+    case 'open-msg': { const m = S.messages.find(x => x.id === d.id); if (m) { m.unread = false; save(); } location.hash = '#/msg/' + d.id; return; }
+    case 'msg-delete': { const i = S.messages.findIndex(x => x.id === d.id); if (i >= 0) { S.messages.splice(i, 1); save(); } location.hash = '#/inbox'; render(); return; }
     case 'netbank': toast('Opening NetBank in your browser…'); return;
     case 'shortcut': toast((SHORTCUTS.find(s => s.key === d.key) || {}).label + ' — demo link'); return;
     case 'toggle-lock': { const c = S.cards.find(x => x.id === d.card); if (c) { c.locked = !c.locked; save(); render(); toast(c.name + (c.locked ? ' locked' : ' unlocked')); } return; }
@@ -872,6 +976,7 @@ function render() {
     case 'inbox': html = inboxView(); showTabs = false; focus = 'bed'; break;
     case 'account': html = accountView(r.params[0]); tabActive = 'accounts'; break;
     case 'tx': html = txView(r.params[0]); tabActive = 'accounts'; break;
+    case 'msg': html = msgView(r.params[0]); showTabs = false; break;
     case 'pay': html = payView(); break;
     case 'cards': html = cardsView(); break;
     case 'yello': html = yelloView(); break;
@@ -881,6 +986,7 @@ function render() {
   }
   renderStatus(focus);
   document.body.classList.toggle('is-home', r.name === 'home');
+  const oldHTML = app.innerHTML, prevName = lastScreenName;
   app.innerHTML = html;
   app.classList.toggle('txpage', r.name === 'tx');
   app.classList.toggle('no-tabs', !showTabs);
@@ -890,6 +996,28 @@ function render() {
   const key = location.hash || '#/home';
   if (key === lastRoute) app.scrollTop = scrollMemo[key] || 0;
   else { app.scrollTop = 0; lastRoute = key; }
+  // iOS-style push / pop / modal transitions between screens
+  if (prevName && prevName !== r.name && oldHTML) {
+    const dep = n => (DEPTH[n] || 0);
+    let dir = null;
+    if (dep(r.name) > dep(prevName)) dir = (r.name === 'inbox') ? 'up' : 'push';
+    else if (dep(r.name) < dep(prevName)) dir = 'pop';
+    if (dir) playTransition(dir, oldHTML);
+  }
+  lastScreenName = r.name;
+}
+const DEPTH = { home: 0, accounts: 0, pay: 0, cards: 0, yello: 0, inbox: 1, account: 1, ceba: 1, profile: 1, tx: 2, msg: 2 };
+let lastScreenName = null;
+function playTransition(dir, oldHTML) {
+  const dev = document.querySelector('.device'), app = $('#app');
+  if (!dev || !app) return;
+  const snap = document.createElement('div');
+  snap.className = 'route-snap ' + dir;
+  snap.innerHTML = oldHTML;
+  dev.appendChild(snap);
+  app.classList.remove('anim-push', 'anim-pop', 'anim-up');
+  app.classList.add('anim-' + dir);
+  setTimeout(() => { snap.remove(); app.classList.remove('anim-' + dir); }, 380);
 }
 
 /* ------------------------------------------------------------------ events */
@@ -912,13 +1040,29 @@ $('#app').addEventListener('scroll', () => { if (lastRoute) scrollMemo[lastRoute
 
 render();
 
-/* splash: show the launch icon briefly once */
+/* Face ID sign-in screen (real timing: glyph in → scan → recognised → signed in) */
+function runFaceId() {
+  const el = document.getElementById('faceid');
+  if (!el) { finishFaceId(); return; }
+  el.hidden = false; el.className = 'faceid';
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+  el._scan = setTimeout(() => el.classList.add('scan'), 260);
+  el._ok = setTimeout(() => { el.classList.remove('scan'); el.classList.add('ok'); }, 950);
+  el._end = setTimeout(() => { el.hidden = true; el.className = 'faceid'; finishFaceId(); }, 1330);
+}
+function finishFaceId() {
+  S.authed = true; loginPin = ''; loginErr = ''; save();
+  const h = location.hash || '';
+  if (!h || h === '#' || h === '#/' || h === '#/login') location.hash = '#/home';
+  render();
+}
+/* splash: the launch icon, then Face ID signs you in */
 (function splash() {
   const sp = document.getElementById('splash');
-  if (!sp) return;
+  if (!sp) { runFaceId(); return; }
   sp.hidden = false;
   document.body.classList.add('splashing');
-  setTimeout(() => { sp.hidden = true; document.body.classList.remove('splashing'); }, 900);
+  setTimeout(() => { sp.hidden = true; document.body.classList.remove('splashing'); runFaceId(); }, 900);
 })();
 
 /* service worker */

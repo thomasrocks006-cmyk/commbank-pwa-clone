@@ -387,3 +387,47 @@ H4 real vs clone: Hi Thomas 138→137, search 231→235, Complete Access 437→4
 tiles 645→643, Weekly cash flow 722→721, Income 765→763, Spending 790→793, footer 841→842,
 nav 886→888/914→913. Row-profile matcher: home H4 shift −1px score 0.0157, home H5 0.0153.
 smoke 11/11, verify_math MATH OK. SW v10.
+
+## Round 14 (27 Dec 2026) — Face ID sign-in screen, iOS transitions, message detail screens
+
+Tom sent three real screens (research/screenshots/actual-app-8/): L1 = message detail "First-time
+payment to new account", L2 = message detail "Security Alert: Please check a recent card
+transaction", L3 = the Face ID prompt (light grey #F3F3F7, Face ID glyph, "Face ID" / "to open
+Wallet" lines — the iOS Face ID screen). Vision API was 503 all round → tesseract OCR + band
+measurement again.
+
+### 1. Face ID sign-in screen (replaces "first screen = PIN")
+- Launch is now: splash (0.9 s) → **Face ID screen** → signed in → Home.
+  #faceid overlay (bg #F3F3F7): 132 px Face ID glyph (rounded square, eyes, nose, smile) at
+  y 292–424, then "Face ID" (20 px, #85858B) and "to open CommBank" (20 px, #BCBCC1) — measured
+  against L3: text lines at 459–472 / 482–497 (real 458.7–473 / 482.3–497).
+- Timing: 0.00 s screen in · 0.26 s glyph settles and pulses (scan) · **0.95 s face recognised**
+  (glyph → tick with spring, 0.34 s) · **1.33 s signed in** (home). From detection to sign-in
+  0.38 s — the iOS cadence.
+- PIN screen still exists after Log off; its Face ID key runs the same Face ID screen.
+
+### 2. Native iOS transitions
+- Route changes animate: push (new screen slides in from the right with the old one parallaxing
+  to −28 %, 0.36 s, cubic-bezier(.32,.72,0,1) — the iOS push curve), pop (reverse), modal up
+  (Inbox slides up from the bottom). Tab switches stay instant (as in iOS).
+- DEPTH map: home/accounts/pay/cards/yello 0 · inbox/account/profile/ceba 1 · tx/msg 2.
+  Old screen kept as a .route-snap layer for the duration.
+
+### 3. Message detail screens (the real letter layout, with our data)
+- Tapping a message now opens #/msg/<id> (was a bottom sheet): back chevron (75), round 54 px icon
+  (137: "i" for Successful transactions, "!" for Security — measured from L1/L2), 28 px/43 title,
+  grey sub + "DD/MM/YYYY, HH:MM" line (324/342), letter body from 385, Delete at the bottom.
+- Bodies rebuilt from L1/L2 wording with our figures: m01 (Dear THOMAS FRANCIS … To: Benjamin
+  Peter Weatherby · Account: 063-145 1026 1077 · Amount: $460.00 · From: Complete Access
+  063-106 **** 3206 · Reference: · Description: P2 · Date: 23 Dec 2026 07:51am (Syd/Melb time) ·
+  Receipt number: N322369415815 · Didn't make this payment? Call 13 2221 …), the 18 Dec / 2 Dec
+  hold letters (N320923476109 / N320912774863), the 20 Dec / 4 Dec returned letters
+  (N321045533208 / N320926614857), the security alerts (Date 01/11/2026 at 5:03am · Amount
+  AUD139.56 · Paid To ANTHROPIC* CLAUDE SUB SAN FRANCISCO USA · Card Number x6776 + the full
+  confirm text), the successful-payment and statement messages.
+- Bands L1 vs clone: 230/275/324/343/385/413/433/461/489/517/545/573 vs
+  230/275/324/342/385/413/433/460/488/515/543/571 (≤2 px); L2 title now wraps into the same two
+  lines (was 3 — the extra 16 px inset was removed).
+
+smoke 12/12 (new faceid check; login after Log off), verify_math OK, live_check rewritten for the
+Face ID flow. SW v11.

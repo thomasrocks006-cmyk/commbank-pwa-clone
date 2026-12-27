@@ -147,3 +147,13 @@ the band matcher instead (`research/shots/accounts-aligned.png`, OCR positions i
 K3 = old round-4 clone screenshot).
 **Changed:** `pwa/app.js` homeHero back to `slice(1, 3)` (hero + two rows only), `pwa/sw.js` v10,
 `tools/cmp_bands.py` (home H4 pair), `research/compare3/cmp12-home-H4.png`.
+
+## Round 14 update (27 Dec 2026)
+
+**New inputs:** `research/screenshots/actual-app-8/L1..L3` (2 message details + Face ID screen).
+**Changed:** `pwa/index.html` (#faceid overlay), `pwa/app.js` (runFaceId/finishFaceId + splash→FaceID
+sequence, DEPTH + playTransition, msgView/msgDetail, #/msg route, msg-delete), `pwa/app.css`
+(faceid, route transitions, msgv styles), `pwa/sw.js` v11, `tests/smoke.py` (faceid + msg detail),
+`tests/live_check.py` (Face ID flow), `tools/shots.py` (faceid.png, msg-m01/m02).
+**Evidence:** `research/shots/faceid.png`, `research/shots/msg-m01.png`, `msg-m02.png`,
+`research/compare3/cmp14-msg-m01.png`, `cmp14-faceid.png`.

@@ -27,7 +27,19 @@ async def main():
         await pg.goto(f'http://127.0.0.1:{PORT}/index.html', wait_until='networkidle')
         await pg.wait_for_timeout(1200)
 
-        # 1. login screen (PIN) + keypad + Face ID
+        # 1. launch: splash → Face ID screen signs you in by itself
+        body = await pg.inner_text('body')
+        assert 'Face ID' in body and 'to open CommBank' in body, 'Face ID screen missing: ' + body[:200]
+        await pg.screenshot(path=str(SHOTS / '01-faceid.png'))
+        await pg.wait_for_timeout(1800)
+        body = await pg.inner_text('body')
+        assert 'Weekly cash flow' in body, 'home did not appear after Face ID: ' + body[:200]
+        assert 'Hi Thomas' in body, 'name must be Thomas: ' + body[:200]
+        assert 'Lydia' not in body, 'stale name Lydia still shown'
+        checks.append('faceid')
+
+        # 1b. log off → PIN screen + keypad + Face ID button → PIN signs in
+        await pg.locator('[data-act="logoff"]').click(); await pg.wait_for_timeout(600)
         body = await pg.inner_text('body')
         assert 'Enter your PIN' in body, 'login screen missing'
         assert await pg.locator('.keypad .key').count() == 12, 'keypad should have 12 keys'
@@ -38,8 +50,6 @@ async def main():
         await pg.wait_for_timeout(700)
         body = await pg.inner_text('body')
         assert 'Weekly cash flow' in body, 'home did not appear: ' + body[:120]
-        assert 'Hi Thomas' in body, 'name must be Thomas: ' + body[:200]
-        assert 'Lydia' not in body, 'stale name Lydia still shown'
         checks.append('login')
 
         # 2. home shell
@@ -109,10 +119,14 @@ async def main():
         assert ib.count('Payment on hold for a security check') == 2
         assert ib.count('Payment returned to your account') == 2
         await pg.screenshot(path=str(SHOTS / '06-inbox.png'))
-        await pg.locator('.msg:has-text("Payment on hold for a security check")').first.click(); await pg.wait_for_timeout(400)
-        sheet = await pg.inner_text('#sheet')
-        assert '$460.00 payment to Benjamin Peter Weatherby' in sheet
-        await pg.locator('#scrim').click(position={'x': 20, 'y': 20}); await pg.wait_for_timeout(200)
+        await pg.locator('.msg:has-text("Payment on hold for a security check")').first.click(); await pg.wait_for_timeout(600)
+        md = await pg.inner_text('body')
+        assert 'temporary hold on your $460.00 payment to Benjamin Peter Weatherby' in md, md[:300]
+        assert 'To: Benjamin Peter Weatherby' in md and 'Receipt number: N320923476109' in md
+        assert 'Delete' in md and '18/12/2026, 10:02' in md
+        await pg.screenshot(path=str(SHOTS / '06b-message-detail.png'))
+        await pg.locator('.msgv-back').click(); await pg.wait_for_timeout(500)
+        assert 'Bank messages' in await pg.inner_text('body'), 'back to inbox failed'
         checks.append('inbox-holds')
 
         # 8. NetBank Saver detail scrolls too

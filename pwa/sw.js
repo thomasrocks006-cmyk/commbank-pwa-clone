@@ -1,5 +1,5 @@
-/* CommBank PWA clone — offline shell (v10: navigation network-first, assets stale-while-revalidate) */
-const VERSION = 'cb-clone-v10';
+/* CommBank PWA clone — offline shell (v11: navigation network-first, assets stale-while-revalidate) */
+const VERSION = 'cb-clone-v11';
 const SHELL = [
   './', './index.html', './app.css', './app.js', './txdata.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/mark.svg', './fonts/inter-var.woff2'

@@ -52,6 +52,11 @@ def main():
         shot("home-shortcuts.png", "/home", (".shortcuts", None, 91))
         shot("accounts-0.png", "/accounts")
         shot("accounts-scrolled.png", "/accounts", (".acc", 3, 265))
+        # accounts bottom aligned like the real H1 (CommSec Shares name at y=418)
+        page.goto(url + "#/accounts"); page.wait_for_timeout(400)
+        page.evaluate("""() => { const app=document.querySelector('#app'); const rows=[...document.querySelectorAll('.acc')];
+            const el=rows.find(r=>r.textContent.includes('CommSec')); app.scrollTop = el.offsetTop - 400; }""")
+        page.wait_for_timeout(250); page.screenshot(path=str(OUT / "accounts-aligned.png"))
         shot("inbox-0.png", "/inbox")
         shot("inbox-scrolled.png", "/inbox", (".month", 1, 60))
 

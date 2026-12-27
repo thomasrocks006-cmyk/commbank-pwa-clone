@@ -333,3 +333,31 @@ now), H1 = Accounts scrolled to the bottom, H4/H5 = Home (two different rotating
   242/295/318/382/435/458/522/575/598/662/… (≤ 2px through five rows)
 - Total block: real 558→627→658→738→818 ; clone 506→574→604→681→761 (68/30/77/80 vs 69/31/80/80)
 - smoke 11/11, verify_math MATH OK, live check OK.
+
+## Round 11 (27 Dec 2026) — "still doesn't look like this": account order put the loans before Total
+
+Tom re-sent the Accounts-bottom screenshot (identical file to H1, md5 a3094d6b…). Vision API was
+down (HTTP 503) this round, so the comparison was done with tesseract OCR + the row-band matcher:
+fine, both objective.
+
+### What was wrong
+The account list had the two Home Loans after CommSec Shares (added in round 9 at the end), so the
+bottom of the list was [Home Loan][Home Loan][Total band] instead of the real
+[CommSec Shares][Total band]. Everything below the last account (yellow Total, Credits, Debits,
+Link third-party services, Browse products & services) was pushed ~250px down relative to the
+real screenshot.
+
+### Fix
+- Account order is now: NetBank Saver, Complete Access, CDIA, Smart Access, Smart Access,
+  **Home Loan, Home Loan, CommSec Shares** — CommSec Shares stays the last account, as in the
+  real screen, so the bottom block lands exactly where it does in the real app. (Top five rows of
+  the Accounts screen are unchanged, so H3 still matches.)
+- Last account row padding 28 → 15 so the yellow band starts 26px under the CommSec change line
+  (real gap 26px).
+
+### Verified (OCR text + band positions, 440-space)
+H1 real vs clone aligned at the CommSec row: 418→419, 471→473, 493→496, **558→558 (Total)**,
+627→626 (Credits), 658→656 (Debits), 738→736 (Link), 818→816 (Browse), 886→888 (nav).
+Total label x 16–60 (real 16–60), value right edge 423 (real 422).
+Accounts top H3 vs clone: 242→240, 295→295, 318→318, 382→381, 435→435, 458→459, 522→521.
+smoke 11/11, verify_math MATH OK. Service worker v9.

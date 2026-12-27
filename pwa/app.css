@@ -443,3 +443,6 @@ body.splashing .statusbar{background:transparent;backdrop-filter:none;-webkit-ba
 .link-row + .link-row{border-top:1px solid var(--line)}
 .link-row .chev{width:20px;height:20px;display:grid;place-items:center;color:#1A1A1A}
 .link-row .chev svg{width:16px;height:16px}
+
+/* round 11: the last account row sits closer to the yellow Total band (real: 26px from the CommSec change line) */
+.acc-list .acc:last-child{padding-bottom:15px}

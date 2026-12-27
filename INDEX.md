@@ -131,3 +131,12 @@ shares Balance bold, redrawn acc_coins/acc_card/acc_graph), `pwa/app.css` (total
 gap 15, padding 28, acc-list margin 10), `pwa/sw.js` v8, `tools/cmp_bands.py` (H5/H3 pairs),
 `notes/FINDINGS.md`.
 **New evidence:** `research/shots/r10-*.png`, `research/compare3/cmp10-accounts-top.png`.
+
+## Round 11 update (27 Dec 2026)
+
+**New input:** `research/screenshots/actual-app-6/J1.png` — byte-identical to H1 (md5 a3094d6b…).
+**Changed:** `pwa/app.js` (account order: Home Loans before CommSec Shares so CommSec is the last
+account again), `pwa/app.css` (.acc-list .acc:last-child padding 15), `pwa/sw.js` v9,
+`tools/shots.py` (accounts-aligned shot), `research/compare3/cmp11-accounts-aligned.png`.
+**Note:** vision_analyze returned HTTP 503 all round — verification done with tesseract OCR and
+the band matcher instead (`research/shots/accounts-aligned.png`, OCR positions in notes/FINDINGS.md).

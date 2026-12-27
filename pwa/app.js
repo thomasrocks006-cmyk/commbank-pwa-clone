@@ -128,9 +128,9 @@ const DEFAULTS = {
     { id: 'cdia', name: 'CDIA', number: '067-167 2851 8340', available: 512480.00, balance: 512480.00, icon: 'graph' },
     { id: 'smart1', name: 'Smart Access', number: '067-873 1954 4570', available: 218500.00, balance: 218500.00, icon: 'card' },
     { id: 'smart2', name: 'Smart Access', number: '067-873 2545 6331', available: 245000.00, balance: 245000.00, icon: 'card' },
-    { id: 'commsec', name: 'CommSec Shares', number: '3920813', available: 640000.00, balance: 640000.00, icon: 'graph', shares: true, dayAmt: 1280.00, dayPct: 0.20 },
     { id: 'loan1', name: 'Home Loan', number: '063-106 4412 9087', available: 12400.00, balance: -328450.00, icon: 'home', loan: true, rate: 6.24, repayment: 2020.19, nextRepay: '1 Jan 2027', term: '30 years', loanType: 'Standard Variable Rate' },
-    { id: 'loan2', name: 'Home Loan', number: '063-106 4412 9095', available: 8120.00, balance: -561780.00, icon: 'home', loan: true, rate: 6.09, repayment: 3400.73, nextRepay: '1 Jan 2027', term: '30 years', loanType: 'Standard Variable Rate' }
+    { id: 'loan2', name: 'Home Loan', number: '063-106 4412 9095', available: 8120.00, balance: -561780.00, icon: 'home', loan: true, rate: 6.09, repayment: 3400.73, nextRepay: '1 Jan 2027', term: '30 years', loanType: 'Standard Variable Rate' },
+    { id: 'commsec', name: 'CommSec Shares', number: '3920813', available: 640000.00, balance: 640000.00, icon: 'graph', shares: true, dayAmt: 1280.00, dayPct: 0.20 },
   ],
   cashflow: { income: 6201.46, spending: 1927, foot: '21 - 27 Dec (resets tomorrow)' },
   budgets: {
